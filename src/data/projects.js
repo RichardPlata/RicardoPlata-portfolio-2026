@@ -1,10 +1,15 @@
-// Display order for the home.
-import { auraProjectsVideo, guqiProjectsVideo, hardwoodProjectsVideo, kokoroProjects, shineProjectsVideo } from './mediaAssets.js'
+// Selected Work shown on the home, in display order.
+// Only these four projects are featured. GU-QI and A+ Hardwood keep their
+// case study pages (src/data/caseStudies.js) reachable by URL but are not listed here.
+// `upcoming: true` renders a non-linked card marked "In progress" until the
+// approved demo, media and case study content are provided.
+import { auraProjectsVideo, kokoroProjects, shineProjectsVideo } from './mediaAssets.js'
 
 export const professionalProjects = [
-  { slug: 'gu-qi', title: 'GU-QI', typeKey: 'types.webDesign', layoutVariant: 'lead', order: 1, video: guqiProjectsVideo },
-  { slug: 'kokoro', title: 'Kokoro Bake Studio', typeKey: 'types.digitalProduct', layoutVariant: 'support', order: 2, image: kokoroProjects },
-  { slug: 'a-plus-hardwood', title: 'A+ Hardwood Flooring', typeKey: 'types.webDesign', layoutVariant: 'support', order: 3, video: hardwoodProjectsVideo },
-  { slug: 'shine-cleaning', title: 'Shine Cleaning', typeKey: 'types.webDesign', layoutVariant: 'closing', order: 4, video: shineProjectsVideo },
-  { slug: 'aura-drive', title: 'AURA Drive', typeKey: 'types.automotiveInterface', layoutVariant: 'wide', order: 5, video: auraProjectsVideo },
+  // Pending: demo URL, media and case study content.
+  { slug: 'financial-intelligence', title: 'Financial Intelligence', typeKey: 'types.productDesign', layoutVariant: 'lead', order: 1, upcoming: true },
+  // Pending: demo URL and new media without cake customization; case study copy to be rewritten.
+  { slug: 'kokoro', title: 'Kokoro Bake Studio', typeKey: 'types.brandEcommerce', layoutVariant: 'support', order: 2, image: kokoroProjects, upcoming: true },
+  { slug: 'shine-cleaning', title: 'Shine Cleaning', typeKey: 'types.webDesign', layoutVariant: 'support', order: 3, video: shineProjectsVideo },
+  { slug: 'aura-drive', title: 'AURA Drive', typeKey: 'types.automotiveInterface', layoutVariant: 'wide', order: 4, video: auraProjectsVideo },
 ]

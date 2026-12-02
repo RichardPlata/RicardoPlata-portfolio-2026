@@ -77,16 +77,6 @@
 .project-card-slot:focus-within { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
 .project-empty { padding-block: var(--space-5); color: var(--color-secondary); }
 .project-results-stage { position: relative; }
-.bubble-wipe { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; }
-.bubble-wipe span { position: absolute; width: var(--bubble-size); height: var(--bubble-size); border-radius: 50%; border: 1px solid var(--color-cosmic-indigo); background: radial-gradient(circle at 28% 25%, color-mix(in srgb, var(--color-cosmic-cyan) 20%, transparent), transparent 35%), color-mix(in srgb, var(--color-accent) 12%, transparent); animation: bubble-pass 1350ms var(--motion-easing) var(--bubble-delay) both; }
-@keyframes bubble-pass {
-  0% { opacity: 0; transform: translate(-50%, 55%) scale(0.7); }
-  30% { opacity: 0.85; }
-  70% { opacity: 0.65; }
-  100% { opacity: 0; transform: translate(calc(-50% + var(--bubble-drift)), -130%) scale(1.15); }
-}
-@media (prefers-reduced-motion: reduce) { .bubble-wipe { display: none; } }
-@media (max-width: 40rem) { .bubble-wipe span:nth-child(n + 7) { display: none; } }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .project-card:hover .project-card-media img { transform: scale(1.025); }

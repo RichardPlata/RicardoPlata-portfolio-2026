@@ -15,11 +15,22 @@ Open the local URL printed by Vite (normally `http://localhost:5173/`). Use `npm
 
 - `/` redirects to `/en`.
 - `/en` and `/es` show the redesigned Home.
-- `/{en|es}/work/{slug}` shows one of the four current cases: `aura-drive`, `kokoro`, `gu-qi`, or `beyond-the-shadows`.
+- `/{en|es}/work/{slug}` shows a case study. Available slugs: `aura-drive`, `shine-cleaning`, `kokoro`, `gu-qi`, `a-plus-hardwood`.
 - Previous `/projects/{slug}` URLs redirect to the corresponding English case study.
-- The Home interface is bilingual; the original case study prose is currently in English and will be edited when each case is redesigned.
 
-The Home data lives in `src/data/projects.js`, its translations in `src/locales/{en,es}`, and layout/styles in `src/components` and `src/styles`. The Home uses the later aurora, project mosaic, About, and Contact components from the redesign while showing only the four published cases. The four existing case pages are in `src/pages`. `src/legacy.css` holds their older styles until they are redesigned, while `src/index.css` imports the new foundation. Existing case study media remain in `src/assets`. Lightweight WebP previews for Home live in `src/media`.
+**Selected Work (home)** lists exactly four projects, defined in `src/data/projects.js`:
+Financial Intelligence, Kokoro Bake Studio, Shine Cleaning and AURA Drive.
+Cards with `upcoming: true` are shown as "In progress" without a link until their content is ready.
+GU-QI and A+ Hardwood are not on the home, but their case studies stay reachable by URL.
+
+- Case study content (EN/ES): `src/data/caseStudies.js`, rendered by `src/pages/CaseStudy.jsx`.
+- Interface translations: `src/locales/{en,es}`.
+- Components and their styles: `src/components`. Global tokens and base styles: `src/styles`.
+- Media: `src/assets` (images, videos, resume PDFs), resolved in `src/data/mediaAssets.js`.
+
+## Portfolio V2
+
+The redesign happens on the `portfolio-v2` branch. See `docs/CLEANUP_LOG.md` for removed files and pending items.
 
 ## Editing and publishing
 
