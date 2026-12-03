@@ -131,8 +131,9 @@
     "role": "Product Designer & Digital Designer",
     "intro": "I design digital products and experiences across UX/UI, interactive interfaces, 3D and motion design.",
     "cta": "Explore my work",
-    "objectStatus": "Base model · Carnotaurus coming soon",
-    "objectLabel": "3D keychain, a base model while the Carnotaurus is in progress"
+    "objectStatus": "Base model — Carnotaurus coming soon",
+    "objectLabel": "Interactive 3D keychain, a base model while the Carnotaurus is in progress",
+    "modelCredit": "Model:"
   },
   "works": {
     "eyebrow": "Selected work",

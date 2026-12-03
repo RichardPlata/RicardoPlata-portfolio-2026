@@ -131,8 +131,9 @@
     "role": "Diseñador de producto y diseñador digital",
     "intro": "Diseño productos y experiencias digitales a través de UX/UI, interfaces interactivas, 3D y motion design.",
     "cta": "Explorar mi trabajo",
-    "objectStatus": "Modelo base · Carnotaurus próximamente",
-    "objectLabel": "Llavero 3D, modelo base mientras se termina el Carnotaurus"
+    "objectStatus": "Modelo base — Carnotaurus próximamente",
+    "objectLabel": "Llavero 3D interactivo, modelo base mientras se termina el Carnotaurus",
+    "modelCredit": "Modelo:"
   },
   "works": {
     "eyebrow": "Trabajo seleccionado",

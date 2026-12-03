@@ -5,7 +5,7 @@
 .page-lead { max-width: 40ch; margin-top: 1.1rem; font-size: clamp(1.05rem, 1.8vw, 1.25rem); line-height: 1.6; color: var(--color-secondary); }
 
 /* Home */
-.home { position: relative; isolation: isolate; display: grid; justify-items: center; align-content: center; gap: clamp(1.5rem, 4vw, 2.5rem); min-height: calc(100svh - 5rem - var(--dock-space)); padding-block: clamp(1rem, 3vw, 2rem); text-align: center; }
+.home { position: relative; isolation: isolate; display: grid; justify-items: center; align-content: start; gap: clamp(1.25rem, 3vw, 2rem); padding-block: clamp(2.5rem, 7vw, 5rem) clamp(1rem, 3vw, 2rem); text-align: center; }
 .home-aurora { position: absolute; z-index: -1; inset: -10% -20%; pointer-events: none; overflow: hidden; mask-image: radial-gradient(closest-side, black 40%, transparent); }
 .home-aurora span { position: absolute; inset: 0; border-radius: 50%; filter: blur(48px); opacity: .55; }
 .home-aurora span:nth-child(1) { background: radial-gradient(ellipse 30% 38% at 42% 40%, #b9a6ef, transparent 70%); }
@@ -16,10 +16,15 @@
 }
 @keyframes home-drift { to { translate: 3% -2%; scale: 1.05; } }
 
-.home-object { position: relative; display: grid; place-items: center; width: min(66vw, 22rem, 40svh); aspect-ratio: 1; margin: .5rem 0 0; }
-.home-object canvas { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; touch-action: pan-y; }
-.home-object-caption { position: absolute; bottom: -.4rem; left: 50%; translate: -50% 0; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; color: var(--color-secondary); }
-.home-object-ring { position: absolute; inset: 0; border: 1px dashed color-mix(in srgb, var(--color-text) 28%, transparent); border-radius: 50%; }
+.home-object { position: relative; display: grid; justify-items: center; gap: .9rem; margin: 0; }
+.home-object-stage { position: relative; display: grid; place-items: center; width: min(78vw, 24rem, 46svh); aspect-ratio: 1; }
+.home-object-canvas { position: absolute; inset: 0; }
+.home-object-canvas canvas { width: 100% !important; height: 100% !important; touch-action: pan-y; }
+.home-object-caption { display: grid; justify-items: center; gap: .3rem; }
+.home-object-caption span { font-size: .68rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--color-secondary); }
+.home-object-caption small { font-size: .68rem; color: var(--color-secondary); opacity: .85; }
+.home-object-caption a { color: inherit; text-underline-offset: .2em; }
+.home-object-ring { position: absolute; inset: 8%; border: 1px dashed color-mix(in srgb, var(--color-text) 28%, transparent); border-radius: 50%; }
 .home-object-ring::before { content: ''; position: absolute; top: -1.6rem; left: 50%; width: 2.6rem; height: 2.6rem; translate: -50% 0; border: 2px solid color-mix(in srgb, var(--color-text) 35%, transparent); border-radius: 50%; }
 .home-object-tag { display: grid; justify-items: center; gap: .25rem; padding: 1.1rem 1.4rem; border: 1px solid var(--color-border); border-radius: 1.1rem; background: color-mix(in srgb, #ffffff 60%, var(--color-background)); font-size: .9rem; font-weight: 500; box-shadow: 0 10px 30px rgb(23 26 29 / 6%); }
 .home-object-kicker { font-size: .66rem; font-weight: 700; letter-spacing: .2em; color: var(--color-accent); }
@@ -32,6 +37,11 @@
 .home-text { max-width: 44ch; font-size: 1rem; line-height: 1.7; color: var(--color-secondary); }
 .home-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin-top: .4rem; font-size: .85rem; text-underline-offset: .3em; }
 .home-link:hover { color: var(--color-accent); }
+
+/* Home: selected work */
+.home-works { margin-top: clamp(4rem, 10vw, 8rem); scroll-margin-top: 5rem; }
+.home-works-heading { max-width: 40rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+.home-works-heading h2 { margin-top: .8rem; font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 400; font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -.04em; }
 
 /* Works: folders on a desk */
 .works-desk { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(1.75rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem); margin: 0; padding: 0; list-style: none; }
@@ -119,5 +129,4 @@
   .contact-list li > a, .contact-row { grid-template-columns: 1fr auto; row-gap: .2rem; }
   .contact-label { grid-column: 1 / -1; }
   .v2-main .cs-index { top: 4.6rem; }
-  .home { min-height: auto; }
 }
