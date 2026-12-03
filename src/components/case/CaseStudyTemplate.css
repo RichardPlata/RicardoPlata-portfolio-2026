@@ -104,7 +104,6 @@
 .cs-placeholder { display: grid; place-content: center; justify-items: center; gap: .55rem; width: 100%; height: 100%; padding: 1.5rem; text-align: center; color: var(--cs-placeholder-ink); }
 .cs-placeholder-icon { width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
 .cs-placeholder-label { font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
-.cs-placeholder-status { font-size: .74rem; opacity: .8; }
 
 .cs-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 1.75rem); }
 .cs-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(1.75rem, 5vw, 4rem); align-items: center; }
@@ -130,6 +129,14 @@
 
 .cs-cover-cta { margin-top: 1.75rem; }
 .cs-status { display: inline-block; margin-left: .6rem; padding: .12rem .55rem; border: 1px solid var(--color-border); border-radius: 999px; font-size: .66rem; font-weight: 500; letter-spacing: .02em; color: var(--color-secondary); vertical-align: .1em; }
+.cs-label .cs-status { margin-left: .75rem; letter-spacing: .04em; text-transform: none; }
+.cs-status--defined { border-color: color-mix(in srgb, var(--cs-accent) 45%, var(--color-border)); color: var(--color-text); }
+.cs-status--hypothesis { border-style: dashed; }
+.cs-status--in-progress { background: color-mix(in srgb, var(--color-text) 5%, transparent); }
+.cs-legend { display: grid; gap: .6rem; margin-block: 0; padding: 1rem 1.2rem; border: 1px solid var(--color-border); border-radius: var(--radius-large); }
+.cs-legend div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; align-items: baseline; }
+.cs-legend dd { margin: 0; font-size: .9rem; line-height: 1.55; color: var(--color-secondary); }
+.cs-legend .cs-status { margin-left: 0; }
 .cs-definitions h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 0; }
 
 .cs-subhead { display: grid; gap: .5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border); }

@@ -1,9 +1,13 @@
 // AURA Drive — case study content (EN/ES).
-// Uses ONLY the existing AURA media (same files, same paths). Feature status was checked
-// against the demo source (RichardPlata/aura-drive-showroom):
-//   Interactive  = built and working in the published demo
-//   Sample data  = working interface that shows simulated content or scripted responses
-// Drive mode colors come from the demo code (CenterScreenOverlay.jsx).
+// Uses ONLY the existing AURA media (same files, same paths).
+// Interactions were checked against the demo source (RichardPlata/aura-drive-showroom):
+//   Showroom.jsx (door / Enter / Exit / UI view, start-up sequence), Hotspot.jsx,
+//   ScreenAnchorUI.jsx (HTML UI anchored to a named mesh of the model),
+//   CenterScreenOverlay.jsx (nav bar, home grid, back, drive modes, ambient colors),
+//   InteriorLight.jsx (cabin light from drive mode or chosen ambient color),
+//   AuraAssistantScreen.jsx (preset commands that open screens or set Sport mode).
+// Status labels: "Interactive" = works in the demo; "Sample data" = working UI with
+//   simulated content or scripted responses.
 import { auraProjectsVideo, auraDriveModesVideo, auraExteriorVideo } from '../../data/mediaAssets.js'
 
 const demo = 'https://aura-drive-showroom.vercel.app/'
@@ -27,13 +31,13 @@ export default {
 
   en: {
     cover: {
-      label: 'Interactive 3D concept',
+      label: 'Independent experimental concept',
       subtitle: 'Automotive UX · HMI · 3D Interaction',
-      intro: 'AURA Drive is a concept that explores how the digital experience inside a vehicle could evolve. Built around a 3D model of a Peugeot 2008, it connects the exterior of the car with its interior and its digital interfaces in one explorable experience.',
+      intro: 'AURA Drive explores how the digital experience inside a vehicle could evolve. Built around a 3D model of a Peugeot 2008, it lets people walk around the car, step inside, start it up and use its interfaces — in one continuous, explorable experience. It is an independent concept, not affiliated with Peugeot.',
       tags: ['Automotive UX', 'HMI', '3D Interaction', 'Motion'],
       cta: { label: 'Launch interactive demo', href: demo },
       meta: [
-        { label: 'Project', value: 'AURA Drive' },
+        { label: 'Project', value: 'AURA Drive — independent experimental concept' },
         { label: 'Category', value: 'Automotive UX / HMI / 3D Interaction' },
         { label: 'Vehicle', value: 'Peugeot 2008 (3D model)' },
         { label: 'Role', value: 'UX/UI Design, HMI Design, 3D Interaction, Frontend Development' },
@@ -48,23 +52,23 @@ export default {
         title: 'A car as a digital ecosystem, not only a physical object.',
         blocks: [
           { type: 'text', body: [
-            'AURA Drive explores Automotive UX and Human-Machine Interface design. Instead of presenting interfaces as isolated screens, it places them inside the vehicle they belong to.',
-            'The goal was to build an interactive experience where people can explore the car, step inside, and discover its main interfaces: the instrument cluster, the center display, ambient lighting, navigation and vehicle information.',
+            'Car interfaces are usually presented as flat screens on a slide. AURA Drive places them where they belong: inside the vehicle, connected to its exterior, its lighting and the way you get in and start it.',
+            'The goal was an interactive experience where people explore the car, step inside, and discover its main interfaces — instrument cluster, center display, ambient lighting, navigation and vehicle information.',
           ] },
-          { type: 'note', body: 'AURA Drive is an experimental concept. It is not affiliated with Peugeot, and the vehicle data shown in the interfaces is simulated.' },
+          { type: 'note', body: 'AURA Drive is an independent experimental concept and is not affiliated with Peugeot. The vehicle data shown in the interfaces is simulated.' },
         ],
       },
       {
         id: 'research', nav: 'Research', eyebrow: 'Research & Discovery',
         title: 'What contemporary cockpits taught the concept.',
         blocks: [
-          { type: 'text', body: ['This phase was a conceptual exploration and a review of references rather than formal research. These are the aspects of automotive design that shaped the project’s decisions:'] },
+          { type: 'text', body: ['This phase was a conceptual exploration and a review of references, not formal research. These are the aspects of automotive design that shaped the project’s decisions:'] },
           { type: 'cards', items: [
-            { title: 'Digital cockpit', body: 'Driving information and secondary tasks are now spread across several screens that have to feel like one system.' },
+            { title: 'Digital cockpit', body: 'Driving information and secondary tasks are spread across several screens that have to feel like one system.' },
             { title: 'Instrument cluster', body: 'The display in front of the driver keeps the essentials — speed and vehicle state — readable at a glance.' },
-            { title: 'Center display', body: 'Navigation, media, phone, climate and vehicle settings live on a shared screen with its own hierarchy.' },
+            { title: 'Center display', body: 'Navigation, media, phone, climate and vehicle settings share one screen with its own hierarchy.' },
             { title: 'Ambient lighting', body: 'Light inside the cabin can reflect the state of the car, not only decorate it.' },
-            { title: 'Physical and digital controls', body: 'Interfaces have to coexist with the steering wheel, buttons and the space around the driver.' },
+            { title: 'Physical and digital controls', body: 'Interfaces coexist with the steering wheel, buttons and the space around the driver.' },
             { title: 'Information and safety', body: 'Every screen competes for the driver’s attention, so priority and legibility matter more than density.' },
           ] },
           { type: 'note', body: 'No interviews, surveys or user tests were part of this project.' },
@@ -78,46 +82,73 @@ export default {
           { type: 'callout', label: 'The challenge', body: 'A car’s digital experience shouldn’t be understood as a set of independent screens. AURA Drive had to connect the car, its surroundings and its interfaces into one coherent experience.' },
           { type: 'columns', items: [
             { title: 'Objectives', ordered: true, list: ['Explore the vehicle in 3D', 'Connect the exterior with the interior', 'Design an HMI experience that lets people explore features', 'Set a clear visual hierarchy for information', 'Integrate interaction, motion and visual feedback', 'Keep the experience intuitive and visually consistent'] },
-            { title: 'Strategic decisions', list: ['Start outside the car, so the interior and its screens have physical context', 'Use the door as the transition between exploring and entering', 'Let each drive mode change the interface and the cabin light together', 'Keep all HMI features reachable from one center display'] },
+            { title: 'Strategic decisions', list: ['Start outside the car, so the interior and its screens have physical context', 'Make the door the threshold between exploring and entering', 'Start the car before the screens come alive, like a real cockpit', 'Let each drive mode change the interface and the cabin light together', 'Keep every feature reachable from one center display'] },
           ] },
         ],
       },
       {
-        id: 'experience', nav: 'Architecture', eyebrow: 'Information Architecture & UX',
+        id: 'experience', nav: 'Journey', eyebrow: 'Information Architecture & UX',
         title: 'From the showroom floor to the driver’s seat.',
         blocks: [
           { type: 'flow', wide: true, items: [
-            { title: 'Exterior' }, { title: 'Exploration' }, { title: 'Enter the vehicle' }, { title: 'Cockpit' }, { title: 'HMI interfaces' }, { title: 'Explore features' }, { title: 'Exit' },
-          ], caption: 'The main flow of the experience.' },
-          { type: 'subhead', index: '01', title: 'Exterior experience', body: 'The Peugeot 2008 model can be orbited freely. Hotspots open and close the driver’s door, the headlights run a welcome sequence, and “Enter Vehicle” moves the camera inside.' },
-          { type: 'subhead', index: '02', title: 'Interior experience', body: 'Inside, the cockpit activates: ambient lighting follows the active drive mode, and the instrument cluster and center display come to life. A UI view brings the screens closer, and “Exit Vehicle” returns to the exterior.' },
-          { type: 'subhead', index: '03', title: 'HMI experience', body: 'Every feature is reachable from the center display. This is the real state of each one in the demo:' },
+            { title: 'Exterior', list: ['Orbit the car'] },
+            { title: 'Open Door', list: ['Hotspot'] },
+            { title: 'Enter Vehicle', list: ['Appears with the door open'] },
+            { title: 'Start-up', list: ['Cockpit systems boot'] },
+            { title: 'HMI', list: ['Center display and cluster'] },
+            { title: 'Exit Vehicle', list: ['Back to the exterior'] },
+          ], caption: 'The main journey, as it works in the demo.' },
+          { type: 'subhead', index: '01', title: 'Exterior: understand the object first', body: 'The Peugeot 2008 model can be orbited freely. A hotspot opens and closes the driver’s door — opening it also plays a headlight welcome sequence — and only when the door is open does a second hotspot, “Enter Vehicle”, appear. The interior is earned through the same gesture as in a real car.' },
+          { type: 'subhead', index: '02', title: 'Interior: the cockpit wakes up', body: 'Inside, the car starts off. Starting it runs a short sequence — cockpit systems, initialization, battery, ready, welcome — before the home screen appears. “Enter UI View” brings the screens closer, and “Exit Vehicle” returns to the exterior.' },
+          { type: 'subhead', index: '03', title: 'Interfaces that live on the model', body: 'The HMI is not an overlay floating in front of the scene. Each interface is anchored to a named screen of the 3D model, so the center display and the cluster move and read as part of the cabin.' },
+        ],
+      },
+      {
+        id: 'hmi', nav: 'HMI', eyebrow: 'HMI navigation',
+        title: 'One center display, every feature one tap away.',
+        blocks: [
+          { type: 'text', body: ['The center display has a persistent bar — Home, Navigation, Media, Climate and More — and a home grid with the six main features. Every feature screen has a back action to home. The assistant can also move between screens on its own.'] },
+          { type: 'flow', wide: true, items: [
+            { title: 'Navigation bar', list: ['Home', 'Navigation', 'Media', 'Climate', 'More'] },
+            { title: 'Home grid', list: ['Navigation', 'Media', 'Phone', 'Drive Modes', 'Vehicle Health', 'AURA Assistant'] },
+            { title: 'Feature screen', list: ['Back to home'] },
+          ], caption: 'Center display structure.' },
+          { type: 'legend', items: [
+            { status: 'Interactive', body: 'Works in the demo and changes the experience when used.' },
+            { status: 'Sample data', body: 'A working interface that shows simulated content or scripted responses.' },
+          ] },
           { type: 'definitions', items: [
             { term: 'Instrument Cluster', status: 'Interactive', body: 'Speed and vehicle state in front of the driver, with a head-up speed display.' },
-            { term: 'Center Display', status: 'Interactive', body: 'Home grid with access to every feature, plus a “more” view.' },
+            { term: 'Center Display', status: 'Interactive', body: 'Navigation bar, home grid and back navigation between every screen.' },
             { term: 'Drive Modes', status: 'Interactive', body: 'Comfort, Sport and Eco, each changing the interface accent and the cabin lighting.' },
-            { term: 'Climate Control', status: 'Interactive', body: 'Cabin climate screen connected to the active drive mode.' },
-            { term: 'Cabin & Vehicle Controls', status: 'Interactive', body: 'Ambient light color and vehicle control screens.' },
+            { term: 'Ambient Lighting', status: 'Interactive', body: 'Follows the active drive mode, or a color chosen by the driver.' },
+            { term: 'Climate Control', status: 'Interactive', body: 'Cabin climate screen that reflects the active drive mode.' },
             { term: 'Navigation', status: 'Sample data', body: 'Trip card with destination, ETA and next maneuver, using a simulated route.' },
             { term: 'Vehicle Health', status: 'Sample data', body: 'System status overview with simulated vehicle data.' },
             { term: 'Media & Phone', status: 'Sample data', body: 'Media and phone screens with sample content.' },
-            { term: 'AURA Assistant', status: 'Sample data', body: 'Preset commands with scripted responses that can open other screens. It is not a voice or AI assistant.' },
+            { term: 'AURA Assistant', status: 'Sample data', body: 'Preset commands with scripted responses. Some commands open Navigation, Vehicle Health or Climate, or switch to Sport mode. It is not a voice or AI assistant.' },
           ] },
         ],
       },
       {
-        id: 'visual-design', nav: 'Visual design', eyebrow: 'Visual Design',
+        id: 'visual-design', nav: 'Modes & light', eyebrow: 'Visual Design — Drive modes & ambient light',
         title: 'A dark cockpit where color carries meaning.',
         blocks: [
           { type: 'text', body: [
             'The cockpit uses a dark interface so the screens sit naturally in the cabin and keep contrast high. Information is layered by priority: driving essentials in the cluster, features and settings on the center display.',
-            'Each drive mode has its own accent color. The same color appears in the interface and in the ambient lighting, so a change of mode is visible across the whole cabin, not only on one screen.',
+            'Each drive mode has its own color, and that color travels: it becomes the accent of the interface, the light of the cabin and the tone of the climate screen. A change of mode is visible across the whole interior, not only on one button.',
           ] },
-          { type: 'swatches', caption: 'Drive mode accents, taken from the demo code.', items: modeSwatches },
+          { type: 'swatches', caption: 'Drive mode colors, taken from the demo code.', items: modeSwatches },
+          { type: 'flow', wide: true, items: [
+            { title: 'Choose a mode', list: ['Comfort, Sport or Eco'] },
+            { title: 'Interface accent', list: ['Changes on every screen'] },
+            { title: 'Cabin light', list: ['Takes the mode color'] },
+            { title: 'Custom color', list: ['The driver can override the light'] },
+          ], caption: 'How a drive mode propagates through the cockpit.' },
           { type: 'specs', items: [
             { label: 'Hierarchy', value: 'Cluster for driving essentials, center display for features, HUD for speed' },
             { label: 'Components', value: 'Feature tiles, mode selector, status cards, indicators and navigation bar' },
-            { label: 'States', value: 'Active screen, active drive mode, and feedback after each action' },
+            { label: 'States', value: 'Start-up stages, active screen, active drive mode and feedback after each action' },
           ] },
           { type: 'note', body: 'There is no documented design system for AURA Drive. These are the visual principles and components actually used in the demo.' },
         ],
@@ -126,7 +157,7 @@ export default {
         id: 'final-experience', nav: 'Final experience', eyebrow: 'Final Experience — Interactive 3D',
         title: 'Model, motion and interface working together.',
         blocks: [
-          { type: 'media', item: { ...m.exterior, label: 'From exterior to cockpit' }, caption: 'From the exterior to the cockpit: the door opens, the camera moves inside and the cabin activates.' },
+          { type: 'media', item: { ...m.exterior, label: 'From exterior to cockpit' }, caption: 'From the exterior to the cockpit: the door opens, the camera moves inside and the cabin comes to life.' },
           { type: 'media', item: { ...m.modes, label: 'Drive modes' }, caption: 'Drive modes: the interface accent and the ambient lighting change together.' },
           { type: 'cta', body: 'The best way to understand AURA Drive is to explore it.', label: 'Experience AURA Drive', href: demo },
         ],
@@ -136,14 +167,14 @@ export default {
         title: 'How the experience was built.',
         blocks: [
           { type: 'definitions', items: [
-            { term: 'React + Vite', body: 'Application structure and development of the experience.' },
+            { term: 'React + Vite', body: 'Application structure, state for views, screens, modes and start-up stages.' },
             { term: 'Three.js + React Three Fiber', body: 'Rendering and visualization of the vehicle in 3D.' },
-            { term: 'Drei', body: 'Helpers and controls for the 3D scene, such as orbit controls and model loading.' },
-            { term: 'GSAP', body: 'Animations and transitions: the door, camera moves and interface changes.' },
+            { term: 'Drei', body: 'Orbit controls, environment lighting, model loading, and HTML interfaces anchored to the model’s screens.' },
+            { term: 'GSAP', body: 'Animations and transitions: the door, the camera moves and the headlight welcome sequence.' },
             { term: 'Blender', body: 'Preparation of the 3D model.' },
-            { term: 'CSS', body: 'Styling of the HMI screens and overlays.' },
+            { term: 'CSS', body: 'Styling of the HMI screens, drive mode themes and overlays.' },
           ] },
-          { type: 'text', body: ['One of the main implementation challenges was placing the HMI interfaces on the cockpit screens of the model, so they read as part of the car rather than as overlays floating in front of it.'] },
+          { type: 'text', body: ['One of the main implementation challenges was placing the HMI on the cockpit screens of the model — finding each screen in the 3D file and positioning the interface on it — so it reads as part of the car rather than as a layer floating in front of it.'] },
         ],
       },
       {
@@ -152,7 +183,7 @@ export default {
         blocks: [
           { type: 'lessons', items: [
             { title: 'Interfaces need a physical context', body: 'Seeing the screens inside the cabin changed how I judged hierarchy and legibility, compared with designing them as flat mockups.' },
-            { title: 'Motion explains state', body: 'Transitions between the exterior, the interior and each drive mode tell people where they are and what changed.' },
+            { title: 'Motion explains state', body: 'The door, the start-up sequence and the mode changes tell people where they are and what just happened.' },
             { title: 'Design and implementation shape each other', body: 'Building the experience myself showed how 3D, interface design and code constrain and inform one another.' },
             { title: 'Room to grow', body: 'Navigation, vehicle health and the assistant run on sample data. Developing them further, and refining the cluster and HUD, are the next steps for the concept.' },
           ] },
@@ -164,13 +195,13 @@ export default {
 
   es: {
     cover: {
-      label: 'Concepto interactivo en 3D',
+      label: 'Concepto experimental independiente',
       subtitle: 'Automotive UX · HMI · Interacción 3D',
-      intro: 'AURA Drive es un concepto que explora cómo podría evolucionar la experiencia digital dentro de un vehículo. Construido alrededor de un modelo 3D de un Peugeot 2008, conecta el exterior del auto con su interior y sus interfaces digitales en una sola experiencia explorable.',
+      intro: 'AURA Drive explora cómo podría evolucionar la experiencia digital dentro de un vehículo. Construido alrededor de un modelo 3D de un Peugeot 2008, permite recorrer el auto, entrar, encenderlo y usar sus interfaces en una sola experiencia continua y explorable. Es un concepto independiente, sin afiliación con Peugeot.',
       tags: ['Automotive UX', 'HMI', 'Interacción 3D', 'Motion'],
       cta: { label: 'Abrir el demo interactivo', href: demo },
       meta: [
-        { label: 'Proyecto', value: 'AURA Drive' },
+        { label: 'Proyecto', value: 'AURA Drive — concepto experimental independiente' },
         { label: 'Categoría', value: 'Automotive UX / HMI / Interacción 3D' },
         { label: 'Vehículo', value: 'Peugeot 2008 (modelo 3D)' },
         { label: 'Rol', value: 'Diseño UX/UI, diseño HMI, interacción 3D, desarrollo frontend' },
@@ -185,10 +216,10 @@ export default {
         title: 'Un auto como ecosistema digital, no solo como objeto físico.',
         blocks: [
           { type: 'text', body: [
-            'AURA Drive explora el Automotive UX y el diseño de Human-Machine Interface. En lugar de presentar las interfaces como pantallas aisladas, las coloca dentro del vehículo al que pertenecen.',
-            'El objetivo fue construir una experiencia interactiva para explorar el auto, entrar en él y descubrir sus interfaces principales: el instrument cluster, la pantalla central, la iluminación ambiental, la navegación y la información del vehículo.',
+            'Las interfaces de los autos suelen presentarse como pantallas planas en una diapositiva. AURA Drive las coloca donde pertenecen: dentro del vehículo, conectadas con su exterior, su iluminación y la forma en que entras y lo enciendes.',
+            'El objetivo fue una experiencia interactiva para explorar el auto, entrar en él y descubrir sus interfaces principales: instrument cluster, pantalla central, iluminación ambiental, navegación e información del vehículo.',
           ] },
-          { type: 'note', body: 'AURA Drive es un concepto experimental. No está afiliado a Peugeot y los datos del vehículo que muestran las interfaces son simulados.' },
+          { type: 'note', body: 'AURA Drive es un concepto experimental independiente y no está afiliado a Peugeot. Los datos del vehículo que muestran las interfaces son simulados.' },
         ],
       },
       {
@@ -197,11 +228,11 @@ export default {
         blocks: [
           { type: 'text', body: ['Esta fase fue una exploración conceptual y un análisis de referencias, no una investigación formal. Estos son los aspectos del diseño automotriz que influyeron en las decisiones del proyecto:'] },
           { type: 'cards', items: [
-            { title: 'Digital cockpit', body: 'La información de manejo y las tareas secundarias se reparten ahora en varias pantallas que deben sentirse como un solo sistema.' },
+            { title: 'Digital cockpit', body: 'La información de manejo y las tareas secundarias se reparten en varias pantallas que deben sentirse como un solo sistema.' },
             { title: 'Instrument cluster', body: 'La pantalla frente al conductor mantiene lo esencial —velocidad y estado del vehículo— legible de un vistazo.' },
-            { title: 'Pantalla central', body: 'Navegación, medios, teléfono, clima y ajustes del vehículo conviven en una pantalla con su propia jerarquía.' },
+            { title: 'Pantalla central', body: 'Navegación, medios, teléfono, clima y ajustes del vehículo comparten una pantalla con su propia jerarquía.' },
             { title: 'Iluminación ambiental', body: 'La luz de la cabina puede reflejar el estado del auto, no solo decorarlo.' },
-            { title: 'Controles físicos y digitales', body: 'Las interfaces deben convivir con el volante, los botones y el espacio alrededor del conductor.' },
+            { title: 'Controles físicos y digitales', body: 'Las interfaces conviven con el volante, los botones y el espacio alrededor del conductor.' },
             { title: 'Información y seguridad', body: 'Cada pantalla compite por la atención del conductor, así que la prioridad y la legibilidad importan más que la densidad.' },
           ] },
           { type: 'note', body: 'En este proyecto no hubo entrevistas, encuestas ni pruebas con usuarios.' },
@@ -215,46 +246,73 @@ export default {
           { type: 'callout', label: 'El reto', body: 'La experiencia digital de un auto no debería entenderse como un conjunto de pantallas independientes. AURA Drive tenía que conectar el auto, su entorno y sus interfaces en una experiencia coherente.' },
           { type: 'columns', items: [
             { title: 'Objetivos', ordered: true, list: ['Explorar el vehículo en 3D', 'Conectar el exterior con el interior', 'Diseñar una experiencia HMI para explorar funciones', 'Definir una jerarquía visual clara para la información', 'Integrar interacción, movimiento y respuesta visual', 'Mantener una experiencia intuitiva y visualmente consistente'] },
-            { title: 'Decisiones estratégicas', list: ['Empezar fuera del auto, para que el interior y sus pantallas tengan contexto físico', 'Usar la puerta como transición entre explorar y entrar', 'Que cada modo de manejo cambie la interfaz y la luz de la cabina a la vez', 'Que todas las funciones HMI sean accesibles desde la pantalla central'] },
+            { title: 'Decisiones estratégicas', list: ['Empezar fuera del auto, para que el interior y sus pantallas tengan contexto físico', 'Hacer de la puerta el umbral entre explorar y entrar', 'Encender el auto antes de que las pantallas cobren vida, como en una cabina real', 'Que cada modo de manejo cambie la interfaz y la luz de la cabina a la vez', 'Que todas las funciones sean accesibles desde una sola pantalla central'] },
           ] },
         ],
       },
       {
-        id: 'experience', nav: 'Arquitectura', eyebrow: 'Arquitectura de información y UX',
+        id: 'experience', nav: 'Recorrido', eyebrow: 'Arquitectura de información y UX',
         title: 'Del piso del showroom al asiento del conductor.',
         blocks: [
           { type: 'flow', wide: true, items: [
-            { title: 'Exterior' }, { title: 'Exploración' }, { title: 'Entrada al vehículo' }, { title: 'Cabina' }, { title: 'Interfaces HMI' }, { title: 'Explorar funciones' }, { title: 'Salida' },
-          ], caption: 'El flujo principal de la experiencia.' },
-          { type: 'subhead', index: '01', title: 'Experiencia exterior', body: 'El modelo del Peugeot 2008 se puede orbitar libremente. Los hotspots abren y cierran la puerta del conductor, los faros hacen una secuencia de bienvenida y “Enter Vehicle” lleva la cámara al interior.' },
-          { type: 'subhead', index: '02', title: 'Experiencia interior', body: 'Dentro, la cabina se activa: la iluminación ambiental sigue el modo de manejo y el instrument cluster y la pantalla central se encienden. Una vista de UI acerca las pantallas, y “Exit Vehicle” regresa al exterior.' },
-          { type: 'subhead', index: '03', title: 'Experiencia HMI', body: 'Todas las funciones se abren desde la pantalla central. Este es el estado real de cada una en el demo:' },
+            { title: 'Exterior', list: ['Orbitar el auto'] },
+            { title: 'Open Door', list: ['Hotspot'] },
+            { title: 'Enter Vehicle', list: ['Aparece con la puerta abierta'] },
+            { title: 'Encendido', list: ['Arrancan los sistemas'] },
+            { title: 'HMI', list: ['Pantalla central y cluster'] },
+            { title: 'Exit Vehicle', list: ['Regreso al exterior'] },
+          ], caption: 'El recorrido principal, tal como funciona en el demo.' },
+          { type: 'subhead', index: '01', title: 'Exterior: entender el objeto primero', body: 'El modelo del Peugeot 2008 se puede orbitar libremente. Un hotspot abre y cierra la puerta del conductor —al abrirla, los faros hacen una secuencia de bienvenida— y solo con la puerta abierta aparece un segundo hotspot, “Enter Vehicle”. Al interior se llega con el mismo gesto que en un auto real.' },
+          { type: 'subhead', index: '02', title: 'Interior: la cabina despierta', body: 'Dentro, el auto está apagado. Al encenderlo corre una secuencia breve —sistemas de cabina, inicialización, batería, listo, bienvenida— antes de mostrar la pantalla de inicio. “Enter UI View” acerca las pantallas y “Exit Vehicle” regresa al exterior.' },
+          { type: 'subhead', index: '03', title: 'Interfaces que viven en el modelo', body: 'La HMI no es una capa flotando frente a la escena. Cada interfaz está anclada a una pantalla con nombre dentro del modelo 3D, así que la pantalla central y el cluster se mueven y se leen como parte de la cabina.' },
+        ],
+      },
+      {
+        id: 'hmi', nav: 'HMI', eyebrow: 'Navegación HMI',
+        title: 'Una pantalla central, cada función a un toque.',
+        blocks: [
+          { type: 'text', body: ['La pantalla central tiene una barra fija —Home, Navigation, Media, Climate y More— y un menú principal con las seis funciones clave. Cada pantalla de función tiene una acción para volver al inicio. El asistente también puede moverse entre pantallas por su cuenta.'] },
+          { type: 'flow', wide: true, items: [
+            { title: 'Barra de navegación', list: ['Home', 'Navigation', 'Media', 'Climate', 'More'] },
+            { title: 'Menú principal', list: ['Navigation', 'Media', 'Phone', 'Drive Modes', 'Vehicle Health', 'AURA Assistant'] },
+            { title: 'Pantalla de función', list: ['Volver al inicio'] },
+          ], caption: 'Estructura de la pantalla central.' },
+          { type: 'legend', items: [
+            { status: 'Interactivo', body: 'Funciona en el demo y cambia la experiencia al usarse.' },
+            { status: 'Datos de ejemplo', body: 'Una interfaz que funciona, pero muestra contenido simulado o respuestas programadas.' },
+          ] },
           { type: 'definitions', items: [
             { term: 'Instrument Cluster', status: 'Interactivo', body: 'Velocidad y estado del vehículo frente al conductor, con velocidad en el HUD.' },
-            { term: 'Pantalla central', status: 'Interactivo', body: 'Menú principal con acceso a todas las funciones y una vista de “más”.' },
+            { term: 'Pantalla central', status: 'Interactivo', body: 'Barra de navegación, menú principal y regreso entre todas las pantallas.' },
             { term: 'Modos de manejo', status: 'Interactivo', body: 'Comfort, Sport y Eco; cada uno cambia el acento de la interfaz y la luz de la cabina.' },
-            { term: 'Climate Control', status: 'Interactivo', body: 'Pantalla de clima conectada con el modo de manejo activo.' },
-            { term: 'Cabina y controles', status: 'Interactivo', body: 'Color de la luz ambiental y pantallas de control del vehículo.' },
+            { term: 'Iluminación ambiental', status: 'Interactivo', body: 'Sigue el modo de manejo activo o un color elegido por el conductor.' },
+            { term: 'Climate Control', status: 'Interactivo', body: 'Pantalla de clima que refleja el modo de manejo activo.' },
             { term: 'Navegación', status: 'Datos de ejemplo', body: 'Tarjeta de viaje con destino, ETA y siguiente maniobra, sobre una ruta simulada.' },
             { term: 'Vehicle Health', status: 'Datos de ejemplo', body: 'Resumen del estado de los sistemas con datos simulados.' },
             { term: 'Medios y teléfono', status: 'Datos de ejemplo', body: 'Pantallas de medios y teléfono con contenido de ejemplo.' },
-            { term: 'AURA Assistant', status: 'Datos de ejemplo', body: 'Comandos predefinidos con respuestas programadas que pueden abrir otras pantallas. No es un asistente de voz ni de IA.' },
+            { term: 'AURA Assistant', status: 'Datos de ejemplo', body: 'Comandos predefinidos con respuestas programadas. Algunos abren Navigation, Vehicle Health o Climate, o cambian a modo Sport. No es un asistente de voz ni de IA.' },
           ] },
         ],
       },
       {
-        id: 'visual-design', nav: 'Diseño visual', eyebrow: 'Diseño visual',
+        id: 'visual-design', nav: 'Modos y luz', eyebrow: 'Diseño visual — Modos de manejo e iluminación',
         title: 'Una cabina oscura donde el color tiene significado.',
         blocks: [
           { type: 'text', body: [
             'La cabina usa una interfaz oscura para que las pantallas se integren al interior y mantengan alto contraste. La información se ordena por prioridad: lo esencial de manejo en el cluster, funciones y ajustes en la pantalla central.',
-            'Cada modo de manejo tiene su propio color de acento. El mismo color aparece en la interfaz y en la iluminación ambiental, así que un cambio de modo se ve en toda la cabina, no solo en una pantalla.',
+            'Cada modo de manejo tiene su propio color, y ese color viaja: se vuelve el acento de la interfaz, la luz de la cabina y el tono de la pantalla de clima. Un cambio de modo se ve en todo el interior, no solo en un botón.',
           ] },
-          { type: 'swatches', caption: 'Acentos de los modos de manejo, tomados del código del demo.', items: modeSwatches },
+          { type: 'swatches', caption: 'Colores de los modos de manejo, tomados del código del demo.', items: modeSwatches },
+          { type: 'flow', wide: true, items: [
+            { title: 'Elegir un modo', list: ['Comfort, Sport o Eco'] },
+            { title: 'Acento de interfaz', list: ['Cambia en todas las pantallas'] },
+            { title: 'Luz de cabina', list: ['Toma el color del modo'] },
+            { title: 'Color personalizado', list: ['El conductor puede cambiar la luz'] },
+          ], caption: 'Cómo se propaga un modo de manejo por la cabina.' },
           { type: 'specs', items: [
             { label: 'Jerarquía', value: 'Cluster para lo esencial de manejo, pantalla central para funciones, HUD para la velocidad' },
             { label: 'Componentes', value: 'Mosaicos de funciones, selector de modo, tarjetas de estado, indicadores y barra de navegación' },
-            { label: 'Estados', value: 'Pantalla activa, modo de manejo activo y respuesta después de cada acción' },
+            { label: 'Estados', value: 'Etapas de encendido, pantalla activa, modo de manejo activo y respuesta después de cada acción' },
           ] },
           { type: 'note', body: 'AURA Drive no tiene un sistema de diseño documentado. Estos son los principios visuales y componentes que realmente usa el demo.' },
         ],
@@ -263,7 +321,7 @@ export default {
         id: 'final-experience', nav: 'Resultado', eyebrow: 'Experiencia final — 3D interactivo',
         title: 'Modelo, movimiento e interfaz trabajando juntos.',
         blocks: [
-          { type: 'media', item: { ...m.exterior, label: 'Del exterior a la cabina' }, caption: 'Del exterior a la cabina: la puerta se abre, la cámara entra y la cabina se activa.' },
+          { type: 'media', item: { ...m.exterior, label: 'Del exterior a la cabina' }, caption: 'Del exterior a la cabina: la puerta se abre, la cámara entra y la cabina cobra vida.' },
           { type: 'media', item: { ...m.modes, label: 'Modos de manejo' }, caption: 'Modos de manejo: el acento de la interfaz y la iluminación ambiental cambian juntos.' },
           { type: 'cta', body: 'La mejor forma de entender AURA Drive es explorarlo.', label: 'Explorar AURA Drive', href: demo },
         ],
@@ -273,14 +331,14 @@ export default {
         title: 'Cómo se construyó la experiencia.',
         blocks: [
           { type: 'definitions', items: [
-            { term: 'React + Vite', body: 'Estructura de la aplicación y desarrollo de la experiencia.' },
+            { term: 'React + Vite', body: 'Estructura de la aplicación y estado de vistas, pantallas, modos y etapas de encendido.' },
             { term: 'Three.js + React Three Fiber', body: 'Renderizado y visualización del vehículo en 3D.' },
-            { term: 'Drei', body: 'Herramientas y controles para la escena 3D, como la órbita de cámara y la carga del modelo.' },
-            { term: 'GSAP', body: 'Animaciones y transiciones: la puerta, los movimientos de cámara y los cambios de interfaz.' },
+            { term: 'Drei', body: 'Órbita de cámara, iluminación de entorno, carga del modelo e interfaces HTML ancladas a las pantallas del modelo.' },
+            { term: 'GSAP', body: 'Animaciones y transiciones: la puerta, los movimientos de cámara y la secuencia de bienvenida de los faros.' },
             { term: 'Blender', body: 'Preparación del modelo 3D.' },
-            { term: 'CSS', body: 'Estilos de las pantallas HMI y de las capas de interfaz.' },
+            { term: 'CSS', body: 'Estilos de las pantallas HMI, los temas de cada modo y las capas de interfaz.' },
           ] },
-          { type: 'text', body: ['Uno de los principales retos de implementación fue ubicar las interfaces HMI sobre las pantallas de la cabina del modelo, para que se leyeran como parte del auto y no como capas flotando frente a él.'] },
+          { type: 'text', body: ['Uno de los principales retos de implementación fue colocar la HMI sobre las pantallas de la cabina del modelo —encontrar cada pantalla dentro del archivo 3D y posicionar la interfaz sobre ella— para que se leyera como parte del auto y no como una capa flotando frente a él.'] },
         ],
       },
       {
@@ -289,7 +347,7 @@ export default {
         blocks: [
           { type: 'lessons', items: [
             { title: 'Las interfaces necesitan contexto físico', body: 'Ver las pantallas dentro de la cabina cambió cómo evaluaba la jerarquía y la legibilidad, comparado con diseñarlas como mockups planos.' },
-            { title: 'El movimiento explica el estado', body: 'Las transiciones entre exterior, interior y cada modo de manejo le dicen a la persona dónde está y qué cambió.' },
+            { title: 'El movimiento explica el estado', body: 'La puerta, la secuencia de encendido y los cambios de modo le dicen a la persona dónde está y qué acaba de pasar.' },
             { title: 'Diseño e implementación se influyen', body: 'Construir la experiencia yo mismo me mostró cómo el 3D, el diseño de interfaces y el código se condicionan entre sí.' },
             { title: 'Espacio para crecer', body: 'La navegación, Vehicle Health y el asistente funcionan con datos de ejemplo. Desarrollarlos más y refinar el cluster y el HUD son los siguientes pasos del concepto.' },
           ] },

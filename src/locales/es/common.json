@@ -122,11 +122,15 @@
     "email": "Correo"
   },
   "caseStudy": {
-    "pending": "Pendiente",
     "onThisPage": "En esta página",
     "projectInfo": "Información del proyecto",
     "tags": "Disciplinas del proyecto",
-    "upNext": "Siguiente proyecto"
+    "upNext": "Siguiente proyecto",
+    "status": {
+      "defined": "Definido",
+      "hypothesis": "Hipótesis",
+      "in-progress": "En proceso"
+    }
   },
   "home": {
     "role": "Diseñador de producto y diseñador digital",
@@ -138,8 +142,7 @@
     "eyebrow": "Trabajo seleccionado",
     "title": "Proyectos",
     "lead": "Cuatro proyectos entre diseño de producto, web, marca y 3D interactivo.",
-    "open": "Ver caso de estudio",
-    "mediaPending": "Imágenes próximamente"
+    "open": "Ver caso de estudio"
   },
   "aboutPage": {
     "title": "Sobre mí",
@@ -157,7 +160,6 @@
     "eyebrow": "Contacto",
     "email": "Correo",
     "cv": "CV",
-    "cvValue": "Descargar PDF",
-    "pending": "Enlace próximamente"
+    "cvValue": "Descargar PDF"
   }
 }

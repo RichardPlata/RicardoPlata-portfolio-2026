@@ -122,11 +122,15 @@
     "email": "Email"
   },
   "caseStudy": {
-    "pending": "To be added",
     "onThisPage": "On this page",
     "projectInfo": "Project information",
     "tags": "Project disciplines",
-    "upNext": "Up next"
+    "upNext": "Up next",
+    "status": {
+      "defined": "Defined",
+      "hypothesis": "Hypothesis",
+      "in-progress": "In progress"
+    }
   },
   "home": {
     "role": "Product Designer & Digital Designer",
@@ -138,8 +142,7 @@
     "eyebrow": "Selected work",
     "title": "Works",
     "lead": "Four projects across product design, web, branding and interactive 3D.",
-    "open": "View case study",
-    "mediaPending": "Images coming soon"
+    "open": "View case study"
   },
   "aboutPage": {
     "title": "About",
@@ -157,7 +160,6 @@
     "eyebrow": "Contact",
     "email": "Email",
     "cv": "Resume",
-    "cvValue": "Download PDF",
-    "pending": "Link coming soon"
+    "cvValue": "Download PDF"
   }
 }

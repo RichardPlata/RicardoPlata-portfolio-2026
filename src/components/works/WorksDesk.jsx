@@ -4,13 +4,12 @@ import { professionalProjects } from '../../data/projects.js'
 import LazyVideo from '../LazyVideo.jsx'
 
 function WorkMedia({ project }) {
-  const { t } = useTranslation()
   const media = project.media
   if (media?.type === 'video') return <LazyVideo src={media.src} className="work-media-video" ariaLabel={project.title} rootMargin="300px" />
   if (media?.type === 'image') return <img className={media.fit === 'contain' ? 'is-contained' : ''} src={media.src} alt="" loading="lazy" decoding="async" />
   return <span className="work-media-pending">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="15" rx="2" /><path d="m3.5 16 5-5 4 4 3-3 5 5" /><circle cx="15.5" cy="9" r="1.5" /></svg>
-    <small>{t('works.mediaPending')}</small>
+    <small>{project.title}</small>
   </span>
 }
 

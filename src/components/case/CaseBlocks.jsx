@@ -1,7 +1,7 @@
 import LazyVideo from '../LazyVideo.jsx'
 
 // Image, video or — while `src` is missing — a labeled gray placeholder of the same size.
-export function CaseMedia({ item, caption, priority = false, pendingLabel }) {
+export function CaseMedia({ item, caption, priority = false }) {
   const ratio = item?.ratio || '16/10'
   const style = { aspectRatio: ratio.replace('/', ' / ') }
   let content
@@ -10,12 +10,12 @@ export function CaseMedia({ item, caption, priority = false, pendingLabel }) {
   } else if (item?.src) {
     content = <img src={item.src} alt={item.alt || item.label} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'} decoding="async" />
   } else {
-    content = <div className="cs-placeholder" role="img" aria-label={`${item?.label} — ${pendingLabel}`}>
+    // Reserved space for an image or video that will be added; shows only its descriptive name.
+    content = <div className="cs-placeholder" role="img" aria-label={item?.label}>
       <svg className="cs-placeholder-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
         <rect x="3.5" y="4.5" width="17" height="15" rx="2" /><path d="m3.5 16 5-5 4 4 3-3 5 5" /><circle cx="15.5" cy="9" r="1.5" />
       </svg>
       <span className="cs-placeholder-label">{item?.label}</span>
-      <span className="cs-placeholder-status">{pendingLabel}</span>
     </div>
   }
   const frameClass = ['cs-media-frame', !item?.src && 'cs-media-frame--pending', item?.src && item.fit === 'contain' && 'cs-media-frame--contain', item?.src && item.type === 'video' && 'cs-media-frame--video'].filter(Boolean).join(' ')
@@ -25,22 +25,20 @@ export function CaseMedia({ item, caption, priority = false, pendingLabel }) {
   </figure>
 }
 
-function Demo({ block, labels }) {
+// The demo embeds and links only once `demo.url` is set; until then its space shows the label.
+function Demo({ block }) {
   const url = block.demo?.url
   return <div className="cs-demo">
     {url
       ? <div className="cs-media-frame cs-demo-frame"><iframe src={url} title={block.label} loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" referrerPolicy="no-referrer" /></div>
-      : <CaseMedia item={{ label: block.label, ratio: '16/9' }} pendingLabel={labels.pending} />}
-    <div className="cs-demo-actions">
-      {!url && <p>{block.note}</p>}
-      {url
-        ? <a className="cs-action" href={url} target="_blank" rel="noopener noreferrer">{block.action} <span aria-hidden="true">↗</span></a>
-        : <span className="cs-action cs-action--pending" aria-disabled="true">{block.action} · {block.pending}</span>}
-    </div>
+      : <CaseMedia item={{ label: block.label, ratio: '16/9' }} />}
+    {url && <div className="cs-demo-actions">
+      <a className="cs-action" href={url} target="_blank" rel="noopener noreferrer">{block.action} <span aria-hidden="true">↗</span></a>
+    </div>}
   </div>
 }
 
-export function CaseBlock({ block, labels }) {
+export function CaseBlock({ block }) {
   switch (block.type) {
     case 'text':
       return <div className="cs-text">{block.body.map((p) => <p key={p}>{p}</p>)}</div>
@@ -86,9 +84,9 @@ export function CaseBlock({ block, labels }) {
     case 'specs':
       return <dl className="cs-specs">{block.items.map((s) => <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl>
     case 'media':
-      return <div className="cs-wide"><CaseMedia item={block.item} caption={block.caption} pendingLabel={labels.pending} /></div>
+      return <div className="cs-wide"><CaseMedia item={block.item} caption={block.caption} /></div>
     case 'gallery':
-      return <div className="cs-wide cs-gallery">{block.items.map((g) => <CaseMedia key={g.item.label} item={g.item} caption={g.caption} pendingLabel={labels.pending} />)}</div>
+      return <div className="cs-wide cs-gallery">{block.items.map((g) => <CaseMedia key={g.item.label} item={g.item} caption={g.caption} />)}</div>
     case 'split':
       return <div className="cs-wide cs-split">
         <div className="cs-split-copy">
@@ -96,7 +94,7 @@ export function CaseBlock({ block, labels }) {
           <p>{block.body}</p>
           {block.list && <ul>{block.list.map((li) => <li key={li}>{li}</li>)}</ul>}
         </div>
-        <CaseMedia item={block.item} caption={block.caption} pendingLabel={labels.pending} />
+        <CaseMedia item={block.item} caption={block.caption} />
       </div>
     case 'lessons':
       return <div className="cs-lessons">{block.items.map((l) => <article key={l.title}><h3>{l.title}</h3><p>{l.body}</p></article>)}</div>
@@ -126,8 +124,13 @@ export function CaseBlock({ block, labels }) {
         {block.body && <p>{block.body}</p>}
         <a className="cs-action" href={block.href} target="_blank" rel="noopener noreferrer">{block.label} <span aria-hidden="true">↗</span></a>
       </div>
+    case 'legend':
+      return <dl className="cs-legend">{block.items.map((l, i) => <div key={`${l.status}-${i}`}>
+        <dt><span className="cs-status">{l.status}</span></dt>
+        <dd>{l.body}</dd>
+      </div>)}</dl>
     case 'demo':
-      return <div className="cs-wide"><Demo block={block} labels={labels} /></div>
+      return <div className="cs-wide"><Demo block={block} /></div>
     default:
       return null
   }

@@ -37,11 +37,20 @@ Every featured project uses the same narrative order. Skip a chapter when it doe
 | `gallery` | Two media side by side |
 | `split` | Text + list beside one media |
 | `lessons` | Reflection learnings in a grid |
-| `demo` | Embedded demo with "open in new tab" action |
+| `demo` | Embedded demo; the "open in new tab" action appears once `demo.url` is set |
+| `subhead` | Numbered sub-section title and text |
+| `cards` | Grid of short cards (body or list) |
+| `flow` | Steps or architecture boxes connected by arrows |
+| `legend` | Explains status badges (e.g. Interactive / Sample data) |
+| `cta` | Centered external link button |
+
+## Chapter status (optional)
+
+A chapter can set `status: 'defined' | 'hypothesis' | 'in-progress'` to show a small badge next to its eyebrow. Use it only where it adds context.
 
 ## Replacing a placeholder
 
-Any media entry without `src` renders as a gray panel with its label. To replace it:
+Any media entry without `src` renders as a gray panel that shows only its descriptive label. To replace it:
 
 1. Export the image as WebP and save it in `src/assets/cases/<slug>/`.
 2. Import it at the top of the case file and set `src` on the matching entry in `media`

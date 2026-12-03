@@ -34,7 +34,6 @@ export default function CaseStudyTemplate({ study, lang }) {
   const { t: tp } = useTranslation('projects')
   const copy = study[lang]
   const { cover, chapters } = copy
-  const labels = { pending: t('caseStudy.pending') }
   const [ids] = useState(() => chapters.map((c) => c.id))
   const active = useActiveChapter(ids)
   const upNext = nextProjects(study.slug)
@@ -57,7 +56,7 @@ export default function CaseStudyTemplate({ study, lang }) {
       {cover.cta && <a className="cs-action cs-cover-cta" href={cover.cta.href} target="_blank" rel="noopener noreferrer">{cover.cta.label} <span aria-hidden="true">↗</span></a>}
     </header>
 
-    <div className="cs-cover-media"><CaseMedia item={cover.media} priority pendingLabel={labels.pending} /></div>
+    <div className="cs-cover-media"><CaseMedia item={cover.media} priority /></div>
 
     <section className="cs-intro" aria-label={t('caseStudy.projectInfo')} data-case-reveal>
       <p className="cs-intro-text">{cover.intro}</p>
@@ -74,11 +73,14 @@ export default function CaseStudyTemplate({ study, lang }) {
 
     {chapters.map((chapter, i) => <section key={chapter.id} id={chapter.id} className="cs-chapter" aria-labelledby={`${chapter.id}-title`} data-case-reveal>
       <header className="cs-chapter-header">
-        <p className="cs-label"><span className="cs-chapter-number">{pad(i + 2)}</span> {chapter.eyebrow}</p>
+        <p className="cs-label">
+          <span className="cs-chapter-number">{pad(i + 2)}</span> {chapter.eyebrow}
+          {chapter.status && <span className={`cs-status cs-status--${chapter.status}`}>{t(`caseStudy.status.${chapter.status}`)}</span>}
+        </p>
         <h2 id={`${chapter.id}-title`}>{chapter.title}</h2>
       </header>
       <div className="cs-chapter-body">
-        {chapter.blocks.map((block, j) => <CaseBlock key={`${chapter.id}-${j}`} block={block} labels={labels} />)}
+        {chapter.blocks.map((block, j) => <CaseBlock key={`${chapter.id}-${j}`} block={block} />)}
       </div>
     </section>)}
 
