@@ -19,11 +19,19 @@
 /* Floating dock */
 .v2-dock { position: fixed; z-index: 30; left: 50%; bottom: calc(1.1rem + env(safe-area-inset-bottom)); translate: -50% 0; }
 .v2-dock ul { display: flex; gap: .35rem; margin: 0; padding: .4rem; list-style: none; border: 1px solid var(--color-border); border-radius: 1.4rem; background: color-mix(in srgb, var(--color-background) 82%, transparent); backdrop-filter: blur(16px); box-shadow: 0 12px 32px rgb(23 26 29 / 10%), 0 2px 6px rgb(23 26 29 / 6%); }
-.v2-dock-item { position: relative; display: grid; place-items: center; width: 3.1rem; height: 3.1rem; border-radius: 1rem; color: var(--color-secondary); text-decoration: none; transition: background-color var(--motion-duration) var(--motion-easing), color var(--motion-duration) var(--motion-easing), transform var(--motion-duration) var(--motion-easing); }
-.v2-dock-item svg { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.v2-dock-item:hover { color: var(--color-text); background: color-mix(in srgb, var(--color-text) 6%, transparent); }
-.v2-dock-item.is-active { color: var(--color-background); background: var(--color-text); }
-.v2-dock-item.is-active::after { content: ''; position: absolute; bottom: -.32rem; width: .25rem; height: .25rem; border-radius: 50%; background: var(--color-accent); }
+.v2-dock-item { --icon-color: var(--color-secondary); position: relative; display: grid; place-items: center; width: 3.1rem; height: 3.1rem; border-radius: 1rem; color: var(--icon-color); text-decoration: none; transition: background-color var(--motion-duration) var(--motion-easing), transform var(--motion-duration) var(--motion-easing); }
+/* Icon colors (pixel-art set): amber folder, violet person (isotype hair), coral bubble (isotype blush). Each ≥ 3:1 on the page background. */
+.v2-dock-item--works { --icon-color: #C27C12; }
+.v2-dock-item--about { --icon-color: #704BAE; }
+.v2-dock-item--contact { --icon-color: #D9606D; }
+.v2-dock-item .dock-icon { display: block; width: 24px; height: 24px; }
+.v2-dock-item:hover { background: color-mix(in srgb, var(--icon-color) 10%, transparent); }
+.v2-dock-item.is-active { background: color-mix(in srgb, var(--icon-color) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--icon-color) 30%, transparent); }
+.v2-dock-item.is-active::after { content: ''; position: absolute; bottom: -.32rem; width: .3rem; height: .3rem; border-radius: 1px; background: var(--icon-color); }
+/* Works: closed folder by default, open folder on hover, focus and while active. */
+.v2-dock-item--works .dock-icon--open { display: none; }
+.v2-dock-item--works:is(:hover, :focus-visible, .is-active) .dock-icon--open { display: block; }
+.v2-dock-item--works:is(:hover, :focus-visible, .is-active) .dock-icon--closed { display: none; }
 /* Tooltip (desktop): the label appears above the icon on hover and keyboard focus */
 .v2-dock-label { position: absolute; bottom: calc(100% + .7rem); left: 50%; translate: -50% 4px; padding: .3rem .6rem; border-radius: .5rem; font-size: .72rem; font-weight: 500; white-space: nowrap; color: var(--color-background); background: var(--color-text); opacity: 0; pointer-events: none; transition: opacity var(--motion-duration) var(--motion-easing), translate var(--motion-duration) var(--motion-easing); }
 .v2-dock-item:hover .v2-dock-label, .v2-dock-item:focus-visible .v2-dock-label { opacity: 1; translate: -50% 0; }
@@ -33,7 +41,8 @@
 @media (hover: none), (max-width: 40rem) {
   .v2-shell { --dock-space: 7.25rem; }
   .v2-dock-item { width: 4.4rem; height: 3.6rem; grid-template-rows: auto auto; align-content: center; gap: .2rem; }
-  .v2-dock-label { position: static; translate: none; padding: 0; opacity: 1; background: none; color: inherit; font-size: .66rem; }
+  .v2-dock-label { position: static; translate: none; padding: 0; opacity: 1; background: none; color: var(--color-secondary); font-size: .66rem; }
+  .v2-dock-item.is-active .v2-dock-label { color: var(--color-text); font-weight: 600; }
   .v2-dock-item.is-active::after { display: none; }
 }
 @media (max-width: 56rem) {

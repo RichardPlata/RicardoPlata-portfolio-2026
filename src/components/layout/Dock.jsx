@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { HOME_WORKS_ID, homeWorksPath, scrollToSection } from '../../config/sections.js'
-import { AboutIcon, ContactIcon, WorksIcon } from './DockIcons.jsx'
+import { AboutIcon, ContactIcon, WorksIcon, WorksIconOpen } from './DockIcons.jsx'
 
 // Works points to the projects section of the Home; About and Contact are pages.
+// Works renders both folder icons; CSS shows the open one on hover, focus and when active.
+const WorksIcons = () => <><WorksIcon /><WorksIconOpen /></>
 const items = [
-  { key: 'works', to: homeWorksPath, Icon: WorksIcon },
+  { key: 'works', to: homeWorksPath, Icon: WorksIcons },
   { key: 'about', to: (lang) => `/${lang}/about`, Icon: AboutIcon },
   { key: 'contact', to: (lang) => `/${lang}/contact`, Icon: ContactIcon },
 ]
@@ -55,7 +57,7 @@ export default function Dock() {
           ? (event) => { if (scrollToSection(HOME_WORKS_ID)) event.preventDefault() }
           : undefined
         return <li key={key}>
-          <Link to={to(lang)} onClick={onClick} className={`v2-dock-item ${isActive ? 'is-active' : ''}`}
+          <Link to={to(lang)} onClick={onClick} className={`v2-dock-item v2-dock-item--${key} ${isActive ? 'is-active' : ''}`}
             aria-current={isCurrentPage ? 'page' : isActive ? 'true' : undefined}>
             <Icon />
             <span className="v2-dock-label">{t(`navigation.${key}`)}</span>
