@@ -1,0 +1,50 @@
+# Case study template (Portfolio V2)
+
+Every featured project uses the same narrative order. Skip a chapter when it doesn't apply, but keep the order.
+
+1. Project Cover (always)
+2. Overview & Context
+3. Research & Discovery
+4. Problem & Strategy
+5. Information Architecture & UX
+6. Visual Design & Design System
+7. Final Experience
+8. Reflection
+
+## Files
+
+- `src/content/cases/<slug>.js` — one file per project: metadata and the EN/ES copy, written as chapters made of blocks.
+- `src/content/cases/index.js` — registers the case. A registered slug replaces the legacy page at `/{lang}/work/<slug>`.
+- `src/components/case/CaseStudyTemplate.jsx` — cover, chapter index, chapters, "Up next".
+- `src/components/case/CaseBlocks.jsx` — the block types.
+- `src/components/case/CaseStudyTemplate.css` — template styles (light editorial, global tokens).
+
+## Block types
+
+| Type | Use |
+| --- | --- |
+| `text` | Short paragraphs |
+| `note` | Small honesty or scope note |
+| `callout` | Labeled statement (`tone: 'question'` for How Might We) |
+| `principle` | Large italic design principle |
+| `columns` | Two lists side by side (`ordered: true` for numbered) |
+| `comparison` | Competitor or option cards with grouped lists |
+| `definitions` | Numbered term + description (areas, screens) |
+| `tags` | Labeled pill list |
+| `swatches` | Color tokens (only real values from the product) |
+| `specs` | Label / value rows |
+| `media` | One wide image or video |
+| `gallery` | Two media side by side |
+| `split` | Text + list beside one media |
+| `lessons` | Reflection learnings in a grid |
+| `demo` | Embedded demo with "open in new tab" action |
+
+## Replacing a placeholder
+
+Any media entry without `src` renders as a gray panel with its label. To replace it:
+
+1. Export the image as WebP and save it in `src/assets/cases/<slug>/`.
+2. Import it at the top of the case file and set `src` on the matching entry in `media`
+   (add `type: 'video'` for MP4). Keep `ratio` matching the export.
+
+For the demo, set `demo.url` in the case file: the page embeds it and enables the "open in a new tab" link.

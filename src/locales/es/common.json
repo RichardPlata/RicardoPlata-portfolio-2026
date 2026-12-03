@@ -118,5 +118,12 @@
     "location": "Ubicado en México",
     "status": "Disponible para oportunidades",
     "email": "Correo"
+  },
+  "caseStudy": {
+    "pending": "Pendiente",
+    "onThisPage": "En esta página",
+    "projectInfo": "Información del proyecto",
+    "tags": "Disciplinas del proyecto",
+    "upNext": "Siguiente proyecto"
   }
 }

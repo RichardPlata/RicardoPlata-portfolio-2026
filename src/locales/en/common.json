@@ -118,5 +118,12 @@
     "location": "Based in Mexico",
     "status": "Available for opportunities",
     "email": "Email"
+  },
+  "caseStudy": {
+    "pending": "To be added",
+    "onThisPage": "On this page",
+    "projectInfo": "Project information",
+    "tags": "Project disciplines",
+    "upNext": "Up next"
   }
 }

@@ -6,8 +6,8 @@
 import { auraProjectsVideo, kokoroProjects, shineProjectsVideo } from './mediaAssets.js'
 
 export const professionalProjects = [
-  // Pending: demo URL, media and case study content.
-  { slug: 'financial-intelligence', title: 'Financial Intelligence', typeKey: 'types.productDesign', layoutVariant: 'lead', order: 1, upcoming: true },
+  // Case study: src/content/cases/financial-intelligence.js (media and demo URL pending).
+  { slug: 'financial-intelligence', title: 'Financial Intelligence', typeKey: 'types.productDesign', layoutVariant: 'lead', order: 1 },
   // Pending: demo URL and new media without cake customization; case study copy to be rewritten.
   { slug: 'kokoro', title: 'Kokoro Bake Studio', typeKey: 'types.brandEcommerce', layoutVariant: 'support', order: 2, image: kokoroProjects, upcoming: true },
   { slug: 'shine-cleaning', title: 'Shine Cleaning', typeKey: 'types.webDesign', layoutVariant: 'support', order: 3, video: shineProjectsVideo },

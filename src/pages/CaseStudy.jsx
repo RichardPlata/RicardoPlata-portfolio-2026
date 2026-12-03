@@ -6,6 +6,8 @@ import Footer from '../components/Footer.jsx'
 import NotFound from './NotFound.jsx'
 import { caseStudies } from '../data/caseStudies.js'
 import LazyVideo from '../components/LazyVideo.jsx'
+import CaseStudyTemplate from '../components/case/CaseStudyTemplate.jsx'
+import { cases } from '../content/cases/index.js'
 
 const MAX_CASE_IMAGES = 3
 
@@ -24,7 +26,9 @@ export default function CaseStudy() {
   const contentRef = useRef(null)
   const { lang, slug } = useParams()
   const { i18n, t } = useTranslation()
-  const study = caseStudies[slug]
+  // Cases migrated to the shared template take precedence over the legacy data.
+  const templateStudy = cases[slug]
+  const study = templateStudy || caseStudies[slug]
   const supported = lang === 'en' || lang === 'es'
   const copy = study?.[lang]
 
@@ -74,6 +78,13 @@ export default function CaseStudy() {
     <a className="skip-link" href="#case-content">{t('skip')}</a>
     <Header framed />
     <main ref={contentRef} id="case-content" className="case-article content-frame" tabIndex={-1}>
+      {templateStudy ? <>
+        <CaseStudyTemplate study={templateStudy} lang={lang} />
+        <div className="case-bottom-actions">
+          <button className="case-top-button" type="button" onClick={() => window.scrollTo({ top: 0, left: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>↑ {t('footer.backToTop')}</button>
+          <Link className="case-return" to={`/${lang}#work`}>← {t('projectIndex.back')}</Link>
+        </div>
+      </> : <>
       <header className="case-hero" data-case-reveal>
         <p className="case-eyebrow">{study.role} · {study.tools}</p>
         <h1>{study.title}</h1>
@@ -124,6 +135,7 @@ export default function CaseStudy() {
         <button className="case-top-button" type="button" onClick={() => window.scrollTo({ top: 0, left: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>↑ {t('footer.backToTop')}</button>
         <Link className="case-return" to={`/${lang}#work`}>← {t('projectIndex.back')}</Link>
       </div>
+      </>}
     </main>
     <Footer />
   </div>
