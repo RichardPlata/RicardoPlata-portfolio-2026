@@ -2,10 +2,15 @@ import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { professionalProjects } from '../../data/projects.js'
 import LazyVideo from '../LazyVideo.jsx'
+import useLightMedia from '../../hooks/useLightMedia.js'
 
+// Cards never load a 3D app. Video previews play only on larger screens;
+// small screens, reduced motion and Save-Data get the poster image instead.
 function WorkMedia({ project }) {
+  const light = useLightMedia()
   const media = project.media
-  if (media?.type === 'video') return <LazyVideo src={media.src} className="work-media-video" ariaLabel={project.title} rootMargin="300px" />
+  if (media?.type === 'video' && light) return <img src={media.poster} alt="" loading="lazy" decoding="async" />
+  if (media?.type === 'video') return <LazyVideo src={media.src} poster={media.poster} className="work-media-video" ariaLabel={project.title} rootMargin="300px" />
   if (media?.type === 'image') return <img className={media.fit === 'contain' ? 'is-contained' : ''} src={media.src} alt="" loading="lazy" decoding="async" />
   return <span className="work-media-pending">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="15" rx="2" /><path d="m3.5 16 5-5 4 4 3-3 5 5" /><circle cx="15.5" cy="9" r="1.5" /></svg>

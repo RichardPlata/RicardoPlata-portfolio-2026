@@ -1,7 +1,7 @@
 // The four featured projects, in display order. Used by the Works page and by
 // "Up next" in case studies. Case study content lives in src/content/cases/.
 // GU-QI and A+ Hardwood are not listed here; their legacy pages stay reachable by URL.
-import { auraProjectsVideo, shine1 } from './mediaAssets.js'
+import { auraProjectsPoster, auraProjectsVideo, shine1 } from './mediaAssets.js'
 
 export const professionalProjects = [
   {
@@ -38,6 +38,6 @@ export const professionalProjects = [
       en: 'An interactive 3D concept connecting a car with its digital cockpit.',
       es: 'Un concepto 3D interactivo que conecta un auto con su cabina digital.',
     },
-    media: { type: 'video', src: auraProjectsVideo },
+    media: { type: 'video', src: auraProjectsVideo, poster: auraProjectsPoster },
   },
 ]

@@ -57,3 +57,13 @@ Any media entry without `src` renders as a gray panel that shows only its descri
    (add `type: 'video'` for MP4). Keep `ratio` matching the export.
 
 For the demo, set `demo.url` in the case file: the page embeds it and enables the "open in a new tab" link.
+
+**Optional slots.** A media entry with `optional: true` (or a `demo` block with `optional: true`) is hidden until its
+asset or URL exists. Use it for resources that may not be produced, so the page never shows them as missing.
+
+**Video.** Give video entries a `poster` (a WebP frame in `src/assets/posters/`). Videos are muted, lazy-loaded and
+autoplay only on larger screens; on phones, with reduced motion or Save-Data they show the poster with play controls
+and download nothing until played. Project cards on the Home never load a video on phones.
+
+**Images.** Prefer WebP (or AVIF) around 2000 px wide. PNG originals placed in `src/assets/images/` are still bundled
+(the folder is loaded with `import.meta.glob`), so keep only the files in use there.

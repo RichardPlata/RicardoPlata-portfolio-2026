@@ -1,57 +1,54 @@
 import { useEffect, useRef, useState } from 'react'
+import useLightMedia from '../hooks/useLightMedia.js'
 
-export default function LazyVideo({ src, className = '', ariaLabel, rootMargin = '420px', autoPlay = true }) {
+// Muted, looping video that only loads near the viewport.
+// On small screens, with reduced motion or Save-Data, it never autoplays: it shows the
+// poster with native controls and downloads nothing until the visitor presses play.
+export default function LazyVideo({ src, poster, className = '', ariaLabel, rootMargin = '420px', autoPlay = true }) {
   const videoRef = useRef(null)
   const [active, setActive] = useState(false)
-  const [reducedMotion, setReducedMotion] = useState(false)
-
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const update = () => setReducedMotion(media.matches)
-    update()
-    media.addEventListener('change', update)
-    return () => media.removeEventListener('change', update)
-  }, [])
+  const light = useLightMedia()
+  const shouldAutoPlay = autoPlay && !light
 
   useEffect(() => {
     const node = videoRef.current
     if (!node || !('IntersectionObserver' in window)) {
       setActive(true)
-      return
+      return undefined
     }
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         setActive(true)
-        if (node.readyState >= 2 && autoPlay && !reducedMotion) node.play().catch(() => {})
+        if (node.readyState >= 2 && shouldAutoPlay) node.play().catch(() => {})
       } else if (node.readyState >= 2) {
         node.pause()
       }
     }, { rootMargin, threshold: 0.01 })
     observer.observe(node)
     return () => observer.disconnect()
-  }, [autoPlay, reducedMotion, rootMargin])
+  }, [shouldAutoPlay, rootMargin])
 
   useEffect(() => {
-    if (!active || !videoRef.current) return
+    if (!active || !videoRef.current || !shouldAutoPlay) return undefined
     const node = videoRef.current
-    const play = () => {
-      if (autoPlay && !reducedMotion) node.play().catch(() => {})
-    }
+    const play = () => node.play().catch(() => {})
     node.addEventListener('loadeddata', play, { once: true })
     play()
     return () => node.removeEventListener('loadeddata', play)
-  }, [active, autoPlay, reducedMotion])
+  }, [active, shouldAutoPlay])
 
   return (
     <video
       ref={videoRef}
       className={className}
       src={active ? src : undefined}
-      autoPlay={autoPlay && !reducedMotion}
+      poster={poster}
+      autoPlay={shouldAutoPlay}
+      controls={!shouldAutoPlay}
       muted
       loop
       playsInline
-      preload={active ? 'metadata' : 'none'}
+      preload={active && shouldAutoPlay ? 'metadata' : 'none'}
       aria-label={ariaLabel}
     />
   )

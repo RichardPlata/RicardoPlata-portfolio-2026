@@ -129,7 +129,7 @@
     "status": {
       "defined": "Defined",
       "hypothesis": "Hypothesis",
-      "in-progress": "In progress"
+      "in-progress": "Next stage"
     }
   },
   "home": {

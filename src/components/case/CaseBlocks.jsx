@@ -6,7 +6,7 @@ export function CaseMedia({ item, caption, priority = false }) {
   const style = { aspectRatio: ratio.replace('/', ' / ') }
   let content
   if (item?.src && item.type === 'video') {
-    content = <LazyVideo src={item.src} className="cs-media-video" ariaLabel={item.label} rootMargin={priority ? '180px' : '420px'} autoPlay />
+    content = <LazyVideo src={item.src} poster={item.poster} className="cs-media-video" ariaLabel={item.label} rootMargin={priority ? '180px' : '420px'} autoPlay />
   } else if (item?.src) {
     content = <img src={item.src} alt={item.alt || item.label} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'} decoding="async" />
   } else {
@@ -37,6 +37,9 @@ function Demo({ block }) {
     </div>}
   </div>
 }
+
+// Slots marked `optional: true` stay hidden until their asset (or demo URL) is supplied.
+const hidden = (item) => item?.optional && !item.src
 
 export function CaseBlock({ block }) {
   switch (block.type) {
@@ -84,9 +87,13 @@ export function CaseBlock({ block }) {
     case 'specs':
       return <dl className="cs-specs">{block.items.map((s) => <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl>
     case 'media':
+      if (hidden(block.item)) return null
       return <div className="cs-wide"><CaseMedia item={block.item} caption={block.caption} /></div>
-    case 'gallery':
-      return <div className="cs-wide cs-gallery">{block.items.map((g) => <CaseMedia key={g.item.label} item={g.item} caption={g.caption} />)}</div>
+    case 'gallery': {
+      const items = block.items.filter((g) => !hidden(g.item))
+      if (!items.length) return null
+      return <div className={`cs-wide cs-gallery ${items.length === 1 ? 'cs-gallery--single' : ''}`}>{items.map((g) => <CaseMedia key={g.item.label} item={g.item} caption={g.caption} />)}</div>
+    }
     case 'split':
       return <div className="cs-wide cs-split">
         <div className="cs-split-copy">
@@ -130,6 +137,7 @@ export function CaseBlock({ block }) {
         <dd>{l.body}</dd>
       </div>)}</dl>
     case 'demo':
+      if (block.optional && !block.demo?.url) return null
       return <div className="cs-wide"><Demo block={block} /></div>
     default:
       return null

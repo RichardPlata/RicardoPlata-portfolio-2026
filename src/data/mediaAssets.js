@@ -20,12 +20,18 @@ export const kokoro2 = resolveAsset(imageAssets, 'Kokoro-CaseStudy2.png')
 export const kokoro3 = resolveAsset(imageAssets, 'Kokoro-CaseStudy3.png')
 export const kokoroProjects = resolveAsset(imageAssets, 'Kokoro-Projects.png')
 
-export const shine1 = resolveAsset(imageAssets, 'ShineCleaning-CaseStudy1.png')
-export const shine2 = resolveAsset(imageAssets, 'ShineCleaning-CaseStudy2.png')
-export const shine3 = resolveAsset(imageAssets, 'ShineCleaning-CaseStudy3.png')
+export const shine1 = resolveAsset(imageAssets, 'ShineCleaning-CaseStudy1.webp')
+export const shine2 = resolveAsset(imageAssets, 'ShineCleaning-CaseStudy2.webp')
+export const shine3 = resolveAsset(imageAssets, 'ShineCleaning-CaseStudy3.webp')
 
 export const auraProjectsVideo = resolveAsset(videoAssets, 'AURA-video-projects.mp4')
 export const auraDriveModesVideo = resolveAsset(videoAssets, 'Aura-drivemodes-video.mp4')
 export const auraExteriorVideo = resolveAsset(videoAssets, 'Aura-exteriortocockpit-video.mp4')
 export const hardwoodProjectsVideo = resolveAsset(videoAssets, 'hardwood-video-projects.mp4')
 export const shineProjectsVideo = resolveAsset(videoAssets, 'ShineCleaning-video-projects.mp4')
+
+// Poster frames (WebP) shown before a video loads, and instead of it on small screens.
+export { default as auraProjectsPoster } from '../assets/posters/AURA-video-projects.webp'
+export { default as auraDriveModesPoster } from '../assets/posters/Aura-drivemodes-video.webp'
+export { default as auraExteriorPoster } from '../assets/posters/Aura-exteriortocockpit-video.webp'
+export { default as shineProjectsPoster } from '../assets/posters/ShineCleaning-video-projects.webp'

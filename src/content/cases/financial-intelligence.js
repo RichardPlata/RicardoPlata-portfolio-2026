@@ -9,14 +9,18 @@
 // for video, `type: 'video'`. Demo: set `demo.url` to embed it and show the "open" link.
 
 const media = {
-  cover: { src: null, ratio: '16/9' },
+  cover: { src: null, type: 'video', poster: null, ratio: '16/9' },
   overview: { src: null, ratio: '16/10' },
   incomeExpenses: { src: null, ratio: '4/3' },
   insights: { src: null, ratio: '4/3' },
   cashFlow: { src: null, ratio: '16/10' },
   transactions: { src: null, ratio: '4/3' },
-  architecture: { src: null, ratio: '16/9' },
-  nexus: { src: null, ratio: '16/9' },
+  architecture: { src: null, ratio: '16/9', optional: true },
+  nexusTokens: { src: null, ratio: '4/3' },
+  nexusComponents: { src: null, ratio: '4/3' },
+  // Dark mode slots stay hidden until screenshots exist (the current demo has no dark theme).
+  overviewDark: { src: null, ratio: '4/3', optional: true },
+  cashFlowDark: { src: null, ratio: '4/3', optional: true },
 }
 
 const demo = { url: null }
@@ -50,7 +54,7 @@ export default {
         { label: 'Design system', value: 'Nexus' },
         { label: 'Data', value: 'Simulated — portfolio concept' },
       ],
-      media: { ...media.cover, label: 'Product walkthrough — video' },
+      media: { ...media.cover, label: 'Product walkthrough video' },
     },
     chapters: [
       {
@@ -142,24 +146,31 @@ export default {
             { label: 'Elevation', value: 'Two soft shadows: raised elements and overlays' },
           ] },
           { type: 'tags', label: 'What Nexus covers', items: ['Color tokens', 'Typography', 'Spacing & layout', 'Borders & radii', 'Shadows', 'Reusable components', 'Data visualization'] },
-          { type: 'media', item: { ...media.nexus, label: 'Nexus design system — tokens and components' } },
+          { type: 'gallery', items: [
+            { item: { ...media.nexusTokens, label: 'Nexus — tokens' } },
+            { item: { ...media.nexusComponents, label: 'Nexus — components' } },
+          ] },
         ],
       },
       {
         id: 'final-experience', nav: 'Final experience', eyebrow: 'Final Experience',
         title: 'From the summary to the evidence behind it.',
         blocks: [
-          { type: 'media', item: { ...media.overview, label: 'Overview — screenshot' }, caption: 'Overview — the current financial situation at a glance, with insights in the same view.' },
+          { type: 'media', item: { ...media.overview, label: 'Overview — light mode' }, caption: 'Overview — the current financial situation at a glance, with insights in the same view.' },
           { type: 'gallery', items: [
-            { item: { ...media.insights, label: 'Overview — insight cards' }, caption: 'Insights — each observation shows its impact and links to the area that supports it, such as “View cash flow estimate”.' },
-            { item: { ...media.incomeExpenses, label: 'Income & Expenses — screenshot' }, caption: 'Income & Expenses — income, expenses and net balance compared, with category breakdowns.' },
+            { item: { ...media.insights, label: 'Insights — Overview section' }, caption: 'Insights — each observation shows its impact and links to the area that supports it, such as “View cash flow estimate”.' },
+            { item: { ...media.incomeExpenses, label: 'Income & Expenses — light mode' }, caption: 'Income & Expenses — income, expenses and net balance compared, with category breakdowns.' },
           ] },
-          { type: 'media', item: { ...media.cashFlow, label: 'Cash Flow — screenshot' }, caption: 'Cash Flow — historical balance and a 30-day projection, with every estimate labeled.' },
+          { type: 'media', item: { ...media.cashFlow, label: 'Cash Flow — light mode' }, caption: 'Cash Flow — historical balance and a 30-day projection, with every estimate labeled.' },
+          { type: 'gallery', items: [
+            { item: { ...media.overviewDark, label: 'Overview — dark mode' } },
+            { item: { ...media.cashFlowDark, label: 'Cash Flow — dark mode' } },
+          ] },
           { type: 'split', title: 'Estimates are never presented as facts', body: 'The projection is marked as an estimate and lists the assumptions it is based on. These are the assumptions shown in the product:', list: [
             'Recurring income and expenses repeat on their usual dates.',
             'Other items continue at the average daily amount of the month so far.',
             'No new clients, price changes or one-off costs.',
-          ], item: { ...media.transactions, label: 'Transactions — detail' }, caption: 'Transactions — a searchable, filterable record of every movement.' },
+          ], item: { ...media.transactions, label: 'Transactions — light mode' }, caption: 'Transactions — a searchable, filterable record of every movement.' },
           { type: 'demo', label: 'Interactive demo', action: 'Open the demo in a new tab', demo },
         ],
       },
@@ -191,7 +202,7 @@ export default {
         { label: 'Sistema de diseño', value: 'Nexus' },
         { label: 'Datos', value: 'Simulados — concepto de portafolio' },
       ],
-      media: { ...media.cover, label: 'Recorrido del producto — video' },
+      media: { ...media.cover, label: 'Video del recorrido del producto' },
     },
     chapters: [
       {
@@ -283,24 +294,31 @@ export default {
             { label: 'Elevación', value: 'Dos sombras suaves: elementos elevados y capas superpuestas' },
           ] },
           { type: 'tags', label: 'Qué cubre Nexus', items: ['Tokens de color', 'Tipografía', 'Espaciado y layout', 'Bordes y radios', 'Sombras', 'Componentes reutilizables', 'Visualización de datos'] },
-          { type: 'media', item: { ...media.nexus, label: 'Sistema de diseño Nexus — tokens y componentes' } },
+          { type: 'gallery', items: [
+            { item: { ...media.nexusTokens, label: 'Nexus — tokens' } },
+            { item: { ...media.nexusComponents, label: 'Nexus — componentes' } },
+          ] },
         ],
       },
       {
         id: 'final-experience', nav: 'Resultado', eyebrow: 'Experiencia final',
         title: 'Del resumen a la evidencia que lo respalda.',
         blocks: [
-          { type: 'media', item: { ...media.overview, label: 'Overview — captura' }, caption: 'Overview — la situación financiera actual de un vistazo, con los insights en la misma vista.' },
+          { type: 'media', item: { ...media.overview, label: 'Overview — modo claro' }, caption: 'Overview — la situación financiera actual de un vistazo, con los insights en la misma vista.' },
           { type: 'gallery', items: [
-            { item: { ...media.insights, label: 'Overview — tarjetas de insights' }, caption: 'Insights — cada observación muestra su impacto y enlaza con el área que la respalda, como “View cash flow estimate”.' },
-            { item: { ...media.incomeExpenses, label: 'Income & Expenses — captura' }, caption: 'Income & Expenses — ingresos, gastos y balance neto comparados, con desglose por categorías.' },
+            { item: { ...media.insights, label: 'Insights — sección de Overview' }, caption: 'Insights — cada observación muestra su impacto y enlaza con el área que la respalda, como “View cash flow estimate”.' },
+            { item: { ...media.incomeExpenses, label: 'Income & Expenses — modo claro' }, caption: 'Income & Expenses — ingresos, gastos y balance neto comparados, con desglose por categorías.' },
           ] },
-          { type: 'media', item: { ...media.cashFlow, label: 'Cash Flow — captura' }, caption: 'Cash Flow — balance histórico y proyección a 30 días, con cada estimación señalada.' },
+          { type: 'media', item: { ...media.cashFlow, label: 'Cash Flow — modo claro' }, caption: 'Cash Flow — balance histórico y proyección a 30 días, con cada estimación señalada.' },
+          { type: 'gallery', items: [
+            { item: { ...media.overviewDark, label: 'Overview — modo oscuro' } },
+            { item: { ...media.cashFlowDark, label: 'Cash Flow — modo oscuro' } },
+          ] },
           { type: 'split', title: 'Una estimación nunca se presenta como un hecho', body: 'La proyección está marcada como estimación y enumera los supuestos en los que se basa. Estos son los supuestos que muestra el producto:', list: [
             'Los ingresos y gastos recurrentes se repiten en sus fechas habituales.',
             'Los demás movimientos continúan al promedio diario del mes hasta la fecha.',
             'Sin clientes nuevos, cambios de precio ni gastos únicos.',
-          ], item: { ...media.transactions, label: 'Transactions — detalle' }, caption: 'Transactions — un registro de cada movimiento con búsqueda y filtros.' },
+          ], item: { ...media.transactions, label: 'Transactions — modo claro' }, caption: 'Transactions — un registro de cada movimiento con búsqueda y filtros.' },
           { type: 'demo', label: 'Demo interactivo', action: 'Abrir el demo en una pestaña nueva', demo },
         ],
       },

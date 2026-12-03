@@ -1,10 +1,16 @@
-// Kokoro Cakes & Desserts — case study content (EN/ES). Product design project in progress.
+// Kokoro Cakes & Desserts — case study content (EN/ES). Product design concept with a defined
+// brand direction, product strategy and requirements. Research, user testing and the app
+// implementation are not done yet, and the copy says so.
 // Chapter `status`: 'defined' (decision taken) · 'hypothesis' (to be validated) · 'in-progress'.
 // Planned features are requirements, not implemented features. No research results,
 // validation or outcomes exist yet. Custom cake design is out of scope.
 // Do not use the previous Kokoro Bake Studio images (they show the discontinued customization flow).
 
 const p = (ratio = '16/9') => ({ src: null, ratio })
+// Optional slot: hidden until an asset is supplied.
+const o = (ratio = '16/9') => ({ src: null, ratio, optional: true })
+// Interactive prototype: the block appears only when `url` is set.
+const prototype = { url: null }
 
 export default {
   slug: 'kokoro',
@@ -13,17 +19,17 @@ export default {
 
   en: {
     cover: {
-      label: 'Product design in progress',
+      label: 'Product design concept',
       subtitle: 'A digital bakery experience exploring the intersection of Mexican and Japanese pastry, built around creative flavors, seasonal collections and meaningful moments.',
-      intro: 'Kokoro Cakes & Desserts is a digital product concept for a single bakery: a place to discover creative desserts and order them in advance. The project grows an earlier five-screen ordering concept into a complete product design initiative, from strategy and research to a design system and a functional prototype.',
+      intro: 'Kokoro Cakes & Desserts is a digital product concept for a single bakery: a place to discover creative desserts and order them in advance. It turns an earlier five-screen ordering concept into a complete product proposal, with a defined brand direction, product strategy and requirements.',
       tags: ['Product Design', 'UX/UI', 'Brand Identity', 'E-commerce'],
       meta: [
         { label: 'Category', value: 'Product Design · UX/UI' },
         { label: 'Role', value: 'Product Designer' },
         { label: 'Scope', value: 'Research, UX/UI, Design System and Prototyping' },
-        { label: 'Status', value: 'In progress' },
+        { label: 'Status', value: 'Product direction defined' },
       ],
-      media: { ...p('16/9'), label: 'Kokoro — hero visual' },
+      media: { src: null, type: 'video', poster: null, ratio: '16/9', label: 'Product walkthrough video' },
     },
     chapters: [
       {
@@ -32,7 +38,7 @@ export default {
         blocks: [
           { type: 'text', body: [
             'Kokoro explores how a bakery can combine Mexican and Japanese culinary inspiration through a permanent menu and seasonal collections, while giving customers a clear and convenient way to order.',
-            'The case study documents the project as it develops. Each chapter says whether it describes a decision already taken, a hypothesis to validate, or work in progress.',
+            'Where it helps, chapters are marked as a decision already taken, a hypothesis to validate, or the next stage of the project.',
           ] },
           { type: 'specs', items: [
             { label: 'Product', value: 'Mobile bakery ordering experience' },
@@ -53,7 +59,10 @@ export default {
             'An earlier identity exploration combined Japanese minimalism with Mexican references, particularly Talavera, and set a warm, curious and contemporary personality. The digital product builds on that foundation and translates it into a practical shopping experience.',
           ] },
           { type: 'tags', label: 'Brand personality', items: ['Warm', 'Curious', 'Nostalgic', 'Contemporary', 'Creative', 'Experimental'] },
-          { type: 'media', item: { ...p('16/9'), label: 'Brand identity — logo and visual references' } },
+          { type: 'gallery', items: [
+            { item: { ...p('4/3'), label: 'Brand identity — primary logo' } },
+            { item: { ...p('4/3'), label: 'Brand identity — visual applications' } },
+          ] },
         ],
       },
       {
@@ -66,7 +75,7 @@ export default {
           ] },
           { type: 'tags', label: 'Areas the redesign explores', items: ['Product discovery', 'Permanent and seasonal catalog', 'Cross-cultural pastry differentiation', 'Advance ordering', 'Delivery', 'Customer accounts', 'Product information', 'Loyalty', 'Post-purchase experience'] },
           { type: 'note', body: 'These are areas to explore, not validated user problems.' },
-          { type: 'media', item: { ...p('16/9'), label: 'Product opportunity — diagram' } },
+          { type: 'media', item: { ...o('16/9'), label: 'Product opportunity — diagram' } },
         ],
       },
       {
@@ -83,8 +92,8 @@ export default {
             { title: 'Market', body: 'Where are the opportunities for a single bakery with a cross-cultural menu?' },
           ] },
           { type: 'gallery', items: [
-            { item: { ...p('4/3'), label: 'Culinary research — board' } },
-            { item: { ...p('4/3'), label: 'Competitor benchmarking — board' } },
+            { item: { ...o('4/3'), label: 'Culinary research — board' } },
+            { item: { ...o('4/3'), label: 'Competitor benchmarking — board' } },
           ] },
         ],
       },
@@ -98,7 +107,7 @@ export default {
             { title: 'Needs to investigate', list: ['Discover products with familiar and new flavors', 'Find desserts for family gatherings and celebrations', 'Order conveniently', 'Understand ingredients and allergens', 'Know clearly when and how an order arrives'] },
           ] },
           { type: 'note', body: 'These audiences and needs are hypotheses, not validated personas or research findings.' },
-          { type: 'media', item: { ...p('21/9'), label: 'Problem definition — needs, pain points and How Might We' } },
+          { type: 'media', item: { ...o('21/9'), label: 'Problem definition — needs, pain points and How Might We' } },
         ],
       },
       {
@@ -113,7 +122,7 @@ export default {
             { title: 'Decisions taken', list: ['A single bakery with its own catalog', 'Delivery as the fulfillment model', 'A bilingual experience, English and Spanish', 'Browsing is open; an account is required to order'] },
             { title: 'Out of scope', list: ['Marketplace or multi-vendor platform', 'A platform for independent bakers', 'Custom cake design or configuration'] },
           ] },
-          { type: 'media', item: { ...p('16/9'), label: 'Product strategy — feature prioritization' } },
+          { type: 'media', item: { ...o('16/9'), label: 'Product strategy — feature prioritization' } },
         ],
       },
       {
@@ -145,8 +154,8 @@ export default {
             { title: 'Order confirmed' }, { title: 'Preparing' }, { title: 'Ready for delivery' }, { title: 'Out for delivery' }, { title: 'Delivered' },
           ], caption: 'Order tracking states defined for the product.' },
           { type: 'gallery', items: [
-            { item: { ...p('4/3'), label: 'Sitemap' } },
-            { item: { ...p('4/3'), label: 'User flows' } },
+            { item: { ...p('4/3'), label: 'Information architecture' } },
+            { item: { ...p('4/3'), label: 'User flow' } },
           ] },
         ],
       },
@@ -155,7 +164,7 @@ export default {
         title: 'Turning requirements into usable journeys.',
         blocks: [
           { type: 'text', body: ['UX design will translate the requirements into journeys for discovery, product details, search and filters, cart, checkout, order tracking and account management.'] },
-          { type: 'media', item: { ...p('16/9'), label: 'Wireframes — key journeys' } },
+          { type: 'media', item: { ...o('16/9'), label: 'Wireframes — key journeys' } },
         ],
       },
       {
@@ -164,8 +173,8 @@ export default {
         blocks: [
           { type: 'text', body: ['A design system will give the app its foundations — tokens, color, typography and spacing — and its components, variants, interaction states and accessibility rules, so the brand stays consistent from the catalog to checkout.'] },
           { type: 'gallery', items: [
-            { item: { ...p('4/3'), label: 'Design system — foundations' } },
-            { item: { ...p('4/3'), label: 'Design system — components' } },
+            { item: { ...o('4/3'), label: 'Design system — foundations' } },
+            { item: { ...o('4/3'), label: 'Design system — components' } },
           ] },
         ],
       },
@@ -174,7 +183,17 @@ export default {
         title: 'The screens, group by group.',
         blocks: [
           { type: 'tags', label: 'Planned screen groups', items: ['Home & Discover', 'Catalog & Categories', 'Product Details', 'Seasonal Collections', 'Wishlist', 'Shopping Cart', 'Checkout', 'Account', 'Order Tracking', 'Loyalty & Rewards'] },
-          { type: 'media', item: { ...p('16/9'), label: 'High-fidelity UI' } },
+          { type: 'note', body: 'Concept screens from the design and prototype — not a released application.' },
+          { type: 'gallery', items: [
+            { item: { ...p('4/5'), label: 'Home / discovery' } },
+            { item: { ...p('4/5'), label: 'Catalog' } },
+            { item: { ...p('4/5'), label: 'Categories' } },
+            { item: { ...p('4/5'), label: 'Product details' } },
+            { item: { ...p('4/5'), label: 'Seasonal collections' } },
+            { item: { ...p('4/5'), label: 'Wishlist' } },
+            { item: { ...p('4/5'), label: 'Shopping cart' } },
+            { item: { ...o('4/5'), label: 'Checkout' } },
+          ] },
         ],
       },
       {
@@ -182,7 +201,7 @@ export default {
         title: 'From design documentation to a working prototype.',
         blocks: [
           { type: 'text', body: ['The application will be prototyped with support from Claude Code, following the approved design documentation and product requirements.'] },
-          { type: 'media', item: { ...p('16/9'), label: 'Interactive prototype' } },
+          { type: 'demo', optional: true, label: 'Interactive prototype', action: 'Open the prototype in a new tab', demo: prototype },
         ],
       },
       {
@@ -195,9 +214,9 @@ export default {
       },
       {
         id: 'reflection', nav: 'Reflection', eyebrow: 'Outcome & reflection',
-        title: 'Where the project stands.',
+        title: 'A defined product direction.',
         blocks: [
-          { type: 'text', body: ['Kokoro has a defined direction — two product lines, a single bakery, delivery, a bilingual experience — and a clear scope. Research, design and validation are the next stages. This section will explain what was designed, how the experience evolved and what I learned, once there is evidence to support it.'] },
+          { type: 'text', body: ['Kokoro brings together a brand foundation, a product strategy — a single bakery, a permanent menu and seasonal collections, delivery, a bilingual experience — and a complete set of requirements for discovering, ordering and coming back.', 'What it is not yet: research has not been carried out, the experience has not been tested with users, and the application has not been implemented. Outcomes and learnings will be added here once there is evidence to support them.'] },
         ],
       },
     ],
@@ -205,17 +224,17 @@ export default {
 
   es: {
     cover: {
-      label: 'Diseño de producto en proceso',
+      label: 'Concepto de diseño de producto',
       subtitle: 'Una experiencia digital de repostería que explora el cruce entre la pastelería mexicana y japonesa, construida alrededor de sabores creativos, colecciones de temporada y momentos significativos.',
-      intro: 'Kokoro Cakes & Desserts es un concepto de producto digital para una sola pastelería: un lugar para descubrir postres creativos y pedirlos con anticipación. El proyecto convierte un concepto anterior de pedido en cinco pantallas en una iniciativa completa de Product Design, desde la estrategia y la investigación hasta un sistema de diseño y un prototipo funcional.',
+      intro: 'Kokoro Cakes & Desserts es un concepto de producto digital para una sola pastelería: un lugar para descubrir postres creativos y pedirlos con anticipación. Convierte un concepto anterior de pedido en cinco pantallas en una propuesta de producto completa, con dirección de marca, estrategia de producto y requisitos definidos.',
       tags: ['Product Design', 'UX/UI', 'Identidad de marca', 'E-commerce'],
       meta: [
         { label: 'Categoría', value: 'Product Design · UX/UI' },
         { label: 'Rol', value: 'Product Designer' },
         { label: 'Alcance', value: 'Investigación, UX/UI, sistema de diseño y prototipado' },
-        { label: 'Estado', value: 'En proceso' },
+        { label: 'Estado', value: 'Dirección de producto definida' },
       ],
-      media: { ...p('16/9'), label: 'Kokoro — imagen principal' },
+      media: { src: null, type: 'video', poster: null, ratio: '16/9', label: 'Video del recorrido del producto' },
     },
     chapters: [
       {
@@ -224,7 +243,7 @@ export default {
         blocks: [
           { type: 'text', body: [
             'Kokoro explora cómo una pastelería puede combinar inspiración culinaria mexicana y japonesa a través de un menú permanente y colecciones de temporada, ofreciendo una forma clara y cómoda de hacer pedidos.',
-            'El case study documenta el proyecto mientras avanza. Cada capítulo indica si describe una decisión ya tomada, una hipótesis por validar o trabajo en proceso.',
+            'Donde aporta contexto, los capítulos se marcan como decisión tomada, hipótesis por validar o siguiente etapa del proyecto.',
           ] },
           { type: 'specs', items: [
             { label: 'Producto', value: 'Experiencia móvil de pedidos de pastelería' },
@@ -245,7 +264,10 @@ export default {
             'Una exploración de identidad anterior combinó el minimalismo japonés con referencias mexicanas, en particular la Talavera, y definió una personalidad cálida, curiosa y contemporánea. El producto digital parte de esa base y la traduce en una experiencia de compra práctica.',
           ] },
           { type: 'tags', label: 'Personalidad de marca', items: ['Cálida', 'Curiosa', 'Nostálgica', 'Contemporánea', 'Creativa', 'Experimental'] },
-          { type: 'media', item: { ...p('16/9'), label: 'Identidad de marca — logo y referencias visuales' } },
+          { type: 'gallery', items: [
+            { item: { ...p('4/3'), label: 'Identidad de marca — logo principal' } },
+            { item: { ...p('4/3'), label: 'Identidad de marca — aplicaciones visuales' } },
+          ] },
         ],
       },
       {
@@ -258,7 +280,7 @@ export default {
           ] },
           { type: 'tags', label: 'Áreas que explora el rediseño', items: ['Descubrimiento de productos', 'Catálogo permanente y de temporada', 'Diferenciación culinaria intercultural', 'Pedidos anticipados', 'Entrega a domicilio', 'Cuentas de cliente', 'Información de producto', 'Lealtad', 'Experiencia posterior a la compra'] },
           { type: 'note', body: 'Son áreas por explorar, no problemas de usuario validados.' },
-          { type: 'media', item: { ...p('16/9'), label: 'Oportunidad de producto — diagrama' } },
+          { type: 'media', item: { ...o('16/9'), label: 'Oportunidad de producto — diagrama' } },
         ],
       },
       {
@@ -275,8 +297,8 @@ export default {
             { title: 'Mercado', body: '¿Dónde están las oportunidades para una sola pastelería con un menú intercultural?' },
           ] },
           { type: 'gallery', items: [
-            { item: { ...p('4/3'), label: 'Investigación culinaria — tablero' } },
-            { item: { ...p('4/3'), label: 'Benchmarking de competidores — tablero' } },
+            { item: { ...o('4/3'), label: 'Investigación culinaria — tablero' } },
+            { item: { ...o('4/3'), label: 'Benchmarking de competidores — tablero' } },
           ] },
         ],
       },
@@ -290,7 +312,7 @@ export default {
             { title: 'Necesidades por investigar', list: ['Descubrir productos con sabores conocidos y nuevos', 'Encontrar postres para reuniones familiares y celebraciones', 'Pedir de forma cómoda', 'Entender ingredientes y alérgenos', 'Saber con claridad cuándo y cómo llega un pedido'] },
           ] },
           { type: 'note', body: 'Estos públicos y necesidades son hipótesis, no personas validadas ni hallazgos de investigación.' },
-          { type: 'media', item: { ...p('21/9'), label: 'Definición del problema — necesidades, puntos de dolor y “¿Cómo podríamos…?”' } },
+          { type: 'media', item: { ...o('21/9'), label: 'Definición del problema — necesidades, puntos de dolor y “¿Cómo podríamos…?”' } },
         ],
       },
       {
@@ -305,7 +327,7 @@ export default {
             { title: 'Decisiones tomadas', list: ['Una sola pastelería con su propio catálogo', 'Entrega a domicilio como modelo de entrega', 'Experiencia bilingüe, inglés y español', 'Navegar es libre; se necesita una cuenta para pedir'] },
             { title: 'Fuera de alcance', list: ['Marketplace o plataforma multivendedor', 'Plataforma para reposteros independientes', 'Diseño o configuración de pasteles personalizados'] },
           ] },
-          { type: 'media', item: { ...p('16/9'), label: 'Estrategia de producto — priorización de funciones' } },
+          { type: 'media', item: { ...o('16/9'), label: 'Estrategia de producto — priorización de funciones' } },
         ],
       },
       {
@@ -337,8 +359,8 @@ export default {
             { title: 'Pedido confirmado' }, { title: 'En preparación' }, { title: 'Listo para entrega' }, { title: 'En camino' }, { title: 'Entregado' },
           ], caption: 'Estados de seguimiento del pedido definidos para el producto.' },
           { type: 'gallery', items: [
-            { item: { ...p('4/3'), label: 'Sitemap' } },
-            { item: { ...p('4/3'), label: 'Flujos de usuario' } },
+            { item: { ...p('4/3'), label: 'Arquitectura de información' } },
+            { item: { ...p('4/3'), label: 'Flujo de usuario' } },
           ] },
         ],
       },
@@ -347,7 +369,7 @@ export default {
         title: 'Convertir requisitos en recorridos usables.',
         blocks: [
           { type: 'text', body: ['El diseño UX traducirá los requisitos en recorridos para descubrimiento, detalle de producto, búsqueda y filtros, carrito, checkout, seguimiento del pedido y administración de la cuenta.'] },
-          { type: 'media', item: { ...p('16/9'), label: 'Wireframes — recorridos clave' } },
+          { type: 'media', item: { ...o('16/9'), label: 'Wireframes — recorridos clave' } },
         ],
       },
       {
@@ -356,8 +378,8 @@ export default {
         blocks: [
           { type: 'text', body: ['Un sistema de diseño dará a la app sus fundamentos —tokens, color, tipografía y espaciado— y sus componentes, variantes, estados de interacción y reglas de accesibilidad, para que la marca se mantenga consistente del catálogo al checkout.'] },
           { type: 'gallery', items: [
-            { item: { ...p('4/3'), label: 'Sistema de diseño — fundamentos' } },
-            { item: { ...p('4/3'), label: 'Sistema de diseño — componentes' } },
+            { item: { ...o('4/3'), label: 'Sistema de diseño — fundamentos' } },
+            { item: { ...o('4/3'), label: 'Sistema de diseño — componentes' } },
           ] },
         ],
       },
@@ -366,7 +388,17 @@ export default {
         title: 'Las pantallas, grupo por grupo.',
         blocks: [
           { type: 'tags', label: 'Grupos de pantallas previstos', items: ['Home y descubrimiento', 'Catálogo y categorías', 'Detalle de producto', 'Colecciones de temporada', 'Favoritos', 'Carrito', 'Checkout', 'Cuenta', 'Seguimiento del pedido', 'Lealtad y recompensas'] },
-          { type: 'media', item: { ...p('16/9'), label: 'UI de alta fidelidad' } },
+          { type: 'note', body: 'Pantallas conceptuales del diseño y del prototipo, no de una aplicación publicada.' },
+          { type: 'gallery', items: [
+            { item: { ...p('4/5'), label: 'Home / descubrimiento' } },
+            { item: { ...p('4/5'), label: 'Catálogo' } },
+            { item: { ...p('4/5'), label: 'Categorías' } },
+            { item: { ...p('4/5'), label: 'Detalle de producto' } },
+            { item: { ...p('4/5'), label: 'Colecciones de temporada' } },
+            { item: { ...p('4/5'), label: 'Favoritos' } },
+            { item: { ...p('4/5'), label: 'Carrito' } },
+            { item: { ...o('4/5'), label: 'Checkout' } },
+          ] },
         ],
       },
       {
@@ -374,7 +406,7 @@ export default {
         title: 'De la documentación de diseño a un prototipo funcional.',
         blocks: [
           { type: 'text', body: ['La aplicación se prototipará con apoyo de Claude Code, siguiendo la documentación de diseño y los requisitos de producto aprobados.'] },
-          { type: 'media', item: { ...p('16/9'), label: 'Prototipo interactivo' } },
+          { type: 'demo', optional: true, label: 'Prototipo interactivo', action: 'Abrir el prototipo en una pestaña nueva', demo: prototype },
         ],
       },
       {
@@ -387,9 +419,9 @@ export default {
       },
       {
         id: 'reflection', nav: 'Reflexión', eyebrow: 'Resultado y reflexión',
-        title: 'Dónde está el proyecto hoy.',
+        title: 'Una dirección de producto definida.',
         blocks: [
-          { type: 'text', body: ['Kokoro tiene una dirección definida —dos líneas de producto, una sola pastelería, entrega a domicilio, una experiencia bilingüe— y un alcance claro. La investigación, el diseño y la validación son las siguientes etapas. Esta sección explicará qué se diseñó, cómo evolucionó la experiencia y qué aprendí, cuando exista evidencia que lo respalde.'] },
+          { type: 'text', body: ['Kokoro reúne una base de marca, una estrategia de producto —una sola pastelería, un menú permanente y colecciones de temporada, entrega a domicilio, una experiencia bilingüe— y un conjunto completo de requisitos para descubrir, pedir y volver.', 'Lo que todavía no es: la investigación no se ha realizado, la experiencia no se ha probado con usuarios y la aplicación no se ha implementado. Los resultados y aprendizajes se agregarán aquí cuando exista evidencia que los respalde.'] },
         ],
       },
     ],

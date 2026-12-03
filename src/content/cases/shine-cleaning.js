@@ -6,30 +6,31 @@
 //   by the client); reviews start as pending and need approval; the admin gets an email.
 // The admin dashboard is private and was not inspected; its features follow Ricardo's brief.
 // Missing images are labeled placeholders (see docs/CASE_STUDY_TEMPLATE.md).
-import { shine1, shine2, shine3, shineProjectsVideo } from '../../data/mediaAssets.js'
+import { shine1, shine2, shine3, shineProjectsPoster, shineProjectsVideo } from '../../data/mediaAssets.js'
 
 const live = 'https://shinecleaningnc.com/'
 
 const m = {
-  video: { src: shineProjectsVideo, type: 'video', ratio: '16/9' },
+  video: { src: shineProjectsVideo, poster: shineProjectsPoster, type: 'video', ratio: '16/9' },
   hero: { src: shine1, ratio: '16/10', fit: 'contain', alt: 'Shine Cleaning home page on a laptop' },
   services: { src: shine2, ratio: '4/3', fit: 'contain', alt: 'Shine Cleaning interactive service selector on a desktop display' },
   estimate: { src: shine3, ratio: '4/3', fit: 'contain', alt: 'Shine Cleaning estimate request form on a tablet' },
-  context: { src: null, ratio: '16/9' },
+  context: { src: null, optional: true, ratio: '16/9' },
   logo: { src: null, ratio: '4/3' },
-  identity: { src: null, ratio: '4/3' },
-  heroResponsive: { src: null, ratio: '16/9' },
+  identity: { src: null, optional: true, ratio: '4/3' },
+  heroResponsive: { src: null, optional: true, ratio: '16/9' },
   beforeAfterA: { src: null, ratio: '4/3' },
   beforeAfterB: { src: null, ratio: '4/3' },
   reviews: { src: null, ratio: '4/3' },
-  reviewForm: { src: null, ratio: '4/3' },
-  howItWorks: { src: null, ratio: '4/3' },
-  serviceArea: { src: null, ratio: '4/3' },
-  sms: { src: null, ratio: '4/3' },
+  mobileOverview: { src: null, ratio: '4/5' },
+  reviewForm: { src: null, optional: true, ratio: '4/3' },
+  howItWorks: { src: null, optional: true, ratio: '4/3' },
+  serviceArea: { src: null, optional: true, ratio: '4/3' },
+  sms: { src: null, optional: true, ratio: '4/3' },
   responsive: { src: null, ratio: '16/9' },
   adminDashboard: { src: null, ratio: '16/10' },
-  moderation: { src: null, ratio: '16/10' },
-  final: { src: null, ratio: '16/9' },
+  moderation: { src: null, optional: true, ratio: '16/10' },
+  final: { src: null, optional: true, ratio: '16/9' },
 }
 
 const palette = [
@@ -60,7 +61,7 @@ export default {
         { label: 'Stack', value: 'HTML, CSS, JavaScript, Cloudflare Workers, Cloudflare D1' },
         { label: 'Status', value: 'Live' },
       ],
-      media: { ...m.video, label: 'Website walkthrough — video' },
+      media: { ...m.video, label: 'Live website walkthrough video' },
     },
     chapters: [
       {
@@ -105,7 +106,7 @@ export default {
             { label: 'Fonts', value: 'Self-hosted WOFF2 files' },
           ] },
           { type: 'gallery', items: [
-            { item: { ...m.logo, label: 'Logo — primary mark and versions' }, caption: 'Primary logo, the two-wave mark and its use on light and dark backgrounds.' },
+            { item: { ...m.logo, label: 'Primary logo and variations' }, caption: 'Primary logo, the two-wave mark and its use on light and dark backgrounds.' },
             { item: { ...m.identity, label: 'Visual identity — color and typography' }, caption: 'Palette, typography and applications on the website.' },
           ] },
         ],
@@ -126,7 +127,10 @@ export default {
             { term: 'Request a free estimate', body: 'The details needed to prepare a quote.' },
             { term: 'Closing call to action & footer', body: 'The main action again, and the essential contact information.' },
           ] },
-          { type: 'media', item: { ...m.hero, label: 'Website hero' }, caption: 'The home page as published.' },
+          { type: 'gallery', items: [
+            { item: { ...m.hero, label: 'Website — desktop overview' }, caption: 'The home page as published, on desktop.' },
+            { item: { ...m.mobileOverview, label: 'Website — mobile overview' }, caption: 'The same page on a phone.' },
+          ] },
         ],
       },
       {
@@ -140,7 +144,7 @@ export default {
           { type: 'subhead', index: '03', title: 'Before & After', body: 'Comparison sliders let visitors drag between before and after photos of real jobs — the most direct evidence of the quality of the work. A subtle hint suggests the handle can move, and it stops when the visitor prefers reduced motion.' },
           { type: 'gallery', items: [
             { item: { ...m.beforeAfterA, label: 'Before & After — initial state' } },
-            { item: { ...m.beforeAfterB, label: 'Before & After — after sliding' } },
+            { item: { ...m.beforeAfterB, label: 'Before & After — comparison' } },
           ] },
           { type: 'subhead', index: '04', title: 'How it works and service area', body: 'Three short steps explain the request process, and a dedicated section shows which areas the business covers.' },
           { type: 'gallery', items: [
@@ -148,7 +152,7 @@ export default {
             { item: { ...m.serviceArea, label: 'Service area' } },
           ] },
           { type: 'subhead', index: '05', title: 'Estimate request', body: 'Visitors share their full name, service type, ZIP code or area, and a description of the job. “Continue by text message” prepares the request as a message to send by SMS, which can also be copied.' },
-          { type: 'split', title: 'A request, not a false booking', body: 'The form says it plainly: “This is a request. Shine Cleaning will reply to discuss the estimate, day and time.” Nothing is confirmed until the business replies.', item: { ...m.estimate, label: 'Estimate form' } },
+          { type: 'split', title: 'A request, not a false booking', body: 'The form says it plainly: “This is a request. Shine Cleaning will reply to discuss the estimate, day and time.” Nothing is confirmed until the business replies.', item: { ...m.estimate, label: 'Estimate request form' } },
           { type: 'media', item: { ...m.sms, label: 'Prepared SMS message (personal data hidden)' } },
         ],
       },
@@ -173,7 +177,7 @@ export default {
             { title: 'Admin dashboard', list: ['Sign-in', 'Moderation'] },
           ], caption: 'Architecture: the public site and the admin dashboard both talk to the Worker, which reads and writes the D1 database.' },
           { type: 'gallery', items: [
-            { item: { ...m.reviews, label: 'Published reviews' } },
+            { item: { ...m.reviews, label: 'Review system' } },
             { item: { ...m.reviewForm, label: 'Review form' } },
           ] },
         ],
@@ -215,7 +219,7 @@ export default {
             { label: 'Process & area', value: 'Steps become a vertical list; the service area text appears before its image.' },
             { label: 'Motion', value: 'Smooth scrolling, reveals and the services ticker turn off with reduced motion.' },
           ] },
-          { type: 'media', item: { ...m.responsive, label: 'Desktop, tablet and mobile' } },
+          { type: 'media', item: { ...m.responsive, label: 'Responsive layouts' } },
         ],
       },
       {
@@ -268,7 +272,7 @@ export default {
         { label: 'Tecnología', value: 'HTML, CSS, JavaScript, Cloudflare Workers, Cloudflare D1' },
         { label: 'Estado', value: 'Publicado' },
       ],
-      media: { ...m.video, label: 'Recorrido del sitio — video' },
+      media: { ...m.video, label: 'Video del recorrido del sitio publicado' },
     },
     chapters: [
       {
@@ -313,7 +317,7 @@ export default {
             { label: 'Fuentes', value: 'Archivos WOFF2 alojados en el propio sitio' },
           ] },
           { type: 'gallery', items: [
-            { item: { ...m.logo, label: 'Logotipo — isotipo y versiones' }, caption: 'Logotipo principal, el isotipo de dos ondas y su uso sobre fondos claros y oscuros.' },
+            { item: { ...m.logo, label: 'Logotipo principal y variaciones' }, caption: 'Logotipo principal, el isotipo de dos ondas y su uso sobre fondos claros y oscuros.' },
             { item: { ...m.identity, label: 'Identidad visual — color y tipografía' }, caption: 'Paleta, tipografía y aplicaciones en el sitio.' },
           ] },
         ],
@@ -334,7 +338,10 @@ export default {
             { term: 'Request a free estimate', body: 'Los datos necesarios para preparar una cotización.' },
             { term: 'Cierre y footer', body: 'La acción principal de nuevo y la información de contacto esencial.' },
           ] },
-          { type: 'media', item: { ...m.hero, label: 'Hero del sitio' }, caption: 'La página principal tal como está publicada.' },
+          { type: 'gallery', items: [
+            { item: { ...m.hero, label: 'Sitio web — vista general en escritorio' }, caption: 'La página principal tal como está publicada, en escritorio.' },
+            { item: { ...m.mobileOverview, label: 'Sitio web — vista general en móvil' }, caption: 'La misma página en un teléfono.' },
+          ] },
         ],
       },
       {
@@ -348,7 +355,7 @@ export default {
           { type: 'subhead', index: '03', title: 'Before & After', body: 'Comparadores deslizables permiten arrastrar entre fotos de antes y después de trabajos reales: la evidencia más directa de la calidad del trabajo. Una pista sutil sugiere que el control se mueve, y se detiene si el visitante prefiere reducir el movimiento.' },
           { type: 'gallery', items: [
             { item: { ...m.beforeAfterA, label: 'Before & After — estado inicial' } },
-            { item: { ...m.beforeAfterB, label: 'Before & After — después de deslizar' } },
+            { item: { ...m.beforeAfterB, label: 'Before & After — comparación' } },
           ] },
           { type: 'subhead', index: '04', title: 'Cómo funciona y zona de servicio', body: 'Tres pasos breves explican el proceso de solicitud, y una sección dedicada muestra qué zonas cubre el negocio.' },
           { type: 'gallery', items: [
@@ -356,7 +363,7 @@ export default {
             { item: { ...m.serviceArea, label: 'Zona de servicio' } },
           ] },
           { type: 'subhead', index: '05', title: 'Solicitud de cotización', body: 'El visitante indica su nombre completo, el tipo de servicio, su código postal o zona y una descripción del trabajo. “Continue by text message” prepara la solicitud como un mensaje para enviar por SMS, que también se puede copiar.' },
-          { type: 'split', title: 'Una solicitud, no una reserva falsa', body: 'El formulario lo dice claramente: “This is a request. Shine Cleaning will reply to discuss the estimate, day and time.” Nada se confirma hasta que el negocio responde.', item: { ...m.estimate, label: 'Formulario de cotización' } },
+          { type: 'split', title: 'Una solicitud, no una reserva falsa', body: 'El formulario lo dice claramente: “This is a request. Shine Cleaning will reply to discuss the estimate, day and time.” Nada se confirma hasta que el negocio responde.', item: { ...m.estimate, label: 'Formulario de solicitud de cotización' } },
           { type: 'media', item: { ...m.sms, label: 'Mensaje SMS preparado (datos personales ocultos)' } },
         ],
       },
@@ -381,7 +388,7 @@ export default {
             { title: 'Panel administrativo', list: ['Inicio de sesión', 'Moderación'] },
           ], caption: 'Arquitectura: el sitio público y el panel administrativo se comunican con el Worker, que lee y escribe en la base de datos D1.' },
           { type: 'gallery', items: [
-            { item: { ...m.reviews, label: 'Reseñas publicadas' } },
+            { item: { ...m.reviews, label: 'Sistema de reseñas' } },
             { item: { ...m.reviewForm, label: 'Formulario de reseñas' } },
           ] },
         ],
@@ -423,7 +430,7 @@ export default {
             { label: 'Proceso y zona', value: 'Los pasos se vuelven una lista vertical; el texto de la zona de servicio aparece antes de su imagen.' },
             { label: 'Movimiento', value: 'El scroll suave, las apariciones y la cinta de servicios se desactivan con movimiento reducido.' },
           ] },
-          { type: 'media', item: { ...m.responsive, label: 'Escritorio, tablet y móvil' } },
+          { type: 'media', item: { ...m.responsive, label: 'Layouts responsivos' } },
         ],
       },
       {

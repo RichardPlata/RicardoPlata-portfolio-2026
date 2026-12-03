@@ -8,14 +8,23 @@
 //   AuraAssistantScreen.jsx (preset commands that open screens or set Sport mode).
 // Status labels: "Interactive" = works in the demo; "Sample data" = working UI with
 //   simulated content or scripted responses.
-import { auraProjectsVideo, auraDriveModesVideo, auraExteriorVideo } from '../../data/mediaAssets.js'
+import { auraProjectsVideo, auraDriveModesVideo, auraExteriorVideo, auraProjectsPoster, auraDriveModesPoster, auraExteriorPoster } from '../../data/mediaAssets.js'
 
 const demo = 'https://aura-drive-showroom.vercel.app/'
 
 const m = {
-  cover: { src: auraProjectsVideo, type: 'video', ratio: '16/9' },
-  exterior: { src: auraExteriorVideo, type: 'video', ratio: '16/9' },
-  modes: { src: auraDriveModesVideo, type: 'video', ratio: '16/9' },
+  // Existing media (unchanged files); posters are frames taken from each video.
+  cover: { src: auraProjectsVideo, poster: auraProjectsPoster, type: 'video', ratio: '16/9' },
+  exterior: { src: auraExteriorVideo, poster: auraExteriorPoster, type: 'video', ratio: '16/9' },
+  modes: { src: auraDriveModesVideo, poster: auraDriveModesPoster, type: 'video', ratio: '16/9' },
+  // New slots for screenshots of the demo.
+  model: { src: null, ratio: '16/9' },
+  door: { src: null, ratio: '4/3' },
+  interior: { src: null, ratio: '16/9' },
+  cluster: { src: null, ratio: '16/9' },
+  centerHome: { src: null, ratio: '4/3' },
+  centerFeature: { src: null, ratio: '4/3' },
+  ambient: { src: null, ratio: '16/9' },
 }
 
 const modeSwatches = [
@@ -44,7 +53,7 @@ export default {
         { label: 'Tools', value: 'Figma, Blender, React, Vite, Three.js, React Three Fiber, Drei, GSAP' },
         { label: 'Platform', value: 'Web — interactive experience' },
       ],
-      media: { ...m.cover, label: 'AURA Drive showroom' },
+      media: { ...m.cover, label: 'Interactive experience video' },
     },
     chapters: [
       {
@@ -99,7 +108,12 @@ export default {
             { title: 'Exit Vehicle', list: ['Back to the exterior'] },
           ], caption: 'The main journey, as it works in the demo.' },
           { type: 'subhead', index: '01', title: 'Exterior: understand the object first', body: 'The Peugeot 2008 model can be orbited freely. A hotspot opens and closes the driver’s door — opening it also plays a headlight welcome sequence — and only when the door is open does a second hotspot, “Enter Vehicle”, appear. The interior is earned through the same gesture as in a real car.' },
+          { type: 'gallery', items: [
+            { item: { ...m.model, label: 'Exterior — 3D model' } },
+            { item: { ...m.door, label: 'Door interaction' } },
+          ] },
           { type: 'subhead', index: '02', title: 'Interior: the cockpit wakes up', body: 'Inside, the car starts off. Starting it runs a short sequence — cockpit systems, initialization, battery, ready, welcome — before the home screen appears. “Enter UI View” brings the screens closer, and “Exit Vehicle” returns to the exterior.' },
+          { type: 'media', item: { ...m.interior, label: 'Interior cockpit' } },
           { type: 'subhead', index: '03', title: 'Interfaces that live on the model', body: 'The HMI is not an overlay floating in front of the scene. Each interface is anchored to a named screen of the 3D model, so the center display and the cluster move and read as part of the cabin.' },
         ],
       },
@@ -113,6 +127,11 @@ export default {
             { title: 'Home grid', list: ['Navigation', 'Media', 'Phone', 'Drive Modes', 'Vehicle Health', 'AURA Assistant'] },
             { title: 'Feature screen', list: ['Back to home'] },
           ], caption: 'Center display structure.' },
+          { type: 'gallery', items: [
+            { item: { ...m.centerHome, label: 'Center display — home' } },
+            { item: { ...m.centerFeature, label: 'Center display — feature screen' } },
+          ] },
+          { type: 'media', item: { ...m.cluster, label: 'Instrument cluster and HUD' } },
           { type: 'legend', items: [
             { status: 'Interactive', body: 'Works in the demo and changes the experience when used.' },
             { status: 'Sample data', body: 'A working interface that shows simulated content or scripted responses.' },
@@ -145,6 +164,8 @@ export default {
             { title: 'Cabin light', list: ['Takes the mode color'] },
             { title: 'Custom color', list: ['The driver can override the light'] },
           ], caption: 'How a drive mode propagates through the cockpit.' },
+          { type: 'media', item: { ...m.modes, label: 'Drive modes' }, caption: 'Drive modes: the interface accent and the ambient lighting change together.' },
+          { type: 'media', item: { ...m.ambient, label: 'Ambient lighting' } },
           { type: 'specs', items: [
             { label: 'Hierarchy', value: 'Cluster for driving essentials, center display for features, HUD for speed' },
             { label: 'Components', value: 'Feature tiles, mode selector, status cards, indicators and navigation bar' },
@@ -158,7 +179,6 @@ export default {
         title: 'Model, motion and interface working together.',
         blocks: [
           { type: 'media', item: { ...m.exterior, label: 'From exterior to cockpit' }, caption: 'From the exterior to the cockpit: the door opens, the camera moves inside and the cabin comes to life.' },
-          { type: 'media', item: { ...m.modes, label: 'Drive modes' }, caption: 'Drive modes: the interface accent and the ambient lighting change together.' },
           { type: 'cta', body: 'The best way to understand AURA Drive is to explore it.', label: 'Experience AURA Drive', href: demo },
         ],
       },
@@ -208,7 +228,7 @@ export default {
         { label: 'Herramientas', value: 'Figma, Blender, React, Vite, Three.js, React Three Fiber, Drei, GSAP' },
         { label: 'Plataforma', value: 'Web — experiencia interactiva' },
       ],
-      media: { ...m.cover, label: 'Showroom de AURA Drive' },
+      media: { ...m.cover, label: 'Video de la experiencia interactiva' },
     },
     chapters: [
       {
@@ -263,7 +283,12 @@ export default {
             { title: 'Exit Vehicle', list: ['Regreso al exterior'] },
           ], caption: 'El recorrido principal, tal como funciona en el demo.' },
           { type: 'subhead', index: '01', title: 'Exterior: entender el objeto primero', body: 'El modelo del Peugeot 2008 se puede orbitar libremente. Un hotspot abre y cierra la puerta del conductor —al abrirla, los faros hacen una secuencia de bienvenida— y solo con la puerta abierta aparece un segundo hotspot, “Enter Vehicle”. Al interior se llega con el mismo gesto que en un auto real.' },
+          { type: 'gallery', items: [
+            { item: { ...m.model, label: 'Exterior — modelo 3D' } },
+            { item: { ...m.door, label: 'Interacción con la puerta' } },
+          ] },
           { type: 'subhead', index: '02', title: 'Interior: la cabina despierta', body: 'Dentro, el auto está apagado. Al encenderlo corre una secuencia breve —sistemas de cabina, inicialización, batería, listo, bienvenida— antes de mostrar la pantalla de inicio. “Enter UI View” acerca las pantallas y “Exit Vehicle” regresa al exterior.' },
+          { type: 'media', item: { ...m.interior, label: 'Cabina interior' } },
           { type: 'subhead', index: '03', title: 'Interfaces que viven en el modelo', body: 'La HMI no es una capa flotando frente a la escena. Cada interfaz está anclada a una pantalla con nombre dentro del modelo 3D, así que la pantalla central y el cluster se mueven y se leen como parte de la cabina.' },
         ],
       },
@@ -277,6 +302,11 @@ export default {
             { title: 'Menú principal', list: ['Navigation', 'Media', 'Phone', 'Drive Modes', 'Vehicle Health', 'AURA Assistant'] },
             { title: 'Pantalla de función', list: ['Volver al inicio'] },
           ], caption: 'Estructura de la pantalla central.' },
+          { type: 'gallery', items: [
+            { item: { ...m.centerHome, label: 'Pantalla central — inicio' } },
+            { item: { ...m.centerFeature, label: 'Pantalla central — pantalla de función' } },
+          ] },
+          { type: 'media', item: { ...m.cluster, label: 'Instrument cluster y HUD' } },
           { type: 'legend', items: [
             { status: 'Interactivo', body: 'Funciona en el demo y cambia la experiencia al usarse.' },
             { status: 'Datos de ejemplo', body: 'Una interfaz que funciona, pero muestra contenido simulado o respuestas programadas.' },
@@ -309,6 +339,8 @@ export default {
             { title: 'Luz de cabina', list: ['Toma el color del modo'] },
             { title: 'Color personalizado', list: ['El conductor puede cambiar la luz'] },
           ], caption: 'Cómo se propaga un modo de manejo por la cabina.' },
+          { type: 'media', item: { ...m.modes, label: 'Modos de manejo' }, caption: 'Modos de manejo: el acento de la interfaz y la iluminación ambiental cambian juntos.' },
+          { type: 'media', item: { ...m.ambient, label: 'Iluminación ambiental' } },
           { type: 'specs', items: [
             { label: 'Jerarquía', value: 'Cluster para lo esencial de manejo, pantalla central para funciones, HUD para la velocidad' },
             { label: 'Componentes', value: 'Mosaicos de funciones, selector de modo, tarjetas de estado, indicadores y barra de navegación' },
@@ -322,7 +354,6 @@ export default {
         title: 'Modelo, movimiento e interfaz trabajando juntos.',
         blocks: [
           { type: 'media', item: { ...m.exterior, label: 'Del exterior a la cabina' }, caption: 'Del exterior a la cabina: la puerta se abre, la cámara entra y la cabina cobra vida.' },
-          { type: 'media', item: { ...m.modes, label: 'Modos de manejo' }, caption: 'Modos de manejo: el acento de la interfaz y la iluminación ambiental cambian juntos.' },
           { type: 'cta', body: 'La mejor forma de entender AURA Drive es explorarlo.', label: 'Explorar AURA Drive', href: demo },
         ],
       },

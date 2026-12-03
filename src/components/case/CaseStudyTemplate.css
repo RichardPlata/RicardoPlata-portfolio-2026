@@ -106,6 +106,7 @@
 .cs-placeholder-label { font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
 
 .cs-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 1.75rem); }
+.cs-gallery--single { grid-template-columns: minmax(0, 1fr); }
 .cs-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(1.75rem, 5vw, 4rem); align-items: center; }
 .cs-split-copy { display: grid; gap: .9rem; }
 .cs-split-copy h3 { font-size: clamp(1.3rem, 2.4vw, 1.75rem); font-weight: 500; line-height: 1.2; letter-spacing: -.03em; }
