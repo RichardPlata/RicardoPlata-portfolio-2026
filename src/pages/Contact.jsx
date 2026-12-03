@@ -5,7 +5,7 @@ import { siteConfig } from '../config/siteConfig.js'
 import { emailHref, validProfileUrl } from '../config/contactLinks.js'
 import '../styles/pages.css'
 
-// Contact: direct links only. Instagram shows as pending until its URL is set in siteConfig.
+// Contact: direct links only (email, LinkedIn, CV).
 export default function Contact() {
   const { t } = useTranslation()
   const { lang } = useParams()
@@ -17,7 +17,6 @@ export default function Contact() {
   const rows = [
     { key: 'email', label: t('contactPage.email'), value: contact.email, href: emailHref(contact.email) },
     { key: 'linkedin', label: 'LinkedIn', value: 'Ricardo Guadarrama Plata', href: ready(links.linkedin) ? links.linkedin.href : null, external: true },
-    { key: 'instagram', label: 'Instagram', value: ready(links.instagram) ? links.instagram.href.replace(/^https?:\/\/(www\.)?/, '') : t('contactPage.pending'), href: ready(links.instagram) ? links.instagram.href : null, external: true },
     { key: 'cv', label: t('contactPage.cv'), value: t('contactPage.cvValue'), href: cv?.status === 'ready' ? cv.href : null, download: true },
   ]
 

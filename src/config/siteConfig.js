@@ -17,8 +17,6 @@ export const siteConfig = {
     // Spanish CV, offered on the Spanish pages.
     cv: { href: cv, status: 'ready' },
     linkedin: { href: 'https://www.linkedin.com/in/ricardo-guadarrama-plata-976a8b209', status: 'ready' },
-    // Add the Instagram URL and set status to 'ready' to show the link.
-    instagram: { href: '', status: 'pending' },
   },
   contact: { email: 'g2ricardogplata@gmail.com' },
 }
