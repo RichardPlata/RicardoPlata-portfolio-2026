@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { HOME_WORKS_ID } from '../../config/sections.js'
+import { HOME_WORKS_ID, homeWorksPath, scrollToSection } from '../../config/sections.js'
 import { AboutIcon, ContactIcon, WorksIcon } from './DockIcons.jsx'
 
+// Works points to the projects section of the Home; About and Contact are pages.
 const items = [
-  { key: 'works', path: 'works', Icon: WorksIcon },
-  { key: 'about', path: 'about', Icon: AboutIcon },
-  { key: 'contact', path: 'contact', Icon: ContactIcon },
+  { key: 'works', to: homeWorksPath, Icon: WorksIcon },
+  { key: 'about', to: (lang) => `/${lang}/about`, Icon: AboutIcon },
+  { key: 'contact', to: (lang) => `/${lang}/contact`, Icon: ContactIcon },
 ]
 
 // On the Home only: true while the projects section is in the middle of the viewport.
@@ -30,7 +31,7 @@ function useHomeWorksInView(enabled) {
 function activeKey(pathname, lang, homeWorksInView) {
   const rest = pathname.replace(new RegExp(`^/${lang}`), '').replace(/\/$/, '')
   if (rest === '') return homeWorksInView ? 'works' : null
-  if (rest.startsWith('/works') || rest.startsWith('/work/')) return 'works'
+  if (rest.startsWith('/work/')) return 'works'
   if (rest.startsWith('/about')) return 'about'
   if (rest.startsWith('/contact')) return 'contact'
   return null
@@ -46,11 +47,15 @@ export default function Dock() {
 
   return <nav className="v2-dock" aria-label={t('navigation.label')}>
     <ul>
-      {items.map(({ key, path, Icon }) => {
+      {items.map(({ key, to, Icon }) => {
         const isActive = active === key
-        const isCurrentPage = isActive && pathname.replace(/\/$/, '') === `/${lang}/${path}`
+        const isCurrentPage = isActive && key !== 'works'
+        // Already on the Home: scroll to the projects instead of navigating.
+        const onClick = key === 'works' && isHome
+          ? (event) => { if (scrollToSection(HOME_WORKS_ID)) event.preventDefault() }
+          : undefined
         return <li key={key}>
-          <Link to={`/${lang}/${path}`} className={`v2-dock-item ${isActive ? 'is-active' : ''}`}
+          <Link to={to(lang)} onClick={onClick} className={`v2-dock-item ${isActive ? 'is-active' : ''}`}
             aria-current={isCurrentPage ? 'page' : isActive ? 'true' : undefined}>
             <Icon />
             <span className="v2-dock-label">{t(`navigation.${key}`)}</span>

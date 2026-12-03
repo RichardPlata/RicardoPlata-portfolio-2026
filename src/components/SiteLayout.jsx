@@ -13,7 +13,12 @@ export default function SiteLayout() {
   const { pathname, hash } = useLocation()
 
   useEffect(() => {
-    if (hash) return
+    if (hash) {
+      // Arriving at a section (e.g. /es#selected-work): wait for the page to render, then jump to it.
+      const id = decodeURIComponent(hash.slice(1))
+      const frame = requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start' })))
+      return () => cancelAnimationFrame(frame)
+    }
     let restored = false
     try {
       const saved = JSON.parse(sessionStorage.getItem('ricardo-portfolio-scroll-restore') || 'null')
@@ -34,8 +39,11 @@ export default function SiteLayout() {
       <SiteHeader />
       <main key={pathname} id="main-content" className="v2-main page-transition" tabIndex={-1}><Outlet /></main>
       <footer className="v2-footer">
-        <p>© {new Date().getFullYear()} {siteConfig.brand}</p>
-        <p>{t('footer.location')}</p>
+        <p>© {new Date().getFullYear()} {siteConfig.brand} · {t('footer.location')}</p>
+        {/* Required attribution for the CC BY 4.0 base 3D model (see docs/CREDITS.md). Remove with the model. */}
+        <p className="v2-footer-credit">
+          {t('footer.modelCredit')} <a href="https://sketchfab.com/3d-models/voxel-chicken-4d26c963e0484e708835ca04cfa626fc" target="_blank" rel="noopener noreferrer">“Voxel Chicken”</a> · nadiabellamorris · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+        </p>
       </footer>
       <Dock />
     </div>

@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { siteConfig } from '../config/siteConfig.js'
 import WorksDesk from '../components/works/WorksDesk.jsx'
-import { HOME_WORKS_ID } from '../config/sections.js'
+import { HOME_WORKS_ID, homeWorksPath, scrollToSection } from '../config/sections.js'
 import '../styles/pages.css'
 
 // The 3D scene loads in its own chunk, so the rest of the site stays light.
@@ -45,12 +45,6 @@ function HeroObject() {
         </SceneBoundary>
         : <StaticObject />}
     </div>
-    <figcaption className="home-object-caption">
-      <span>{t('home.objectStatus')}</span>
-      <small>
-        {t('home.modelCredit')} <a href="https://sketchfab.com/3d-models/voxel-chicken-4d26c963e0484e708835ca04cfa626fc" target="_blank" rel="noopener noreferrer">“Voxel Chicken”</a> · nadiabellamorris · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
-      </small>
-    </figcaption>
   </figure>
 }
 
@@ -65,7 +59,7 @@ export default function Home() {
         <h1 id="home-title">{siteConfig.brand}</h1>
         <p className="home-role">{t('home.role')}</p>
         <p className="home-text">{t('home.intro')}</p>
-        <Link className="home-link" to={`/${lang}/works`}>{t('home.cta')} <span aria-hidden="true">→</span></Link>
+        <Link className="home-link" to={homeWorksPath(lang)} onClick={(event) => { if (scrollToSection(HOME_WORKS_ID)) event.preventDefault() }}>{t('home.cta')} <span aria-hidden="true">→</span></Link>
       </div>
       <HeroObject />
     </section>

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { siteConfig } from '../config/siteConfig.js'
+import { homeWorksPath } from '../config/sections.js'
 import NotFound from './NotFound.jsx'
 import { caseStudies } from '../data/caseStudies.js'
 import LazyVideo from '../components/LazyVideo.jsx'
@@ -65,7 +66,7 @@ export default function CaseStudy() {
         <CaseStudyTemplate study={templateStudy} lang={lang} />
         <div className="case-bottom-actions">
           <button className="case-top-button" type="button" onClick={() => window.scrollTo({ top: 0, left: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>↑ {t('footer.backToTop')}</button>
-          <Link className="case-return" to={`/${lang}/works`}>← {t('projectIndex.back')}</Link>
+          <Link className="case-return" to={homeWorksPath(lang)}>← {t('projectIndex.back')}</Link>
         </div>
       </> : <>
       <header className="case-hero" data-case-reveal>
@@ -116,7 +117,7 @@ export default function CaseStudy() {
       </div>
       <div className="case-bottom-actions">
         <button className="case-top-button" type="button" onClick={() => window.scrollTo({ top: 0, left: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>↑ {t('footer.backToTop')}</button>
-        <Link className="case-return" to={`/${lang}/works`}>← {t('projectIndex.back')}</Link>
+        <Link className="case-return" to={homeWorksPath(lang)}>← {t('projectIndex.back')}</Link>
       </div>
       </>}
     </div>

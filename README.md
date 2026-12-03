@@ -14,7 +14,8 @@ Open the local URL printed by Vite (normally `http://localhost:5173/`). Use `npm
 ## Routes and content
 
 - `/` redirects to `/en`.
-- `/{en|es}` Home · `/{en|es}/works` Works · `/{en|es}/about` About · `/{en|es}/contact` Contact.
+- `/{en|es}` Home, with the projects at `#selected-work` · `/{en|es}/about` About · `/{en|es}/contact` Contact.
+- `/{en|es}/works` redirects to the projects section of the Home.
 - `/{en|es}/work/{slug}` case studies: `financial-intelligence`, `kokoro`, `shine-cleaning`, `aura-drive`
   (shared template), plus `gu-qi` and `a-plus-hardwood` (legacy pages, not listed in Works).
 - Previous `/projects/{slug}` URLs redirect to the English case study.
@@ -23,7 +24,7 @@ Where things live:
 
 - Layout (header, dock, footer): `src/components/SiteLayout.jsx` and `src/components/layout/`.
 - Pages: `src/pages/` (styles in `src/styles/pages.css`).
-- Works list: `src/data/projects.js`. Case studies: `src/content/cases/` (see `docs/CASE_STUDY_TEMPLATE.md`).
+- Projects (Home section and "Up next"): `src/data/projects.js`, rendered by `src/components/works/WorksDesk.jsx`. Case studies: `src/content/cases/` (see `docs/CASE_STUDY_TEMPLATE.md`).
 - About content: `src/content/about.js`. Links, email and CV files: `src/config/siteConfig.js`.
 - Interface translations: `src/locales/{en,es}`.
 

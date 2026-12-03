@@ -40,3 +40,6 @@
   .v2-header, .v2-main, .v2-footer { --page-gutter-desktop: var(--page-gutter-mobile); }
   .v2-footer { flex-direction: column; gap: .2rem; }
 }
+
+.v2-footer-credit { font-size: .72rem; opacity: .85; }
+.v2-footer-credit a { color: inherit; text-underline-offset: .2em; }

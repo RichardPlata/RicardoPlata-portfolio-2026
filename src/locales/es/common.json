@@ -101,7 +101,8 @@
   },
   "footer": {
     "location": "México",
-    "backToTop": "Volver arriba"
+    "backToTop": "Volver arriba",
+    "modelCredit": "Modelo 3D:"
   },
   "notFound": {
     "title": "Página no encontrada",
@@ -131,9 +132,7 @@
     "role": "Diseñador de producto y diseñador digital",
     "intro": "Diseño productos y experiencias digitales a través de UX/UI, interfaces interactivas, 3D y motion design.",
     "cta": "Explorar mi trabajo",
-    "objectStatus": "Modelo base — Carnotaurus próximamente",
-    "objectLabel": "Llavero 3D interactivo, modelo base mientras se termina el Carnotaurus",
-    "modelCredit": "Modelo:"
+    "objectLabel": "Llavero 3D interactivo, modelo base mientras se termina el Carnotaurus"
   },
   "works": {
     "eyebrow": "Trabajo seleccionado",
