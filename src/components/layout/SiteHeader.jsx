@@ -1,6 +1,7 @@
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { siteConfig } from '../../config/siteConfig.js'
+import isotype from '../../assets/brand/isotipo-color.svg'
 
 const scrollKey = 'ricardo-portfolio-scroll-restore'
 
@@ -22,8 +23,8 @@ export default function SiteHeader() {
 
   return <header className="v2-header">
     <Link className="v2-wordmark" to={`/${lang}`} aria-label={t('navigation.home')}>
-      {/* Isotype/mascot slot: replace this mark with the final logo asset. */}
-      <span className="v2-wordmark-mark" aria-hidden="true" />
+      {/* Brand isotype. Other versions (claro, oscuro, negativo) live in src/assets/brand/. */}
+      <img className="v2-wordmark-mark" src={isotype} alt="" width="226" height="254" />
       <span>{siteConfig.brand}</span>
     </Link>
     <nav className="v2-language" aria-label={t('language.label')}>

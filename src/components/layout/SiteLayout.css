@@ -4,7 +4,11 @@
 
 .v2-header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem var(--page-gutter-desktop); background: color-mix(in srgb, var(--color-background) 86%, transparent); backdrop-filter: blur(14px); }
 .v2-wordmark { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; font-size: 1rem; font-weight: 600; letter-spacing: -.02em; text-decoration: none; }
-.v2-wordmark-mark { width: 1.6rem; height: 1.6rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #b9a8ff, var(--color-accent) 55%, #4b3bb0); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 10%, transparent); }
+.v2-wordmark-mark { width: auto; height: 2.4rem; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .v2-wordmark-mark { transition: transform 300ms cubic-bezier(.22,1,.36,1); }
+  .v2-wordmark:hover .v2-wordmark-mark { transform: rotate(-6deg) scale(1.06); }
+}
 .v2-language { display: flex; gap: .2rem; padding: .2rem; border: 1px solid var(--color-border); border-radius: 999px; }
 .v2-language a { display: grid; place-items: center; min-width: 2.5rem; min-height: 2.25rem; border-radius: 999px; font-size: .74rem; font-weight: 600; letter-spacing: .06em; text-decoration: none; color: var(--color-secondary); }
 .v2-language a[aria-current='true'] { color: var(--color-background); background: var(--color-text); }
