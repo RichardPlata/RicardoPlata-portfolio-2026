@@ -16,7 +16,9 @@
 }
 @keyframes home-drift { to { translate: 3% -2%; scale: 1.05; } }
 
-.home-object { position: relative; display: grid; place-items: center; width: min(62vw, 20rem, 36svh); aspect-ratio: 1; margin-top: 1.6rem; }
+.home-object { position: relative; display: grid; place-items: center; width: min(66vw, 22rem, 40svh); aspect-ratio: 1; margin: .5rem 0 0; }
+.home-object canvas { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; touch-action: pan-y; }
+.home-object-caption { position: absolute; bottom: -.4rem; left: 50%; translate: -50% 0; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; color: var(--color-secondary); }
 .home-object-ring { position: absolute; inset: 0; border: 1px dashed color-mix(in srgb, var(--color-text) 28%, transparent); border-radius: 50%; }
 .home-object-ring::before { content: ''; position: absolute; top: -1.6rem; left: 50%; width: 2.6rem; height: 2.6rem; translate: -50% 0; border: 2px solid color-mix(in srgb, var(--color-text) 35%, transparent); border-radius: 50%; }
 .home-object-tag { display: grid; justify-items: center; gap: .25rem; padding: 1.1rem 1.4rem; border: 1px solid var(--color-border); border-radius: 1.1rem; background: color-mix(in srgb, #ffffff 60%, var(--color-background)); font-size: .9rem; font-weight: 500; box-shadow: 0 10px 30px rgb(23 26 29 / 6%); }
