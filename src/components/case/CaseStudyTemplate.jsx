@@ -54,6 +54,7 @@ export default function CaseStudyTemplate({ study, lang }) {
       <h1>{study.title}</h1>
       <p className="cs-cover-subtitle">{cover.subtitle}</p>
       <ul className="cs-tags cs-cover-tags" aria-label={t('caseStudy.tags')}>{cover.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
+      {cover.cta && <a className="cs-action cs-cover-cta" href={cover.cta.href} target="_blank" rel="noopener noreferrer">{cover.cta.label} <span aria-hidden="true">↗</span></a>}
     </header>
 
     <div className="cs-cover-media"><CaseMedia item={cover.media} priority pendingLabel={labels.pending} /></div>

@@ -9,7 +9,8 @@
     "home": "Inicio",
     "resume": "CV",
     "sayHi": "Hola",
-    "backHome": "Volver al inicio"
+    "backHome": "Volver al inicio",
+    "works": "Proyectos"
   },
   "language": {
     "label": "Idioma",
@@ -125,5 +126,39 @@
     "projectInfo": "Información del proyecto",
     "tags": "Disciplinas del proyecto",
     "upNext": "Siguiente proyecto"
+  },
+  "home": {
+    "role": "Diseñador de producto y diseñador digital",
+    "intro": "Diseño productos y experiencias digitales a través de UX/UI, interfaces interactivas, 3D y motion design.",
+    "cta": "Explorar mi trabajo",
+    "objectName": "Llavero de Carnotaurus",
+    "objectStatus": "Objeto 3D próximamente",
+    "objectLabel": "Espacio reservado para un llavero 3D de Carnotaurus, próximamente"
+  },
+  "works": {
+    "eyebrow": "Trabajo seleccionado",
+    "title": "Proyectos",
+    "lead": "Cuatro proyectos entre diseño de producto, web, marca y 3D interactivo.",
+    "open": "Ver caso de estudio",
+    "mediaPending": "Imágenes próximamente"
+  },
+  "aboutPage": {
+    "title": "Sobre mí",
+    "profile": "Perfil",
+    "experience": "Experiencia",
+    "education": "Educación",
+    "certifications": "Certificaciones",
+    "skills": "Habilidades",
+    "tools": "Herramientas y tecnologías",
+    "languages": "Idiomas",
+    "download": "Descargar CV"
+  },
+  "contactPage": {
+    "title": "Contacto",
+    "eyebrow": "Contacto",
+    "email": "Correo",
+    "cv": "CV",
+    "cvValue": "Descargar PDF",
+    "pending": "Enlace próximamente"
   }
 }

@@ -9,7 +9,8 @@
     "home": "Home",
     "resume": "Resume",
     "sayHi": "Say hi",
-    "backHome": "Back to home"
+    "backHome": "Back to home",
+    "works": "Works"
   },
   "language": {
     "label": "Language",
@@ -56,7 +57,7 @@
       "projects": "Projects",
       "explorations": "Explorations"
     },
-    "back": "Back to selected work"
+    "back": "Back to works"
   },
   "about": {
     "title": "About",
@@ -125,5 +126,39 @@
     "projectInfo": "Project information",
     "tags": "Project disciplines",
     "upNext": "Up next"
+  },
+  "home": {
+    "role": "Product Designer & Digital Designer",
+    "intro": "I design digital products and experiences across UX/UI, interactive interfaces, 3D and motion design.",
+    "cta": "Explore my work",
+    "objectName": "Carnotaurus keychain",
+    "objectStatus": "3D object coming soon",
+    "objectLabel": "Reserved space for a 3D Carnotaurus keychain, coming soon"
+  },
+  "works": {
+    "eyebrow": "Selected work",
+    "title": "Works",
+    "lead": "Four projects across product design, web, branding and interactive 3D.",
+    "open": "View case study",
+    "mediaPending": "Images coming soon"
+  },
+  "aboutPage": {
+    "title": "About",
+    "profile": "Profile",
+    "experience": "Experience",
+    "education": "Education",
+    "certifications": "Certifications",
+    "skills": "Skills",
+    "tools": "Tools & technologies",
+    "languages": "Languages",
+    "download": "Download resume"
+  },
+  "contactPage": {
+    "title": "Contact",
+    "eyebrow": "Contact",
+    "email": "Email",
+    "cv": "Resume",
+    "cvValue": "Download PDF",
+    "pending": "Link coming soon"
   }
 }

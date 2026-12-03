@@ -18,8 +18,9 @@ export function CaseMedia({ item, caption, priority = false, pendingLabel }) {
       <span className="cs-placeholder-status">{pendingLabel}</span>
     </div>
   }
+  const frameClass = ['cs-media-frame', !item?.src && 'cs-media-frame--pending', item?.src && item.fit === 'contain' && 'cs-media-frame--contain', item?.src && item.type === 'video' && 'cs-media-frame--video'].filter(Boolean).join(' ')
   return <figure className="cs-media">
-    <div className={`cs-media-frame ${item?.src ? '' : 'cs-media-frame--pending'}`} style={style}>{content}</div>
+    <div className={frameClass} style={style}>{content}</div>
     {caption && <figcaption>{caption}</figcaption>}
   </figure>
 }
@@ -68,7 +69,7 @@ export function CaseBlock({ block, labels }) {
     case 'definitions':
       return <ol className="cs-definitions">{block.items.map((d, i) => <li key={d.term}>
         <span className="cs-definitions-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-        <h3>{d.term}</h3>
+        <h3>{d.term}{d.status && <span className="cs-status">{d.status}</span>}</h3>
         <p>{d.body}</p>
       </li>)}</ol>
     case 'tags':
@@ -99,6 +100,32 @@ export function CaseBlock({ block, labels }) {
       </div>
     case 'lessons':
       return <div className="cs-lessons">{block.items.map((l) => <article key={l.title}><h3>{l.title}</h3><p>{l.body}</p></article>)}</div>
+    case 'subhead':
+      return <div className="cs-subhead">
+        {block.index && <span className="cs-subhead-index" aria-hidden="true">{block.index}</span>}
+        <h3>{block.title}</h3>
+        {block.body && <p>{block.body}</p>}
+      </div>
+    case 'cards':
+      return <div className={`cs-cards cs-cards--${block.items.length}`}>{block.items.map((c, i) => <article key={c.title}>
+        <span className="cs-cards-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <h3>{c.title}</h3>
+        {c.body && <p>{c.body}</p>}
+        {c.list && <ul>{c.list.map((li) => <li key={li}>{li}</li>)}</ul>}
+      </article>)}</div>
+    case 'flow':
+      return <figure className={`cs-flow ${block.wide ? 'cs-wide' : ''}`}>
+        <ol>{block.items.map((f) => <li key={f.title}>
+          <strong>{f.title}</strong>
+          {f.list && <ul>{f.list.map((li) => <li key={li}>{li}</li>)}</ul>}
+        </li>)}</ol>
+        {block.caption && <figcaption>{block.caption}</figcaption>}
+      </figure>
+    case 'cta':
+      return <div className="cs-cta">
+        {block.body && <p>{block.body}</p>}
+        <a className="cs-action" href={block.href} target="_blank" rel="noopener noreferrer">{block.label} <span aria-hidden="true">↗</span></a>
+      </div>
     case 'demo':
       return <div className="cs-wide"><Demo block={block} labels={labels} /></div>
     default:

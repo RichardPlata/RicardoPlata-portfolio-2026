@@ -1,8 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import Header from '../components/Header.jsx'
-import Footer from '../components/Footer.jsx'
+import { siteConfig } from '../config/siteConfig.js'
 import NotFound from './NotFound.jsx'
 import { caseStudies } from '../data/caseStudies.js'
 import LazyVideo from '../components/LazyVideo.jsx'
@@ -36,22 +35,8 @@ export default function CaseStudy() {
     if (!supported || !study) return
     i18n.changeLanguage(lang)
     document.documentElement.lang = lang
-    document.title = `${study.title} | Ricardo Plata`
-    const preserveKey = 'ricardo-portfolio-scroll-restore'
-    let restored = false
-    try {
-      const saved = JSON.parse(sessionStorage.getItem(preserveKey) || 'null')
-      const currentPath = window.location.pathname.replace(/^\/[^/]+/, '')
-      if (saved?.path === currentPath && typeof saved.y === 'number') {
-        sessionStorage.removeItem(preserveKey)
-        requestAnimationFrame(() => window.scrollTo({ top: saved.y, left: saved.x || 0, behavior: 'instant' }))
-        restored = true
-      }
-    } catch {
-      // Ignore unavailable session storage.
-    }
-    if (!restored) window.scrollTo(0, 0)
-  }, [lang, slug, i18n, study, supported])
+    document.title = `${study.title} | ${siteConfig.brand}`
+  }, [lang, i18n, study, supported])
 
   useEffect(() => {
     const root = contentRef.current
@@ -71,18 +56,16 @@ export default function CaseStudy() {
   }, [lang, slug, i18n.resolvedLanguage])
 
   if (!supported) return <Navigate to="/en" replace />
-  if (!study) return <div className="case-shell"><Header /><main className="container"><NotFound /></main><Footer /></div>
+  if (!study) return <NotFound />
   if (i18n.resolvedLanguage !== lang) return null
 
   return <div className={`case-shell case-shell--${slug}`}>
-    <a className="skip-link" href="#case-content">{t('skip')}</a>
-    <Header framed />
-    <main ref={contentRef} id="case-content" className="case-article content-frame" tabIndex={-1}>
+    <div ref={contentRef} id="case-content" className="case-article">
       {templateStudy ? <>
         <CaseStudyTemplate study={templateStudy} lang={lang} />
         <div className="case-bottom-actions">
           <button className="case-top-button" type="button" onClick={() => window.scrollTo({ top: 0, left: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>↑ {t('footer.backToTop')}</button>
-          <Link className="case-return" to={`/${lang}#work`}>← {t('projectIndex.back')}</Link>
+          <Link className="case-return" to={`/${lang}/works`}>← {t('projectIndex.back')}</Link>
         </div>
       </> : <>
       <header className="case-hero" data-case-reveal>
@@ -133,10 +116,9 @@ export default function CaseStudy() {
       </div>
       <div className="case-bottom-actions">
         <button className="case-top-button" type="button" onClick={() => window.scrollTo({ top: 0, left: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>↑ {t('footer.backToTop')}</button>
-        <Link className="case-return" to={`/${lang}#work`}>← {t('projectIndex.back')}</Link>
+        <Link className="case-return" to={`/${lang}/works`}>← {t('projectIndex.back')}</Link>
       </div>
       </>}
-    </main>
-    <Footer />
+    </div>
   </div>
 }

@@ -14,19 +14,18 @@ Open the local URL printed by Vite (normally `http://localhost:5173/`). Use `npm
 ## Routes and content
 
 - `/` redirects to `/en`.
-- `/en` and `/es` show the redesigned Home.
-- `/{en|es}/work/{slug}` shows a case study. Available slugs: `aura-drive`, `shine-cleaning`, `kokoro`, `gu-qi`, `a-plus-hardwood`.
-- Previous `/projects/{slug}` URLs redirect to the corresponding English case study.
+- `/{en|es}` Home · `/{en|es}/works` Works · `/{en|es}/about` About · `/{en|es}/contact` Contact.
+- `/{en|es}/work/{slug}` case studies: `financial-intelligence`, `kokoro`, `shine-cleaning`, `aura-drive`
+  (shared template), plus `gu-qi` and `a-plus-hardwood` (legacy pages, not listed in Works).
+- Previous `/projects/{slug}` URLs redirect to the English case study.
 
-**Selected Work (home)** lists exactly four projects, defined in `src/data/projects.js`:
-Financial Intelligence, Kokoro Bake Studio, Shine Cleaning and AURA Drive.
-Cards with `upcoming: true` are shown as "In progress" without a link until their content is ready.
-GU-QI and A+ Hardwood are not on the home, but their case studies stay reachable by URL.
+Where things live:
 
-- Case study content (EN/ES): `src/data/caseStudies.js`, rendered by `src/pages/CaseStudy.jsx`.
+- Layout (header, dock, footer): `src/components/SiteLayout.jsx` and `src/components/layout/`.
+- Pages: `src/pages/` (styles in `src/styles/pages.css`).
+- Works list: `src/data/projects.js`. Case studies: `src/content/cases/` (see `docs/CASE_STUDY_TEMPLATE.md`).
+- About content: `src/content/about.js`. Links, email and CV files: `src/config/siteConfig.js`.
 - Interface translations: `src/locales/{en,es}`.
-- Components and their styles: `src/components`. Global tokens and base styles: `src/styles`.
-- Media: `src/assets` (images, videos, resume PDFs), resolved in `src/data/mediaAssets.js`.
 
 ## Portfolio V2
 

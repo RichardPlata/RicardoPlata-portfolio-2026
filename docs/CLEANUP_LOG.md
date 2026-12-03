@@ -48,3 +48,21 @@ from `src/components/ProjectIndex.css` (only used by `BubbleWipe.jsx`).
 - `CASE_STUDIES.md` describes an older structure (`src/media/`, GU-QI first). It will
   be rewritten with the block-based case study template (Stage 4).
 - Large media: 6 MP4 files (13–25 MB) and 16 PNG files (1–9 MB). Optimization is Stage 5.
+
+## Portfolio V2 shell — files no longer used (kept, pending your approval)
+
+The new layout (header + dock + Home/Works/About/Contact pages) replaced the previous
+one-page home. These files are no longer imported anywhere but were **not deleted**:
+
+- Components: `AboutPreview.jsx`, `Contact.jsx` + `Contact.css`, `ContactIcon.jsx`, `Footer.jsx`,
+  `Header.jsx` + `Header.css`, `Hero.jsx` + `Hero.css`, `HomeSections.css`,
+  `OrbitalIllustration.jsx`, `ProfileLink.jsx`, `ProjectGrid.jsx`, `ProjectIndex.jsx` +
+  `ProjectIndex.css`, `ProjectMedia.jsx`, `SectionLink.jsx`
+- Hooks: `scrollPosition.js`, `useOrbitReveal.js`, `useProjectReveal.js`, `useReducedMotion.js`,
+  `useSectionNavigation.js`, `useTheme.js`
+
+Other changes:
+- The theme toggle is hidden and the site is light-only (`src/main.jsx`). Dark tokens remain
+  in `src/styles/variables.css` for a future dark editorial theme.
+- The previous Kokoro Bake Studio images are no longer used anywhere: they show the
+  discontinued cake customization flow.

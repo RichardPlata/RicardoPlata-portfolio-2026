@@ -1,15 +1,43 @@
-// Selected Work shown on the home, in display order.
-// Only these four projects are featured. GU-QI and A+ Hardwood keep their
-// case study pages (src/data/caseStudies.js) reachable by URL but are not listed here.
-// `upcoming: true` renders a non-linked card marked "In progress" until the
-// approved demo, media and case study content are provided.
-import { auraProjectsVideo, kokoroProjects, shineProjectsVideo } from './mediaAssets.js'
+// The four featured projects, in display order. Used by the Works page and by
+// "Up next" in case studies. Case study content lives in src/content/cases/.
+// GU-QI and A+ Hardwood are not listed here; their legacy pages stay reachable by URL.
+import { auraProjectsVideo, shine1 } from './mediaAssets.js'
 
 export const professionalProjects = [
-  // Case study: src/content/cases/financial-intelligence.js (media and demo URL pending).
-  { slug: 'financial-intelligence', title: 'Financial Intelligence', typeKey: 'types.productDesign', layoutVariant: 'lead', order: 1 },
-  // Pending: demo URL and new media without cake customization; case study copy to be rewritten.
-  { slug: 'kokoro', title: 'Kokoro Bake Studio', typeKey: 'types.brandEcommerce', layoutVariant: 'support', order: 2, image: kokoroProjects, upcoming: true },
-  { slug: 'shine-cleaning', title: 'Shine Cleaning', typeKey: 'types.webDesign', layoutVariant: 'support', order: 3, video: shineProjectsVideo },
-  { slug: 'aura-drive', title: 'AURA Drive', typeKey: 'types.automotiveInterface', layoutVariant: 'wide', order: 4, video: auraProjectsVideo },
+  {
+    slug: 'financial-intelligence', title: 'Financial Intelligence', typeKey: 'types.productDesign', order: 1,
+    disciplines: ['Product Design', 'Dashboard / Financial UX', 'Design System'],
+    summary: {
+      en: 'Designing a clearer financial experience for small businesses.',
+      es: 'Diseñar una experiencia financiera más clara para pequeños negocios.',
+    },
+    media: null,
+  },
+  {
+    slug: 'kokoro', title: 'Kokoro Cakes & Desserts', typeKey: 'types.brandEcommerce', order: 2,
+    disciplines: ['Brand Identity', 'UX/UI Design', 'E-commerce / Ordering'],
+    summary: {
+      en: 'A digital bakery experience exploring Mexican and Japanese pastry.',
+      es: 'Una experiencia digital de pastelería entre México y Japón.',
+    },
+    media: null,
+  },
+  {
+    slug: 'shine-cleaning', title: 'Shine Cleaning', typeKey: 'types.webDesign', order: 3,
+    disciplines: ['Website Design', 'UX/UI', 'Brand Identity'],
+    summary: {
+      en: 'A live website built around trust, care and simplicity.',
+      es: 'Un sitio publicado construido sobre confianza, cuidado y simplicidad.',
+    },
+    media: { type: 'image', src: shine1, fit: 'contain' },
+  },
+  {
+    slug: 'aura-drive', title: 'AURA Drive', typeKey: 'types.automotiveInterface', order: 4,
+    disciplines: ['Automotive UX', 'HMI', '3D / Interactive'],
+    summary: {
+      en: 'An interactive 3D concept connecting a car with its digital cockpit.',
+      es: 'Un concepto 3D interactivo que conecta un auto con su cabina digital.',
+    },
+    media: { type: 'video', src: auraProjectsVideo },
+  },
 ]

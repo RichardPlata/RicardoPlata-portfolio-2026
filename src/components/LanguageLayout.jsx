@@ -13,7 +13,7 @@ export default function LanguageLayout() {
     if (!supported) return
     i18n.changeLanguage(lang)
     document.documentElement.lang = lang
-    document.title = i18n.t('metadata.title', { lng: lang, name: siteConfig.name })
+    document.title = i18n.t('metadata.title', { lng: lang, name: siteConfig.brand })
     try {
       localStorage.setItem('ricardo-portfolio-language', lang)
     } catch {
