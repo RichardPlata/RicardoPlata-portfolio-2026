@@ -27,7 +27,7 @@
   "skip": "Saltar al contenido",
   "hero": {
     "eyebrow": "Hola, soy {{name}}.",
-    "headline": "Diseñador digital creando marcas, interfaces y experiencias interactivas.",
+    "headline": "Diseñador de producto creando marcas, interfaces y experiencias interactivas.",
     "personality": "Conecto ideas claras con imágenes, movimiento y tecnología para crear experiencias digitales más humanas.",
     "orbitLabel": "Ilustración de órbitas y planetas",
     "orbitCaption": "Entre sistemas e historias",
@@ -46,7 +46,7 @@
       "explorador"
     ],
     "rolePrefix": "Soy",
-    "roleDescription": "Diseñador digital, creativo y explorador",
+    "roleDescription": "Diseñador de producto, creativo y explorador",
     "cosmicDescription": "Doy forma a interfaces y experiencias interactivas a través del diseño, el movimiento y el 3D.",
     "scroll": "Explora mi trabajo"
   },
@@ -64,7 +64,7 @@
     "photo": "Fotografía próximamente.",
     "portraitAlt": "Retrato de {{name}}",
     "biography": [
-      "Soy Ricardo, un diseñador digital multidisciplinario ubicado en México. Mi formación comenzó en Diseño y Arte para Videojuegos, donde me acerqué a la interacción, el 3D y la creación de experiencias. Con el tiempo enfoqué mi trabajo en UX/UI, diseño de producto, sitios web e identidad visual.",
+      "Soy Ricardo, un diseñador de producto multidisciplinario ubicado en México. Mi formación comenzó en Diseño y Arte para Videojuegos, donde me acerqué a la interacción, el 3D y la creación de experiencias. Con el tiempo enfoqué mi trabajo en UX/UI, diseño de producto, sitios web e identidad visual.",
       "Me interesa comprender cómo funciona una experiencia, no solamente cómo se ve. Combino investigación, sistemas visuales, diseño de interfaces, motion y 3D para transformar ideas complejas en soluciones claras, expresivas y útiles.",
       "Actualmente colaboro en proyectos para clientes y desarrollo experiencias personales mientras busco oportunidades en Product Design, UX/UI y diseño digital.",
       "Fuera del trabajo con clientes, exploro la animación 3D y la narrativa visual a través de proyectos personales."
@@ -110,7 +110,7 @@
     "home": "Volver al inicio"
   },
   "metadata": {
-    "title": "{{name}} | Diseñador digital"
+    "title": "{{name}} | Diseñador de Producto"
   },
   "contact": {
     "label": "Contacto",
@@ -134,7 +134,7 @@
     }
   },
   "home": {
-    "role": "Diseñador de producto y diseñador digital",
+    "role": "Diseñador de Producto",
     "intro": "Diseño productos y experiencias digitales con intención, combinando investigación, pensamiento sistémico, interacción y diseño visual.",
     "cta": "Explorar mi trabajo",
     "objectLabel": "Llavero 3D interactivo, modelo base mientras se termina el Carnotaurus"

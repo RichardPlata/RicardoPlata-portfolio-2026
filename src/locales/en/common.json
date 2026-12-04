@@ -27,7 +27,7 @@
   "skip": "Skip to content",
   "hero": {
     "eyebrow": "Hi, I’m {{name}}.",
-    "headline": "Digital designer shaping brands, interfaces and interactive experiences.",
+    "headline": "Product designer shaping brands, interfaces and interactive experiences.",
     "personality": "I connect clear thinking with playful visuals, motion and technology to make digital experiences feel human.",
     "orbitLabel": "Illustrated orbit of planets",
     "orbitCaption": "Between systems and stories",
@@ -42,11 +42,11 @@
     "disciplines": "Product Design · UX/UI · Brand Identity · Motion · 3D",
     "roles": [
       "creative mind",
-      "digital designer",
+      "product designer",
       "curious explorer"
     ],
     "rolePrefix": "A",
-    "roleDescription": "Creative digital designer and explorer",
+    "roleDescription": "Creative product designer and explorer",
     "cosmicDescription": "I shape interfaces and interactive experiences through design, motion and 3D.",
     "scroll": "Scroll to explore"
   },
@@ -64,7 +64,7 @@
     "photo": "Portrait forthcoming.",
     "portraitAlt": "Portrait of {{name}}",
     "biography": [
-      "I’m Ricardo, a multidisciplinary digital designer based in Mexico. My background began in Game Design and Art, where I became interested in interaction, 3D and designing experiences. Over time, I focused my work on UX/UI, product design, websites and visual identity.",
+      "I’m Ricardo, a multidisciplinary product designer based in Mexico. My background began in Game Design and Art, where I became interested in interaction, 3D and designing experiences. Over time, I focused my work on UX/UI, product design, websites and visual identity.",
       "I’m interested in how an experience works, not only how it looks. I combine research, visual systems, interface design, motion and 3D to turn complex ideas into solutions that feel clear, expressive and useful.",
       "I’m currently collaborating on client projects and developing personal experiences while looking for opportunities in Product Design, UX/UI and digital design.",
       "Outside client work, I explore 3D animation and visual storytelling through personal projects."
@@ -110,7 +110,7 @@
     "home": "Return home"
   },
   "metadata": {
-    "title": "{{name}} | Digital Designer"
+    "title": "{{name}} | Product Designer"
   },
   "contact": {
     "label": "Contact",
@@ -134,7 +134,7 @@
     }
   },
   "home": {
-    "role": "Product Designer & Digital Designer",
+    "role": "Product Designer",
     "intro": "I design thoughtful digital products and experiences, bringing together research, systems thinking, interaction and visual design.",
     "cta": "Explore my work",
     "objectLabel": "Interactive 3D keychain, a base model while the Carnotaurus is in progress"

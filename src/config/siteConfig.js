@@ -1,6 +1,6 @@
 import portrait from '../assets/images/About-Picture.png'
-import resume from '../assets/files/Resume-RicardoPlata-2026.pdf'
-import cv from '../assets/files/CV-RicardoPlata-2026.pdf'
+import resume from '../assets/files/Ricardo_G_Plata_CV_EN.pdf'
+import cv from '../assets/files/Ricardo_G_Plata_CV_ES.pdf'
 
 export const siteConfig = {
   name: 'Ricardo Plata',
@@ -12,6 +12,7 @@ export const siteConfig = {
     availabilityKey: 'hero.availability',
   },
   links: {
+    // English CV on /en pages, Spanish CV on /es pages.
     // Supply approved destinations and set status to ready; missing actions stay hidden.
     resume: { href: resume, status: 'ready' },
     // Spanish CV, offered on the Spanish pages.

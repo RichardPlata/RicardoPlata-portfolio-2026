@@ -7,7 +7,7 @@ export default defineConfig({
     {
       name: 'site-title',
       transformIndexHtml(html) {
-        const name = 'Ricardo Plata'
+        const name = 'Ricardo.G.Plata'
         return html.replace('%SITE_NAME%', name)
       },
     },
