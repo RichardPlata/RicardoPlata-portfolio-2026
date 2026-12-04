@@ -120,7 +120,6 @@
 .contact-list li > a { margin-inline: -.75rem; padding-inline: .75rem; border-radius: .5rem; text-decoration: none; transition: background-color var(--motion-duration) var(--motion-easing); }
 .contact-list li > a:hover { background: color-mix(in srgb, var(--color-text) 4%, transparent); }
 .contact-list li > a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.contact-list a[download]:hover .contact-arrow { translate: 0 3px; }
 .contact-row.is-pending .contact-value { color: var(--color-secondary); font-size: clamp(1rem, 2vw, 1.25rem); }
 
 /* Case studies inside the V2 shell */

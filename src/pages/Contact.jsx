@@ -17,7 +17,7 @@ export default function Contact() {
   const rows = [
     { key: 'email', label: t('contactPage.email'), value: contact.email, href: emailHref(contact.email) },
     { key: 'linkedin', label: 'LinkedIn', value: 'Ricardo Guadarrama Plata', href: ready(links.linkedin) ? links.linkedin.href : null, external: true },
-    { key: 'cv', label: t('contactPage.cv'), value: t('contactPage.cvValue'), href: cv?.status === 'ready' ? cv.href : null, download: true },
+    { key: 'cv', label: t('contactPage.cv'), value: t('contactPage.cvValue'), href: cv?.status === 'ready' ? cv.href : null, external: true },
   ]
 
   return <section className="contact" aria-labelledby="contact-title">
@@ -29,10 +29,10 @@ export default function Contact() {
     <ul className="contact-list">
       {rows.map((row) => <li key={row.key}>
         {row.href
-          ? <a href={row.href} {...(row.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} {...(row.download ? { download: true } : {})}>
+          ? <a href={row.href} {...(row.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} >
             <span className="contact-label">{row.label}</span>
             <span className="contact-value">{row.value}</span>
-            <span className="contact-arrow" aria-hidden="true">{row.download ? '↓' : '↗'}</span>
+            <span className="contact-arrow" aria-hidden="true">↗</span>
           </a>
           : <span className="contact-row is-pending">
             <span className="contact-label">{row.label}</span>

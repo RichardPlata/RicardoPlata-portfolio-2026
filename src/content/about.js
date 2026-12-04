@@ -1,6 +1,6 @@
 // About page content (EN/ES): a personal introduction, not a résumé.
 // Job history, education, certifications and tool lists live in the résumé PDFs
-// (src/assets/files), which stay available as a secondary download.
+// (src/assets/files), which open in a new tab from About and Contact.
 // Edit the copy here; the layout is in src/pages/About.jsx.
 
 export const about = {
@@ -26,7 +26,7 @@ export const about = {
       ],
     },
     closing: 'I keep learning, testing ideas and looking for ways to make digital experiences clearer and more meaningful.',
-    resume: 'Download resume',
+    resume: 'View resume',
     contact: 'Get in touch',
   },
   es: {
@@ -51,7 +51,7 @@ export const about = {
       ],
     },
     closing: 'Sigo aprendiendo, probando ideas y buscando formas de que las experiencias digitales sean más claras y significativas.',
-    resume: 'Descargar CV',
+    resume: 'Ver CV',
     contact: 'Escríbeme',
   },
 }

@@ -6,7 +6,7 @@ import { about } from '../content/about.js'
 import '../styles/pages.css'
 
 // About: a short personal introduction. Copy lives in src/content/about.js;
-// the résumé (EN) or CV (ES) stays available as a secondary action.
+// the résumé (EN) or CV (ES) opens in a new tab as a secondary action.
 export default function About() {
   const { t } = useTranslation()
   const { lang } = useParams()
@@ -44,7 +44,7 @@ export default function About() {
       <p>{copy.closing}</p>
       <div className="about-actions">
         <Link className="about-action about-action--primary" to={`/${lang}/contact`}>{copy.contact} <span aria-hidden="true">→</span></Link>
-        {cv?.status === 'ready' && <a className="about-action" href={cv.href} download>{copy.resume} <span aria-hidden="true">↓</span></a>}
+        {cv?.status === 'ready' && <a className="about-action" href={cv.href} target="_blank" rel="noopener noreferrer">{copy.resume} <span aria-hidden="true">↗</span></a>}
       </div>
     </footer>
   </article>
