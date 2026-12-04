@@ -1,12 +1,27 @@
+import { useTranslation } from 'react-i18next'
 import LazyVideo from '../LazyVideo.jsx'
+import Composition from '../media/Composition.jsx'
 
-// Image, video or — while `src` is missing — a labeled gray placeholder of the same size.
+// Image, video, composition or — while `src` is missing — a labeled gray placeholder of the same size.
+//   item.ratio     frame ratio; for screenshots it is the image's own ratio, so nothing is cropped
+//   item.scroll    tall full-page capture: the frame keeps `ratio` and the image scrolls inside it
+//   item.pan       wide dashboard capture: whole on desktop; on phones it keeps a readable width and pans
+//   item.controls  video with native controls that never autoplays (walkthroughs)
+//   item.type      'composition' renders several real screenshots together (see Composition.jsx)
 export function CaseMedia({ item, caption, priority = false }) {
+  const { t } = useTranslation()
   const ratio = item?.ratio || '16/10'
   const style = { aspectRatio: ratio.replace('/', ' / ') }
+  const hasMedia = Boolean(item?.src || item?.comp)
   let content
-  if (item?.src && item.type === 'video') {
-    content = <LazyVideo src={item.src} poster={item.poster} className="cs-media-video" ariaLabel={item.label} rootMargin={priority ? '180px' : '420px'} autoPlay />
+  if (item?.comp) {
+    content = <Composition comp={{ ...item.comp, label: item.alt || item.label }} eager={priority} />
+  } else if (item?.src && item.type === 'video') {
+    content = <LazyVideo src={item.src} poster={item.poster} className="cs-media-video" ariaLabel={item.label} rootMargin={priority ? '180px' : '420px'} autoPlay={!item.controls} />
+  } else if (item?.src && (item.scroll || item.pan)) {
+    content = <div className="cs-media-scroll" tabIndex={0} role="region" aria-label={`${item.alt || item.label}. ${t('caseStudy.scrollHint')}`}>
+      <img src={item.src} alt={item.alt || item.label} loading="lazy" decoding="async" />
+    </div>
   } else if (item?.src) {
     content = <img src={item.src} alt={item.alt || item.label} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'} decoding="async" />
   } else {
@@ -18,10 +33,46 @@ export function CaseMedia({ item, caption, priority = false }) {
       <span className="cs-placeholder-label">{item?.label}</span>
     </div>
   }
-  const frameClass = ['cs-media-frame', !item?.src && 'cs-media-frame--pending', item?.src && item.fit === 'contain' && 'cs-media-frame--contain', item?.src && item.type === 'video' && 'cs-media-frame--video'].filter(Boolean).join(' ')
+  const frameClass = ['cs-media-frame', !hasMedia && 'cs-media-frame--pending', item?.src && item.fit === 'contain' && 'cs-media-frame--contain',
+    item?.src && item.type === 'video' && 'cs-media-frame--video', item?.scroll && 'cs-media-frame--scroll', (item?.scroll || item?.pan) && 'cs-media-frame--pan', item?.tone && `cs-media-frame--${item.tone}`].filter(Boolean).join(' ')
   return <figure className="cs-media">
-    <div className={frameClass} style={style}>{content}</div>
-    {caption && <figcaption>{caption}</figcaption>}
+    <div className={frameClass} style={{ ...style, ...(item?.bg ? { '--cs-frame-bg': item.bg } : null) }}>{content}</div>
+    {(caption || item?.scroll || item?.pan) && <figcaption>{caption}{(item?.scroll || item?.pan) && <span className={`cs-scroll-hint ${item.scroll ? '' : 'cs-scroll-hint--mobile'}`}>{caption ? ' ' : ''}{t('caseStudy.scrollHint')}.</span>}</figcaption>}
+  </figure>
+}
+
+// Mobile screens shown whole, side by side (they scroll sideways on small screens).
+function Screens({ block }) {
+  return <div className="cs-wide cs-screens" style={{ '--cs-screens': block.items.length }}>
+    <ol>{block.items.map((s) => <li key={s.src}>
+      <img src={s.src} alt={s.alt} loading="lazy" decoding="async" />
+      {s.caption && <p>{s.caption}</p>}
+    </li>)}</ol>
+    {block.caption && <p className="cs-screens-caption">{block.caption}</p>}
+  </div>
+}
+
+// Screens of different shapes (e.g. desktop + phone) at the same height, each at its own ratio.
+function Pair({ block }) {
+  return <figure className="cs-wide cs-pair">
+    <div className="cs-pair-row">{block.items.map((s) => {
+      const [w, h] = s.ratio.split('/').map(Number)
+      return <div key={s.src} className="cs-pair-item" style={{ flexGrow: w / h, aspectRatio: `${w} / ${h}` }}>
+        <img src={s.src} alt={s.alt} loading="lazy" decoding="async" />
+      </div>
+    })}</div>
+    {block.caption && <figcaption>{block.caption}</figcaption>}
+  </figure>
+}
+
+// Logo files shown on their intended backgrounds.
+function Logos({ block }) {
+  return <figure className="cs-wide cs-logos">
+    <ul className={`cs-logos--${block.items.length}`}>{block.items.map((l) => <li key={l.src} style={{ background: l.bg }} className={l.wide ? 'is-wide' : undefined}>
+      <img src={l.src} alt={l.alt} loading="lazy" decoding="async" style={l.height ? { height: l.height } : undefined} />
+      <span style={l.ink ? { color: l.ink } : undefined}>{l.label}</span>
+    </li>)}</ul>
+    {block.caption && <figcaption>{block.caption}</figcaption>}
   </figure>
 }
 
@@ -136,6 +187,12 @@ export function CaseBlock({ block }) {
         <dt><span className="cs-status">{l.status}</span></dt>
         <dd>{l.body}</dd>
       </div>)}</dl>
+    case 'screens':
+      return <Screens block={block} />
+    case 'pair':
+      return <Pair block={block} />
+    case 'logos':
+      return <Logos block={block} />
     case 'demo':
       if (block.optional && !block.demo?.url) return null
       return <div className="cs-wide"><Demo block={block} /></div>

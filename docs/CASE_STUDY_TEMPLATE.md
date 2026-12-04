@@ -43,6 +43,17 @@ Every featured project uses the same narrative order. Skip a chapter when it doe
 | `flow` | Steps or architecture boxes connected by arrows |
 | `legend` | Explains status badges (e.g. Interactive / Sample data) |
 | `cta` | Centered external link button |
+| `screens` | Row of whole mobile screens with captions (scrolls sideways on phones) |
+| `pair` | Screens of different shapes (desktop + phone) at the same height |
+| `logos` | Logo files on their intended backgrounds |
+
+### Media options
+
+- `ratio`: use the image's own ratio (e.g. `'2200/1494'`), so the screenshot is never cropped.
+- `scroll: true`: tall full-page capture inside a fixed frame; the image scrolls inside it.
+- `pan: true`: wide dashboard; whole on desktop, readable width with panning on phones.
+- `controls: true`: video with native controls and a poster, never autoplays (walkthroughs).
+- `comp: { kind: 'stack' | 'phones', ... }`: a composition of real screenshots (see `src/components/media/Composition.jsx`), used by covers and Works cards.
 
 ## Chapter status (optional)
 
@@ -52,9 +63,10 @@ A chapter can set `status: 'defined' | 'hypothesis' | 'in-progress'` to show a s
 
 Any media entry without `src` renders as a gray panel that shows only its descriptive label. To replace it:
 
-1. Export the image as WebP and save it in `src/assets/cases/<slug>/`.
-2. Import it at the top of the case file and set `src` on the matching entry in `media`
+1. Keep the original in `src/assets/portfolio-v2/<project>/` and save a WebP version in its `web/` folder.
+2. Import it in `src/data/portfolioMedia.js` and set `src` on the matching entry in the case's `media`
    (add `type: 'video'` for MP4). Keep `ratio` matching the export.
+3. Entries marked `optional: true` stay hidden until they get a `src`.
 
 For the demo, set `demo.url` in the case file: the page embeds it and enables the "open in a new tab" link.
 

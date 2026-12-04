@@ -97,9 +97,12 @@
 .cs-specs dd { margin: 0; font-size: .95rem; }
 
 /* Media and placeholders */
-.cs-media { margin: 0; }
+.cs-media { margin: 0; min-width: 0; }
+.cs-wide { min-width: 0; }
 .cs-media-frame { position: relative; overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-large); background: var(--color-surface); }
 .cs-media-frame img, .cs-media-frame video, .cs-media-frame iframe { display: block; width: 100%; height: 100%; object-fit: cover; border: 0; }
+/* Frames take each screenshot's own ratio; contain absorbs the 1 px border so nothing is trimmed. */
+.cs-media-frame > img { object-fit: contain; }
 .cs-media-frame--pending { background: var(--cs-placeholder-bg); border-style: solid; }
 .cs-placeholder { display: grid; place-content: center; justify-items: center; gap: .55rem; width: 100%; height: 100%; padding: 1.5rem; text-align: center; color: var(--cs-placeholder-ink); }
 .cs-placeholder-icon { width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
@@ -164,6 +167,39 @@
 .cs-cta { display: grid; justify-items: center; gap: 1rem; padding: clamp(2rem, 5vw, 3rem) 1rem; border-block: 1px solid var(--color-border); text-align: center; }
 .cs-cta p { max-width: 46ch; font-size: 1.02rem; line-height: 1.7; color: var(--color-secondary); }
 
+/* Screenshots: the frame takes the image's own ratio, so object-fit never crops them. */
+.cs-media-frame--scroll { overflow: hidden; }
+.cs-media-scroll { height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.cs-media-scroll:focus-visible { outline: 2px solid var(--cs-accent); outline-offset: -2px; }
+.cs-media-frame .cs-media-scroll img { height: auto; object-fit: initial; }
+.cs-scroll-hint { color: color-mix(in srgb, var(--color-secondary) 80%, transparent); }
+.cs-scroll-hint--mobile { display: none; }
+.cs-media-frame--dark { background: #0b0d12; }
+.cs-media-frame[style*='--cs-frame-bg'] { background: var(--cs-frame-bg); }
+
+/* Mobile screens in a row */
+.cs-screens ol { display: grid; grid-template-columns: repeat(var(--cs-screens), minmax(0, 1fr)); gap: clamp(.75rem, 2vw, 1.5rem); margin: 0; padding: 0; list-style: none; }
+.cs-screens li { display: grid; align-content: start; gap: .7rem; }
+.cs-screens img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 844; border: 1px solid var(--color-border); border-radius: clamp(.9rem, 2vw, 1.5rem); background: var(--color-surface); }
+.cs-screens li p { font-size: .8rem; line-height: 1.5; color: var(--color-secondary); }
+.cs-screens-caption { margin-top: .9rem; font-size: .82rem; line-height: 1.55; color: var(--color-secondary); }
+
+/* Desktop + phone at the same height */
+.cs-pair { margin: 0; }
+.cs-pair-row { display: flex; align-items: flex-start; gap: clamp(.75rem, 2vw, 1.5rem); }
+.cs-pair-item { flex-basis: 0; min-width: 0; overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-large); background: var(--color-surface); }
+.cs-pair-item img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cs-pair figcaption { margin-top: .8rem; font-size: .82rem; line-height: 1.55; color: var(--color-secondary); }
+
+/* Logo files */
+.cs-logos { margin: 0; }
+.cs-logos ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.75rem, 2vw, 1.25rem); margin: 0; padding: 0; list-style: none; }
+.cs-logos li { display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: center; gap: 1rem; min-height: clamp(11rem, 22vw, 15rem); padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--color-border); border-radius: var(--radius-large); background: var(--cs-card-bg); }
+.cs-logos li.is-wide { grid-column: span 2; }
+.cs-logos img { display: block; width: auto; max-width: 100%; height: clamp(3rem, 6vw, 4.5rem); }
+.cs-logos span { justify-self: start; font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--color-secondary); }
+.cs-logos figcaption { margin-top: .8rem; font-size: .82rem; line-height: 1.55; color: var(--color-secondary); }
+
 /* Up next */
 .cs-next { width: min(100%, var(--cs-wide-width)); margin: var(--cs-rhythm) auto 0; padding-top: 2rem; border-top: 1px solid var(--color-border); }
 .cs-next ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
@@ -177,6 +213,15 @@
   .cs-comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 48rem) {
+  /* Dashboards keep a readable width on phones and pan inside a 4:3 frame. */
+  .cs-media-frame--pan { aspect-ratio: 4 / 3 !important; }
+  .cs-media-frame--pan .cs-media-scroll { overflow: auto; }
+  .cs-media-frame--pan .cs-media-scroll img { width: 47rem; max-width: none; }
+  .cs-scroll-hint--mobile { display: inline; }
+  .cs-screens { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; }
+  .cs-screens ol { grid-template-columns: repeat(var(--cs-screens), 11.5rem); }
+  .cs-screens li { scroll-snap-align: start; }
+  .cs-logos ul { grid-template-columns: 1fr 1fr; }
   .cs-intro, .cs-split, .cs-gallery, .cs-columns, .cs-lessons, .cs-next ul { grid-template-columns: 1fr; }
   .cs-definitions li { grid-template-columns: 2.25rem 1fr; }
   .cs-definitions p { grid-column: 2; }
@@ -185,6 +230,8 @@
 }
 @media (max-width: 40rem) {
   .cs-comparison { grid-template-columns: 1fr; }
+  .cs-logos ul { grid-template-columns: 1fr; }
+  .cs-logos li.is-wide { grid-column: auto; }
   .cs-flow > ol { flex-direction: column; }
   .cs-flow > ol > li:not(:last-child)::after { content: '↓'; right: 50%; top: auto; bottom: -.45rem; translate: 50% 50%; }
   .cs-meta div, .cs-specs div { grid-template-columns: 1fr; gap: .3rem; }

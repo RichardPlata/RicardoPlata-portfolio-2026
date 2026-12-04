@@ -3,12 +3,14 @@ import { useTranslation } from 'react-i18next'
 import { professionalProjects } from '../../data/projects.js'
 import LazyVideo from '../LazyVideo.jsx'
 import useLightMedia from '../../hooks/useLightMedia.js'
+import Composition from '../media/Composition.jsx'
 
 // Cards never load a 3D app. Video previews play only on larger screens;
 // small screens, reduced motion and Save-Data get the poster image instead.
 function WorkMedia({ project }) {
   const light = useLightMedia()
   const media = project.media
+  if (media?.type === 'composition') return <Composition comp={{ ...media.comp, label: '' }} />
   if (media?.type === 'video' && light) return <img src={media.poster} alt="" loading="lazy" decoding="async" />
   if (media?.type === 'video') return <LazyVideo src={media.src} poster={media.poster} className="work-media-video" ariaLabel={project.title} rootMargin="300px" />
   if (media?.type === 'image') return <img className={media.fit === 'contain' ? 'is-contained' : ''} src={media.src} alt="" loading="lazy" decoding="async" />

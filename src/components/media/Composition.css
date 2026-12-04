@@ -1,0 +1,13 @@
+/* Screenshot compositions. The parent sets the aspect ratio; nothing here is stretched. */
+.comp { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--comp-bg, #f2f0eb); container-type: inline-size; }
+
+/* Stack: main screenshot (its ratio matches the frame) + a supporting screen or phone */
+.comp .comp-main { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--comp-pos); }
+.comp .comp-inset { position: absolute; display: block; height: auto; box-shadow: 0 1.2cqi 4cqi rgb(10 12 16 / 22%); }
+.comp--inset-screen .comp-inset { right: 4cqi; bottom: 5cqi; width: 40%; border-radius: 1.2cqi; outline: 1px solid rgb(255 255 255 / 35%); }
+.comp--inset-phone .comp-inset { right: 4.5cqi; bottom: 4cqi; width: 19%; border-radius: 2.6cqi; outline: .5cqi solid #111; }
+
+/* Phones: whole mobile screens side by side, bottoms cropped by the frame on purpose */
+.comp--phones { display: flex; justify-content: center; align-items: flex-start; gap: 4%; padding-top: 4%; }
+.comp .comp-phone { display: block; width: var(--comp-phone-w, 22%); height: auto; flex: none; border-radius: 3cqi; outline: .7cqi solid #1d1514; box-shadow: 0 2cqi 6cqi rgb(56 37 34 / 20%); }
+.comp-phone:nth-child(2) { margin-top: 3cqi; }

@@ -1,7 +1,10 @@
 // The four featured projects, in display order. Used by the Works page and by
 // "Up next" in case studies. Case study content lives in src/content/cases/.
 // GU-QI and A+ Hardwood are not listed here; their legacy pages stay reachable by URL.
-import { auraProjectsPoster, auraProjectsVideo, shine1 } from './mediaAssets.js'
+import { auraMedia, financialMedia, kokoroMedia, shineMedia } from './portfolioMedia.js'
+
+// Card visuals are compositions of real screenshots (see components/media/Composition.jsx).
+// Cards never load a 3D app or a video.
 
 export const professionalProjects = [
   {
@@ -11,7 +14,9 @@ export const professionalProjects = [
       en: 'Designing a clearer financial experience for small businesses.',
       es: 'Diseñar una experiencia financiera más clara para pequeños negocios.',
     },
-    media: null,
+    media: { type: 'composition', comp: { kind: 'stack', bg: '#F8F8FA',
+      main: { src: financialMedia.overviewTop, position: 'top left' },
+      inset: { src: financialMedia.cashFlowDarkTop, device: 'screen' } } },
   },
   {
     slug: 'kokoro', title: 'Kokoro Cakes & Desserts', typeKey: 'types.brandEcommerce', order: 2,
@@ -20,7 +25,8 @@ export const professionalProjects = [
       en: 'A digital bakery experience exploring Mexican and Japanese pastry.',
       es: 'Una experiencia digital de pastelería entre México y Japón.',
     },
-    media: null,
+    media: { type: 'composition', comp: { kind: 'phones', bg: '#FBE6E3',
+      phones: [{ src: kokoroMedia.home }, { src: kokoroMedia.product }, { src: kokoroMedia.seasonal }] } },
   },
   {
     slug: 'shine-cleaning', title: 'Shine Cleaning', typeKey: 'types.webDesign', order: 3,
@@ -29,7 +35,9 @@ export const professionalProjects = [
       en: 'A live website built around trust, care and simplicity.',
       es: 'Un sitio publicado construido sobre confianza, cuidado y simplicidad.',
     },
-    media: { type: 'image', src: shine1, fit: 'contain' },
+    media: { type: 'composition', comp: { kind: 'stack', bg: '#F8F6F0',
+      main: { src: shineMedia.hero, position: 'top center' },
+      inset: { src: shineMedia.mobile, device: 'phone' } } },
   },
   {
     slug: 'aura-drive', title: 'AURA Drive', typeKey: 'types.automotiveInterface', order: 4,
@@ -38,6 +46,8 @@ export const professionalProjects = [
       en: 'An interactive 3D concept connecting a car with its digital cockpit.',
       es: 'Un concepto 3D interactivo que conecta un auto con su cabina digital.',
     },
-    media: { type: 'video', src: auraProjectsVideo, poster: auraProjectsPoster },
+    media: { type: 'composition', comp: { kind: 'stack', bg: '#0B0E16',
+      main: { src: auraMedia.exteriorClose, position: 'center' },
+      inset: { src: auraMedia.cockpit, device: 'screen' } } },
   },
 ]
