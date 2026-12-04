@@ -220,13 +220,13 @@ export default {
   es: {
     cover: {
       label: 'Concepto experimental independiente',
-      subtitle: 'Automotive UX · HMI · Interacción 3D',
+      subtitle: 'UX automotriz · HMI · Interacción 3D',
       intro: 'AURA Drive explora cómo podría evolucionar la experiencia digital dentro de un vehículo. Construido alrededor de un modelo 3D de un Peugeot 2008, permite recorrer el auto, entrar, encenderlo y usar sus interfaces en una sola experiencia continua y explorable. Es un concepto independiente, sin afiliación con Peugeot.',
-      tags: ['Automotive UX', 'HMI', 'Interacción 3D', 'Motion'],
+      tags: ['UX automotriz', 'HMI', 'Interacción 3D', 'Motion'],
       cta: { label: 'Abrir el demo interactivo', href: demo },
       meta: [
         { label: 'Proyecto', value: 'AURA Drive — concepto experimental independiente' },
-        { label: 'Categoría', value: 'Automotive UX / HMI / Interacción 3D' },
+        { label: 'Categoría', value: 'UX automotriz / HMI / Interacción 3D' },
         { label: 'Vehículo', value: 'Peugeot 2008 (modelo 3D)' },
         { label: 'Rol', value: 'Diseño UX/UI, diseño HMI, interacción 3D, desarrollo frontend' },
         { label: 'Herramientas', value: 'Figma, Blender, React, Vite, Three.js, React Three Fiber, Drei, GSAP' },

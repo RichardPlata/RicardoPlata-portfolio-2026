@@ -25,16 +25,17 @@ export default function WorksDesk() {
   const { t } = useTranslation()
   const { lang } = useParams()
   const projects = [...professionalProjects].sort((a, b) => a.order - b.order)
+  const disciplines = (project) => project.disciplines[lang] || project.disciplines.en
   return <ol className="works-desk">
     {projects.map((project, i) => <li key={project.slug} className={`work-folder work-folder--${i + 1}`}>
       <Link to={`/${lang}/work/${project.slug}`} className="work-folder-link">
-        <span className="work-folder-tab"><span>{String(i + 1).padStart(2, '0')}</span>{project.disciplines[0]}</span>
+        <span className="work-folder-tab"><span>{String(i + 1).padStart(2, '0')}</span>{disciplines(project)[0]}</span>
         <span className="work-folder-body">
           <span className="work-media"><WorkMedia project={project} /></span>
           <span className="work-info">
             <span className="work-title">{project.title}</span>
             <span className="work-summary">{project.summary[lang]}</span>
-            <span className="work-disciplines">{project.disciplines.map((d) => <span key={d}>{d}</span>)}</span>
+            <span className="work-disciplines">{disciplines(project).map((d) => <span key={d}>{d}</span>)}</span>
             <span className="work-open">{t('works.open')} <span aria-hidden="true">→</span></span>
           </span>
         </span>

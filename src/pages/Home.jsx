@@ -53,7 +53,7 @@ export default function Home() {
   const { lang } = useParams()
   return <>
     <section className="home" aria-labelledby="home-title">
-      <div className="home-aurora" aria-hidden="true"><span /><span /></div>
+      <div className="home-aurora" aria-hidden="true"><span /><span /><span /><span /></div>
       <div className="home-intro">
         <p className="home-eyebrow">{t('hero.location')} · {t('hero.availability')}</p>
         <h1 id="home-title">{siteConfig.brand}</h1>

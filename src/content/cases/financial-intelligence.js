@@ -233,7 +233,7 @@ export default {
       cta: { label: 'Abrir el demo en vivo', href: demoUrl },
       meta: [
         { label: 'Rol', value: 'Product Designer' },
-        { label: 'Enfoque', value: 'Product Design, UX/UI, arquitectura de información, diseño de interacción, sistemas de diseño' },
+        { label: 'Enfoque', value: 'Diseño de producto, UX/UI, arquitectura de información, diseño de interacción, sistemas de diseño' },
         { label: 'Sistema de diseño', value: 'Nexus' },
         { label: 'Datos', value: 'Simulados — concepto de portafolio' },
       ],

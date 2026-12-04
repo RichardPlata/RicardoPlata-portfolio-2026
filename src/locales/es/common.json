@@ -106,7 +106,7 @@
   },
   "notFound": {
     "title": "Página no encontrada",
-    "description": "Provisional: esta página no está disponible.",
+    "description": "Esta página no existe o cambió de dirección.",
     "home": "Volver al inicio"
   },
   "metadata": {
@@ -114,9 +114,9 @@
   },
   "contact": {
     "label": "Contacto",
-    "heading": "¿Tienes un proyecto, una oportunidad o una colaboración en mente?",
+    "heading": "¿Tienes algo interesante en mente?",
     "action": "Hablemos",
-    "availability": "Ubicado en México. Disponible para oportunidades en diseño de producto, UX/UI y diseño digital.",
+    "availability": "Estoy abierto a conversar sobre diseño de productos, experiencias digitales y colaboraciones creativas. Estoy en México y me interesa conectar con personas y equipos que estén creando cosas con intención.",
     "location": "Ubicado en México",
     "status": "Disponible para oportunidades",
     "email": "Correo"
@@ -126,7 +126,7 @@
     "projectInfo": "Información del proyecto",
     "tags": "Disciplinas del proyecto",
     "scrollHint": "Desplázate dentro de la captura para ver la pantalla completa",
-    "upNext": "Siguiente proyecto",
+    "upNext": "A continuación",
     "status": {
       "defined": "Definido",
       "hypothesis": "Hipótesis",
@@ -135,7 +135,7 @@
   },
   "home": {
     "role": "Diseñador de producto y diseñador digital",
-    "intro": "Diseño productos y experiencias digitales a través de UX/UI, interfaces interactivas, 3D y motion design.",
+    "intro": "Diseño productos y experiencias digitales con intención, combinando investigación, pensamiento sistémico, interacción y diseño visual.",
     "cta": "Explorar mi trabajo",
     "objectLabel": "Llavero 3D interactivo, modelo base mientras se termina el Carnotaurus"
   },

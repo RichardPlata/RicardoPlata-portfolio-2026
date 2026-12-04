@@ -32,13 +32,14 @@ const m = {
   moderation: { src: null, optional: true, ratio: '16/10' },
 }
 
-const logos = (labels) => [
-  { src: sc.logo, alt: 'Shine Cleaning horizontal logo in color', label: labels[0], bg: '#FFFFFF', wide: true },
-  { src: sc.logoVertical, alt: 'Shine Cleaning vertical logo in color', label: labels[1], bg: '#FFFFFF', height: 'clamp(5.5rem, 10vw, 7.5rem)' },
-  { src: sc.logoDark, alt: 'Shine Cleaning horizontal logo in white on navy', label: labels[2], bg: '#0B2D5C', ink: '#A9E0F8', wide: true },
-  { src: sc.isotype, alt: 'Shine Cleaning isotype: SC monogram, arc, waves and bubbles', label: labels[3], bg: '#EDF5FD' },
-  { src: sc.logoInk, alt: 'Shine Cleaning horizontal logo in one ink', label: labels[4], bg: '#F8F6F0', wide: true },
-  { src: sc.isotypeDark, alt: 'Shine Cleaning isotype in white on navy', label: labels[5], bg: '#0B2D5C', ink: '#A9E0F8' },
+// Logo tiles; labels and alt text come per language as [label, alt] pairs.
+const logos = (t) => [
+  { src: sc.logo, label: t[0][0], alt: t[0][1], bg: '#FFFFFF', wide: true },
+  { src: sc.logoVertical, label: t[1][0], alt: t[1][1], bg: '#FFFFFF', height: 'clamp(5.5rem, 10vw, 7.5rem)' },
+  { src: sc.logoDark, label: t[2][0], alt: t[2][1], bg: '#0B2D5C', ink: '#A9E0F8', wide: true },
+  { src: sc.isotype, label: t[3][0], alt: t[3][1], bg: '#EDF5FD' },
+  { src: sc.logoInk, label: t[4][0], alt: t[4][1], bg: '#F8F6F0', wide: true },
+  { src: sc.isotypeDark, label: t[5][0], alt: t[5][1], bg: '#0B2D5C', ink: '#A9E0F8' },
 ]
 
 const palette = [
@@ -114,7 +115,14 @@ export default {
             { label: 'Fonts', value: 'Self-hosted WOFF2 files' },
             { label: 'Montserrat', value: 'Logo wordmark, as specified in the brand sheet' },
           ] },
-          { type: 'logos', items: logos(['Horizontal · color', 'Vertical', 'On dark', 'Isotype', 'One ink', 'Isotype · on dark']), caption: 'The logo files delivered to the client: horizontal and vertical versions, the isotype used on mobile, and versions for dark backgrounds and one-ink printing.' },
+          { type: 'logos', items: logos([
+            ['Horizontal · color', 'Shine Cleaning horizontal logo in color'],
+            ['Vertical', 'Shine Cleaning vertical logo in color'],
+            ['On dark', 'Shine Cleaning horizontal logo in white on navy'],
+            ['Isotype', 'Shine Cleaning isotype: SC monogram, arc, waves and bubbles'],
+            ['One ink', 'Shine Cleaning horizontal logo in one ink'],
+            ['Isotype · on dark', 'Shine Cleaning isotype in white on navy'],
+          ]), caption: 'The logo files delivered to the client: horizontal and vertical versions, the isotype used on mobile, and versions for dark backgrounds and one-ink printing.' },
           { type: 'media', item: { ...m.brandSheet, label: 'Brand sheet', alt: 'Shine Cleaning brand sheet: final logo, vertical version, isotype, color variations, typography, palette, concept elements and application examples.' }, caption: 'The brand sheet presented to the client, in Spanish: logo versions, typography, the logo palette, concept elements and application examples.' },
         ],
       },
@@ -323,7 +331,14 @@ export default {
             { label: 'Fuentes', value: 'Archivos WOFF2 alojados en el propio sitio' },
             { label: 'Montserrat', value: 'Texto del logotipo, según la lámina de marca' },
           ] },
-          { type: 'logos', items: logos(['Horizontal · color', 'Vertical', 'Fondo oscuro', 'Isotipo', 'Una tinta', 'Isotipo · fondo oscuro']), caption: 'Los archivos de logotipo entregados al cliente: versiones horizontal y vertical, el isotipo que se usa en móvil y versiones para fondos oscuros e impresión a una tinta.' },
+          { type: 'logos', items: logos([
+            ['Horizontal · color', 'Logotipo horizontal de Shine Cleaning a color'],
+            ['Vertical', 'Logotipo vertical de Shine Cleaning a color'],
+            ['Fondo oscuro', 'Logotipo horizontal de Shine Cleaning en blanco sobre azul marino'],
+            ['Isotipo', 'Isotipo de Shine Cleaning: monograma SC, arco, ondas y burbujas'],
+            ['Una tinta', 'Logotipo horizontal de Shine Cleaning a una tinta'],
+            ['Isotipo · fondo oscuro', 'Isotipo de Shine Cleaning en blanco sobre azul marino'],
+          ]), caption: 'Los archivos de logotipo entregados al cliente: versiones horizontal y vertical, el isotipo que se usa en móvil y versiones para fondos oscuros e impresión a una tinta.' },
           { type: 'media', item: { ...m.brandSheet, label: 'Lámina de marca', alt: 'Lámina de marca de Shine Cleaning: logotipo final, versión vertical, isotipo, variaciones de color, tipografía, paleta, elementos del concepto y ejemplos de aplicación.' }, caption: 'La lámina de marca presentada al cliente: versiones del logotipo, tipografía, la paleta del logotipo, elementos del concepto y ejemplos de aplicación.' },
         ],
       },
@@ -402,11 +417,11 @@ export default {
           { type: 'text', body: ['Un panel privado permite a Shine Cleaning decidir qué aparece en su sitio sin pedir ayuda a nadie. Es una herramienta operativa, diseñada para quien dirige el negocio y no para los visitantes.'] },
           { type: 'cards', items: [
             { title: 'Autenticación', list: ['Inicio de sesión', 'Área administrativa protegida'] },
-            { title: 'Dashboard', list: ['Contadores de pendientes, aprobadas y rechazadas', 'Reseñas recientes'] },
+            { title: 'Panel principal', list: ['Contadores de pendientes, aprobadas y rechazadas', 'Reseñas recientes'] },
             { title: 'Moderación', list: ['Aprobar o rechazar', 'Enviar a la papelera', 'Restaurar desde la papelera'] },
           ] },
           { type: 'flow', wide: true, items: [
-            { title: 'Pending', list: ['Toda reseña nueva'] },
+            { title: 'Pendiente', list: ['Toda reseña nueva'] },
             { title: 'Aprobada', list: ['Visible en el sitio'] },
             { title: 'Rechazada', list: ['Nunca se publica'] },
             { title: 'Papelera', list: ['Se puede restaurar'] },
@@ -419,7 +434,7 @@ export default {
         ],
       },
       {
-        id: 'responsive', nav: 'Responsive', eyebrow: 'Diseño responsivo',
+        id: 'responsive', nav: 'Responsivo', eyebrow: 'Diseño responsivo',
         title: 'Una experiencia consistente, del escritorio al móvil.',
         blocks: [
           { type: 'text', body: ['Muchas personas consultan servicios y piden cotización desde el teléfono. El diseño se adapta en tres anchos —1000, 809 y 520 px— y cada componente cambia por una razón:'] },
@@ -442,7 +457,7 @@ export default {
         id: 'development', nav: 'Desarrollo', eyebrow: 'Desarrollo y producción',
         title: 'Del diseño de interfaz a un producto que funciona.',
         blocks: [
-          { type: 'text', body: ['Desarrollé el sitio público con HTML, CSS y JavaScript. El sistema de reseñas funciona sobre un Cloudflare Worker con una base de datos D1, y todo el proyecto —assets estáticos, Worker, base de datos, rutas públicas y administrativas— está desplegado en Cloudflare.'] },
+          { type: 'text', body: ['Desarrollé el sitio público con HTML, CSS y JavaScript. El sistema de reseñas funciona sobre un Cloudflare Worker con una base de datos D1, y todo el proyecto —archivos estáticos, Worker, base de datos, rutas públicas y administrativas— está desplegado en Cloudflare.'] },
           { type: 'columns', items: [
             { title: 'Implementado', ordered: true, list: ['Navegación responsiva', 'Selector interactivo de servicios', 'Comparadores Before & After', 'Solicitud de cotización preparada como SMS', 'Envío y almacenamiento de reseñas en D1', 'Aviso por correo al administrador', 'Autenticación y moderación en el panel'] },
             { title: 'Presentación y descubrimiento', list: ['Título y meta description', 'Vista previa Open Graph', 'URL canónica', 'Favicon', 'Inglés por defecto; el navegador puede ofrecer español con Google Translate'] },

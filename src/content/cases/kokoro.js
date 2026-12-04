@@ -274,9 +274,9 @@ export default {
       label: 'Concepto de diseño de producto',
       subtitle: 'Una experiencia digital de repostería que explora el cruce entre la pastelería mexicana y japonesa, construida alrededor de sabores creativos, colecciones de temporada y momentos significativos.',
       intro: 'Kokoro Cakes & Desserts es un concepto de producto digital para una sola pastelería: un lugar para descubrir postres creativos y pedirlos con anticipación. Convierte un concepto anterior de pedido en cinco pantallas en una propuesta de producto completa, con dirección de marca, estrategia de producto y requisitos definidos.',
-      tags: ['Product Design', 'UX/UI', 'Identidad de marca', 'E-commerce'],
+      tags: ['Diseño de producto', 'UX/UI', 'Identidad de marca', 'E-commerce'],
       meta: [
-        { label: 'Categoría', value: 'Product Design · UX/UI' },
+        { label: 'Categoría', value: 'Diseño de producto · UX/UI' },
         { label: 'Rol', value: 'Product Designer' },
         { label: 'Alcance', value: 'Investigación, UX/UI, sistema de diseño y prototipado' },
         { label: 'Estado', value: 'Dirección de producto definida · prototipo interactivo' },
@@ -373,7 +373,7 @@ export default {
             { title: 'Colecciones de temporada', body: 'Creativas, por tiempo limitado y más experimentales: para Halloween, Thanksgiving, Navidad y otras celebraciones. Complementan el menú permanente y nunca lo reemplazan.' },
           ] },
           { type: 'columns', items: [
-            { title: 'Decisiones tomadas', list: ['Una sola pastelería con su propio catálogo', 'Entrega a domicilio como modelo de entrega', 'Experiencia bilingüe, inglés y español', 'Navegar es libre; se necesita una cuenta para pedir'] },
+            { title: 'Decisiones tomadas', list: ['Una sola pastelería con su propio catálogo', 'La entrega a domicilio como modelo de distribución', 'Experiencia bilingüe, inglés y español', 'Navegar es libre; se necesita una cuenta para pedir'] },
             { title: 'Fuera de alcance', list: ['Marketplace o plataforma multivendedor', 'Plataforma para reposteros independientes', 'Diseño o configuración de pasteles personalizados'] },
           ] },
           { type: 'media', item: { ...o('16/9'), label: 'Estrategia de producto — priorización de funciones' } },

@@ -6,8 +6,9 @@
   --color-surface: #e6e8e2;
   --color-elevated: #dcdfd8;
   --color-text: #171a1d;
-  --color-secondary: #555c59;
-  --color-muted: #575e5a;
+  /* Readable grays: secondary for supporting text, muted for metadata (both ≥ 4.5:1 on the background). */
+  --color-secondary: #474d4a;
+  --color-muted: #626864;
   --color-border: #cfd3cc;
   --color-control-border: #747c76;
   --color-accent: #6854d9;

@@ -1,4 +1,4 @@
-import { Link, useLocation, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { siteConfig } from '../../config/siteConfig.js'
 import isotype from '../../assets/brand/isotipo-color.svg'
@@ -11,6 +11,15 @@ export default function SiteHeader() {
   const { t } = useTranslation()
   const { lang } = useParams()
   const { pathname, search, hash } = useLocation()
+  const navigate = useNavigate()
+
+  // Already on the Home (e.g. scrolled down to Works): go back to the top instead of doing nothing.
+  const goHome = (event) => {
+    if (pathname !== `/${lang}`) return
+    event.preventDefault()
+    if (hash) navigate(`/${lang}`, { replace: true, state: { smoothTop: true } })
+    else window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }
 
   const languageTarget = (language) => ({ pathname: pathname.replace(/^\/[^/]+/, `/${language}`), search, hash })
   const preserveScroll = () => {
@@ -22,7 +31,7 @@ export default function SiteHeader() {
   }
 
   return <header className="v2-header">
-    <Link className="v2-wordmark" to={`/${lang}`} aria-label={t('navigation.home')}>
+    <Link className="v2-wordmark" to={`/${lang}`} onClick={goHome} aria-label={t('navigation.home')}>
       {/* Brand isotype. Other versions (claro, oscuro, negativo) live in src/assets/brand/. */}
       <img className="v2-wordmark-mark" src={isotype} alt="" width="226" height="254" />
       <span>{siteConfig.brand}</span>

@@ -1,22 +1,12 @@
 import { useEffect } from 'react'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { siteConfig } from '../config/siteConfig.js'
 import { about } from '../content/about.js'
 import '../styles/pages.css'
 
-function Entries({ items }) {
-  return <ol className="sheet-entries">{items.map((e) => <li key={e.title + e.place}>
-    <div className="sheet-entry-head">
-      <h3>{e.title}</h3>
-      {e.period && <span>{e.period}</span>}
-    </div>
-    <p className="sheet-entry-place">{e.place}</p>
-    {e.body && <p>{e.body}</p>}
-  </li>)}</ol>
-}
-
-// About: a personal editorial sheet. Content lives in src/content/about.js and the locales.
+// About: a short personal introduction. Copy lives in src/content/about.js;
+// the résumé (EN) or CV (ES) stays available as a secondary action.
 export default function About() {
   const { t } = useTranslation()
   const { lang } = useParams()
@@ -24,42 +14,38 @@ export default function About() {
   const cv = lang === 'es' ? siteConfig.links.cv : siteConfig.links.resume
   useEffect(() => { document.title = `${t('aboutPage.title')} | ${siteConfig.brand}` }, [t])
 
-  return <article className="sheet" aria-labelledby="about-title">
-    <aside className="sheet-side">
-      <figure className="sheet-portrait">
-        <img src={siteConfig.profile.portrait} alt={t('about.portraitAlt', { name: 'Ricardo G. Plata' })} loading="eager" />
+  return <article className="about" aria-labelledby="about-title">
+    <header className="about-intro">
+      <div className="about-intro-copy">
+        <p className="page-eyebrow">{copy.label}</p>
+        <h1 id="about-title">{copy.title}</h1>
+        <p className="about-lead">{copy.intro}</p>
+      </div>
+      <figure className="about-portrait">
+        <img src={siteConfig.profile.portrait} alt={copy.portraitAlt} loading="eager" decoding="async" />
       </figure>
-      <h1 id="about-title">Ricardo G. Plata</h1>
-      <p className="sheet-role">{copy.role}</p>
-      <p className="sheet-location">{copy.location}</p>
-      {cv?.status === 'ready' && <a className="sheet-cv" href={cv.href} download>{t('aboutPage.download')} <span aria-hidden="true">↓</span></a>}
-    </aside>
+    </header>
 
-    <div className="sheet-main">
-      <section aria-labelledby="sheet-profile">
-        <h2 id="sheet-profile" className="sheet-label">{t('aboutPage.profile')}</h2>
-        <div className="sheet-bio">{t('about.biography', { returnObjects: true }).slice(0, 3).map((p) => <p key={p}>{p}</p>)}</div>
-      </section>
-      <section aria-labelledby="sheet-experience">
-        <h2 id="sheet-experience" className="sheet-label">{t('aboutPage.experience')}</h2>
-        <Entries items={copy.experience} />
-      </section>
-      <div className="sheet-grid">
-        <section aria-labelledby="sheet-education">
-          <h2 id="sheet-education" className="sheet-label">{t('aboutPage.education')}</h2>
-          <Entries items={copy.education} />
-        </section>
-        <section aria-labelledby="sheet-certifications">
-          <h2 id="sheet-certifications" className="sheet-label">{t('aboutPage.certifications')}</h2>
-          <Entries items={copy.certifications} />
-        </section>
+    <section className="about-story" aria-labelledby="about-story-title">
+      <h2 id="about-story-title" className="page-eyebrow">{copy.story.label}</h2>
+      <div className="about-story-body">{copy.story.body.map((p) => <p key={p}>{p}</p>)}</div>
+    </section>
+
+    <section className="about-explore" aria-labelledby="about-explore-title">
+      <h2 id="about-explore-title" className="page-eyebrow">{copy.explore.label}</h2>
+      <ol>{copy.explore.items.map((item, i) => <li key={item.title}>
+        <span className="about-explore-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <h3>{item.title}</h3>
+        <p>{item.body}</p>
+      </li>)}</ol>
+    </section>
+
+    <footer className="about-closing">
+      <p>{copy.closing}</p>
+      <div className="about-actions">
+        <Link className="about-action about-action--primary" to={`/${lang}/contact`}>{copy.contact} <span aria-hidden="true">→</span></Link>
+        {cv?.status === 'ready' && <a className="about-action" href={cv.href} download>{copy.resume} <span aria-hidden="true">↓</span></a>}
       </div>
-      <div className="sheet-grid sheet-grid--3">
-        {['skills', 'tools', 'languages'].map((group) => <section key={group} aria-labelledby={`sheet-${group}`}>
-          <h2 id={`sheet-${group}`} className="sheet-label">{t(`aboutPage.${group}`)}</h2>
-          <ul className="sheet-list">{copy[group].map((item) => <li key={item}>{item}</li>)}</ul>
-        </section>)}
-      </div>
-    </div>
+    </footer>
   </article>
 }

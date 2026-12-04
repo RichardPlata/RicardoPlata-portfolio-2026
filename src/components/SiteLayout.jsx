@@ -10,7 +10,7 @@ import './PageTransition.css'
 // Portfolio V2 shell: header (wordmark + ES/EN), page content, minimal footer, floating dock.
 export default function SiteLayout() {
   const { t } = useTranslation()
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, state } = useLocation()
 
   useEffect(() => {
     if (hash) {
@@ -30,7 +30,12 @@ export default function SiteLayout() {
     } catch {
       // Ignore unavailable session storage.
     }
-    if (!restored) window.scrollTo(0, 0)
+    if (!restored) {
+      const smooth = state?.smoothTop && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      window.scrollTo({ top: 0, left: 0, behavior: smooth ? 'smooth' : 'instant' })
+    }
+    // `state` is read only when the path or hash changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname, hash])
 
   return (

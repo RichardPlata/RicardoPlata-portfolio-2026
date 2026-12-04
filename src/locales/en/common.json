@@ -106,7 +106,7 @@
   },
   "notFound": {
     "title": "Page not found",
-    "description": "Provisional: this page is not available.",
+    "description": "This page doesn’t exist or has moved.",
     "home": "Return home"
   },
   "metadata": {
@@ -114,9 +114,9 @@
   },
   "contact": {
     "label": "Contact",
-    "heading": "Have a project, role or collaboration in mind?",
+    "heading": "Have something interesting in mind?",
     "action": "Let’s talk",
-    "availability": "Based in Mexico. Open to product design, UX/UI and digital design opportunities.",
+    "availability": "I’m open to conversations about product design, digital experiences and creative collaborations. Based in Mexico and interested in connecting with people and teams building thoughtful things.",
     "location": "Based in Mexico",
     "status": "Available for opportunities",
     "email": "Email"
@@ -135,7 +135,7 @@
   },
   "home": {
     "role": "Product Designer & Digital Designer",
-    "intro": "I design digital products and experiences across UX/UI, interactive interfaces, 3D and motion design.",
+    "intro": "I design thoughtful digital products and experiences, bringing together research, systems thinking, interaction and visual design.",
     "cta": "Explore my work",
     "objectLabel": "Interactive 3D keychain, a base model while the Carnotaurus is in progress"
   },

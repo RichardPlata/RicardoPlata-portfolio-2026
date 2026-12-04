@@ -9,7 +9,10 @@ import { auraMedia, financialMedia, kokoroMedia, shineMedia } from './portfolioM
 export const professionalProjects = [
   {
     slug: 'financial-intelligence', title: 'Financial Intelligence', typeKey: 'types.productDesign', order: 1,
-    disciplines: ['Product Design', 'Dashboard / Financial UX', 'Design System'],
+    disciplines: {
+      en: ['Product Design', 'Dashboard / Financial UX', 'Design System'],
+      es: ['Diseño de producto', 'Dashboard / UX financiera', 'Sistema de diseño'],
+    },
     summary: {
       en: 'Designing a clearer financial experience for small businesses.',
       es: 'Diseñar una experiencia financiera más clara para pequeños negocios.',
@@ -20,7 +23,10 @@ export const professionalProjects = [
   },
   {
     slug: 'kokoro', title: 'Kokoro Cakes & Desserts', typeKey: 'types.brandEcommerce', order: 2,
-    disciplines: ['Brand Identity', 'UX/UI Design', 'E-commerce / Ordering'],
+    disciplines: {
+      en: ['Brand Identity', 'UX/UI Design', 'E-commerce / Ordering'],
+      es: ['Identidad de marca', 'Diseño UX/UI', 'E-commerce / Pedidos'],
+    },
     summary: {
       en: 'A digital bakery experience exploring Mexican and Japanese pastry.',
       es: 'Una experiencia digital de pastelería entre México y Japón.',
@@ -30,7 +36,10 @@ export const professionalProjects = [
   },
   {
     slug: 'shine-cleaning', title: 'Shine Cleaning', typeKey: 'types.webDesign', order: 3,
-    disciplines: ['Website Design', 'UX/UI', 'Brand Identity'],
+    disciplines: {
+      en: ['Website Design', 'UX/UI', 'Brand Identity'],
+      es: ['Diseño web', 'UX/UI', 'Identidad de marca'],
+    },
     summary: {
       en: 'A live website built around trust, care and simplicity.',
       es: 'Un sitio publicado construido sobre confianza, cuidado y simplicidad.',
@@ -41,7 +50,10 @@ export const professionalProjects = [
   },
   {
     slug: 'aura-drive', title: 'AURA Drive', typeKey: 'types.automotiveInterface', order: 4,
-    disciplines: ['Automotive UX', 'HMI', '3D / Interactive'],
+    disciplines: {
+      en: ['Automotive UX', 'HMI', '3D / Interactive'],
+      es: ['UX automotriz', 'HMI', '3D / Interactivo'],
+    },
     summary: {
       en: 'An interactive 3D concept connecting a car with its digital cockpit.',
       es: 'Un concepto 3D interactivo que conecta un auto con su cabina digital.',
