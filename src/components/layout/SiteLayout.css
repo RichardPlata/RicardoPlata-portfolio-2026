@@ -25,16 +25,23 @@
 .v2-dock-item--about { --icon-color: #704BAE; }
 .v2-dock-item--contact { --icon-color: #D9606D; }
 .v2-dock-item .dock-icon { display: block; width: 24px; height: 24px; }
-.v2-dock-item:hover { background: color-mix(in srgb, var(--icon-color) 10%, transparent); }
+/* Hover styles only where a real pointer hovers; on touch screens they would stick after a tap. */
+@media (hover: hover) { .v2-dock-item:hover { background: color-mix(in srgb, var(--icon-color) 10%, transparent); } }
+.v2-dock-item { -webkit-tap-highlight-color: transparent; }
 .v2-dock-item.is-active { background: color-mix(in srgb, var(--icon-color) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--icon-color) 30%, transparent); }
 .v2-dock-item.is-active::after { content: ''; position: absolute; bottom: -.32rem; width: .3rem; height: .3rem; border-radius: 1px; background: var(--icon-color); }
 /* Works: closed folder by default, open folder on hover, focus and while active. */
 .v2-dock-item--works .dock-icon--open { display: none; }
-.v2-dock-item--works:is(:hover, :focus-visible, .is-active) .dock-icon--open { display: block; }
-.v2-dock-item--works:is(:hover, :focus-visible, .is-active) .dock-icon--closed { display: none; }
+.v2-dock-item--works:is(:focus-visible, .is-active) .dock-icon--open { display: block; }
+.v2-dock-item--works:is(:focus-visible, .is-active) .dock-icon--closed { display: none; }
+@media (hover: hover) {
+  .v2-dock-item--works:hover .dock-icon--open { display: block; }
+  .v2-dock-item--works:hover .dock-icon--closed { display: none; }
+}
 /* Tooltip (desktop): the label appears above the icon on hover and keyboard focus */
 .v2-dock-label { position: absolute; bottom: calc(100% + .7rem); left: 50%; translate: -50% 4px; padding: .3rem .6rem; border-radius: .5rem; font-size: .72rem; font-weight: 500; white-space: nowrap; color: var(--color-background); background: var(--color-text); opacity: 0; pointer-events: none; transition: opacity var(--motion-duration) var(--motion-easing), translate var(--motion-duration) var(--motion-easing); }
-.v2-dock-item:hover .v2-dock-label, .v2-dock-item:focus-visible .v2-dock-label { opacity: 1; translate: -50% 0; }
+@media (hover: hover) { .v2-dock-item:hover .v2-dock-label { opacity: 1; translate: -50% 0; } }
+.v2-dock-item:focus-visible .v2-dock-label { opacity: 1; translate: -50% 0; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .v2-dock-item:hover { transform: translateY(-2px); } }
 
 /* Touch screens: no hover, so labels sit under the icons */
@@ -44,6 +51,8 @@
   .v2-dock-label { position: static; translate: none; padding: 0; opacity: 1; background: none; color: var(--color-secondary); font-size: .66rem; }
   .v2-dock-item.is-active .v2-dock-label { color: var(--color-text); font-weight: 600; }
   .v2-dock-item.is-active::after { display: none; }
+  /* Labels sit in the flow here: never shift them like the desktop tooltip. */
+  .v2-dock-item:is(:hover, :focus-visible) .v2-dock-label { translate: none; }
 }
 @media (max-width: 56rem) {
   .v2-header, .v2-main, .v2-footer { --page-gutter-desktop: var(--page-gutter-tablet); }

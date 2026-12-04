@@ -29,6 +29,18 @@ function nextProjects(slug) {
   return rotated.filter((p) => !p.upcoming && p.slug !== slug).slice(0, 2)
 }
 
+// Chapter links scroll without adding history entries, so Back leaves the case study
+// instead of stepping back through every chapter that was clicked.
+function goToChapter(event, id) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return
+  const element = document.getElementById(id)
+  if (!element) return
+  event.preventDefault()
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  element.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+  history.replaceState(history.state, '', `#${id}`)
+}
+
 export default function CaseStudyTemplate({ study, lang }) {
   const { t } = useTranslation()
   const { t: tp } = useTranslation('projects')
@@ -65,7 +77,7 @@ export default function CaseStudyTemplate({ study, lang }) {
 
     <nav className="cs-index" aria-label={t('caseStudy.onThisPage')}>
       <ol ref={indexRef}>{chapters.map((c, i) => <li key={c.id}>
-        <a href={`#${c.id}`} aria-current={active === c.id ? 'true' : undefined}>
+        <a href={`#${c.id}`} onClick={(event) => goToChapter(event, c.id)} aria-current={active === c.id ? 'true' : undefined}>
           <span aria-hidden="true">{pad(i + 2)}</span>{c.nav}
         </a>
       </li>)}</ol>
