@@ -8,7 +8,3 @@
 The Carnotaurus (`public/models/carnotaurus.glb`: model, texture and animations) is Ricardo G. Plata's
 own work. Its five animations were merged from the Blender exports with
 `scripts/merge-glb-animations.py`.
-
-- **Island (Home):** `public/models/island.glb`, edited by Ricardo from a model named
-  "mini island — spring edition". Source and license still to be confirmed; if it is CC BY,
-  add its credit to the footer next to the meat model.
