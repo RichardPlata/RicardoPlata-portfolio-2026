@@ -42,12 +42,11 @@ function HeroObject() {
   const [status, setStatus] = useState(null) // null until loaded, then 'idle' | 'busy' | 'resting'
   const [command, setCommand] = useState(null)
   const send = useCallback((name) => setCommand((prev) => ({ name, id: (prev?.id || 0) + 1 })), [])
-  const pet = useCallback(() => send('pet'), [send])
   return <figure className="home-object">
     <div className="home-object-stage" role="img" aria-label={t('home.objectLabel')}>
       {canRender
         ? <SceneBoundary fallback={<StaticObject />}>
-          <Suspense fallback={<StaticObject />}><DinoScene command={command} animate={animate} onStatus={setStatus} onPet={pet} /></Suspense>
+          <Suspense fallback={<StaticObject />}><DinoScene command={command} animate={animate} onStatus={setStatus} /></Suspense>
         </SceneBoundary>
         : <StaticObject />}
     </div>

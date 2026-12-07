@@ -5,12 +5,12 @@ import Carnotaurus from './Carnotaurus.jsx'
 import DinoNametag from './DinoNametag.jsx'
 
 // Where the dinosaur's feet stand (scene units). With the camera below, every animation
-// stays inside the square stage, even while the dinosaur turns toward the pointer.
-const FEET = [-0.42, -0.76, 0]
+// stays inside the square stage, even while Nugget is dragged 45° either way.
+const FEET = [-0.07, -0.7, 0]
 
 // Hero 3D stage: the Carnotaurus on its own, as the protagonist. It stops rendering while off screen; with reduced
 // motion it renders only on demand (a still pose, moving only when a button is pressed).
-export default function DinoScene({ command, animate = true, onStatus, onPet }) {
+export default function DinoScene({ command, animate = true, onStatus }) {
   const wrapper = useRef(null)
   const nametag = useRef(null)
   const [visible, setVisible] = useState(true)
@@ -42,7 +42,7 @@ export default function DinoScene({ command, animate = true, onStatus, onPet }) 
         <Lightformer intensity={1} position={[4, -1, 2]} scale={[2, 6, 1]} color="#a9bff0" />
       </Environment>
       <Suspense fallback={null}>
-        <Carnotaurus command={command} animate={animate} onStatus={onStatus} onPet={onPet} feet={FEET} tagRef={nametag} />
+        <Carnotaurus command={command} animate={animate} onStatus={onStatus} feet={FEET} tagRef={nametag} />
       </Suspense>
       <ContactShadows position={[0, FEET[1], 0]} opacity={0.28} scale={6} blur={2.4} far={2} />
     </Canvas>

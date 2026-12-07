@@ -17,10 +17,16 @@ const MODEL_HEIGHT = 1.92
 const MODEL_CENTER_X = 0.11
 const MEAT_SPOT = [1.4, 0, 0.05] // on the ground where the snout reaches while eating
 const MEAT_SIZE = 0.42
-// Size on screen and how far it turns toward the pointer: measured together over every
+// Size on screen and how far it can be turned by dragging: measured together over every
 // animation (lying down reaches furthest) so no pose is cut off in the square stage.
-const DINO_HEIGHT = 1.74
-const TURN = 0.2
+const DINO_HEIGHT = 1.52
+const MAX_TURN = Math.PI / 4 // 45° each way
+// Resting 3/4 view and a shift that puts the turning
+// axis in the middle of the body, so the tail and the lying head swing evenly.
+const BASE_YAW = -1.05
+const PIVOT_SHIFT = -0.22
+// Radians per stage width dragged: about 40% of the stage reaches the 45° limit.
+const DRAG_SPEED = 2
 // How far above the head bone the name tag sits (scene units): just over the crest.
 const TAG_ABOVE_HEAD = 0.64
 const EAT_BITE = 1.45 // seconds into Eat: the head comes back up and the meat is gone
@@ -84,7 +90,7 @@ function Meat({ visible }) {
 
 // command: { name: 'eat' | 'pet' | 'rest', id } — a new id runs the command.
 // onStatus('idle' | 'busy' | 'resting') tells the buttons what the dinosaur is doing.
-export default function Carnotaurus({ command, animate = true, onStatus, onPet, feet, tagRef }) {
+export default function Carnotaurus({ command, animate = true, onStatus, feet, tagRef }) {
   const { scene, animations } = useGLTF(DINO_URL)
   const body = useRef()
   const { gl, invalidate, camera, size } = useThree()
@@ -98,7 +104,6 @@ export default function Carnotaurus({ command, animate = true, onStatus, onPet, 
   useEffect(() => () => mixer.stopAllAction(), [mixer])
   const state = useRef({ current: null, phase: 'idle', pending: null, settleUntil: 0 })
   const meatVisible = useRef(false)
-  const pointer = useRef({ x: 0, active: false })
 
   useMemo(() => crisp(scene), [scene])
 
@@ -170,31 +175,55 @@ export default function Carnotaurus({ command, animate = true, onStatus, onPet, 
 
   useEffect(() => { if (command) run(command.name) }, [command?.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // The body turns a little toward the pointer (not with reduced motion).
+  // Drag (mouse or touch) anywhere on the stage to turn Nugget, up to 45° each way. He stays
+  // where he is left. Vertical swipes still scroll the page on touch screens.
+  const turn = useRef({ target: 0, dragging: null })
   useEffect(() => {
-    if (!animate) return undefined
+    const el = gl.domElement
+    el.style.touchAction = 'pan-y'
+    el.style.cursor = 'grab'
+    const onDown = (event) => {
+      if (event.button !== 0) return
+      turn.current.dragging = { id: event.pointerId, x: event.clientX, from: turn.current.target }
+      el.setPointerCapture(event.pointerId)
+      el.style.cursor = 'grabbing'
+    }
     const onMove = (event) => {
-      const rect = gl.domElement.getBoundingClientRect()
-      pointer.current.x = MathUtils.clamp((event.clientX - (rect.left + rect.width / 2)) / (rect.width * 0.9), -1, 1)
-      pointer.current.active = true
+      const drag = turn.current.dragging
+      if (!drag || drag.id !== event.pointerId) return
+      const dx = (event.clientX - drag.x) / el.getBoundingClientRect().width
+      turn.current.target = MathUtils.clamp(drag.from + dx * DRAG_SPEED, -MAX_TURN, MAX_TURN)
+      invalidate()
     }
-    const onLeave = () => { pointer.current.active = false }
-    window.addEventListener('pointermove', onMove, { passive: true })
-    document.documentElement.addEventListener('pointerleave', onLeave)
+    const onEnd = (event) => {
+      if (turn.current.dragging?.id !== event.pointerId) return
+      turn.current.dragging = null
+      el.style.cursor = 'grab'
+    }
+    el.addEventListener('pointerdown', onDown)
+    el.addEventListener('pointermove', onMove)
+    el.addEventListener('pointerup', onEnd)
+    el.addEventListener('pointercancel', onEnd)
     return () => {
-      window.removeEventListener('pointermove', onMove)
-      document.documentElement.removeEventListener('pointerleave', onLeave)
+      el.removeEventListener('pointerdown', onDown)
+      el.removeEventListener('pointermove', onMove)
+      el.removeEventListener('pointerup', onEnd)
+      el.removeEventListener('pointercancel', onEnd)
+      el.style.cursor = ''
     }
-  }, [animate, gl])
+  }, [gl, invalidate])
 
   useFrame((_, delta) => {
     mixer.update(Math.min(delta, 1 / 20))
     const s = state.current
     // The meat goes once the head comes back up.
     if (s.phase === 'eat' && actions.Eat?.time > EAT_BITE) meatVisible.current = false
-    if (animate && body.current) {
-      const target = pointer.current.active ? pointer.current.x * TURN : 0
-      body.current.rotation.y = MathUtils.damp(body.current.rotation.y, target, 3, delta)
+    if (body.current) {
+      const target = turn.current.target
+      const r = body.current.rotation
+      // Smooth follow; with reduced motion, jump straight to where it was dragged.
+      r.y = animate ? MathUtils.damp(r.y, target, 12, delta) : target
+      if (!animate && Math.abs(r.y - target) > 1e-4) invalidate()
     }
     // Name tag: a point above the head, projected to the stage, kept inside it.
     const el = tagRef?.current
@@ -218,13 +247,10 @@ export default function Carnotaurus({ command, animate = true, onStatus, onPet, 
   })
 
   const scale = DINO_HEIGHT / MODEL_HEIGHT
-  const setCursor = (value) => () => { gl.domElement.style.cursor = value }
 
-  return <group position={feet} rotation={[0, -0.9, 0]}>
+  return <group position={feet} rotation={[0, BASE_YAW, 0]}>
     <group ref={body}>
-      <group scale={scale} position={[-MODEL_CENTER_X * scale, 0, 0]}
-        onClick={(event) => { event.stopPropagation(); onPet?.() }}
-        onPointerOver={setCursor('pointer')} onPointerOut={setCursor('default')}>
+      <group scale={scale} position={[-MODEL_CENTER_X * scale + PIVOT_SHIFT, 0, 0]}>
         <primitive object={scene} />
         <Meat visible={meatVisible} />
       </group>
