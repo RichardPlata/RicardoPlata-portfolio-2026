@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
-import { AnimationMixer, Box3, LoopOnce, LoopRepeat, MathUtils, NearestFilter, Vector3 } from 'three'
+import { AnimationMixer, Box3, CanvasTexture, LoopOnce, LoopRepeat, MathUtils, NearestFilter, Vector3 } from 'three'
 
 // Ricardo's Carnotaurus (his own model and animations) and the meat it eats.
 // carnotaurus.glb holds five animations, merged from the Blender exports with
@@ -76,9 +76,28 @@ function Meat({ visible }) {
   </group>
 }
 
+// Soft round shadow under the feet (a contact shadow would also darken the island's grass).
+function GroundShadow() {
+  const texture = useMemo(() => {
+    const canvas = document.createElement('canvas')
+    canvas.width = canvas.height = 64
+    const ctx = canvas.getContext('2d')
+    const gradient = ctx.createRadialGradient(32, 32, 0, 32, 32, 32)
+    gradient.addColorStop(0, 'rgba(20, 30, 20, 0.35)')
+    gradient.addColorStop(1, 'rgba(20, 30, 20, 0)')
+    ctx.fillStyle = gradient
+    ctx.fillRect(0, 0, 64, 64)
+    return new CanvasTexture(canvas)
+  }, [])
+  return <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0.15, 0.02, 0]} scale={[2.6, 1.5, 1]} renderOrder={1}>
+    <planeGeometry />
+    <meshBasicMaterial map={texture} transparent depthWrite={false} />
+  </mesh>
+}
+
 // command: { name: 'eat' | 'pet' | 'rest', id } — a new id runs the command.
 // onStatus('idle' | 'busy' | 'resting') tells the buttons what the dinosaur is doing.
-export default function Carnotaurus({ command, animate = true, onStatus, onPet }) {
+export default function Carnotaurus({ command, animate = true, onStatus, onPet, feet }) {
   const { scene, animations } = useGLTF(DINO_URL)
   const body = useRef()
   const { gl, invalidate } = useThree()
@@ -191,16 +210,17 @@ export default function Carnotaurus({ command, animate = true, onStatus, onPet }
     if (!animate && ((s.phase !== 'idle' && s.phase !== 'resting') || performance.now() / 1000 < s.settleUntil)) invalidate()
   })
 
-  const scale = 1.9 / MODEL_HEIGHT
+  const scale = 1.45 / MODEL_HEIGHT
   const setCursor = (value) => () => { gl.domElement.style.cursor = value }
 
-  // Position and size measured over every animation (lying down reaches furthest) so no pose is cut off.
-  return <group position={[-0.47, -0.62, 0]} rotation={[0, -0.9, 0]}>
+  // Size and framing checked over every animation (lying down reaches furthest) so no pose is cut off.
+  return <group position={feet} rotation={[0, -0.9, 0]}>
     <group ref={body}>
       <group scale={scale} position={[-MODEL_CENTER_X * scale, 0, 0]}
         onClick={(event) => { event.stopPropagation(); onPet?.() }}
         onPointerOver={setCursor('pointer')} onPointerOut={setCursor('default')}>
         <primitive object={scene} />
+        <GroundShadow />
         <Meat visible={meatVisible} />
       </group>
     </group>
