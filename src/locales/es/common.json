@@ -102,7 +102,7 @@
   "footer": {
     "location": "México",
     "backToTop": "Volver arriba",
-    "modelCredit": "Modelo 3D:"
+    "modelCredit": "Modelo 3D de la carne:"
   },
   "notFound": {
     "title": "Página no encontrada",
@@ -133,11 +133,18 @@
       "in-progress": "Siguiente etapa"
     }
   },
+  "dino": {
+    "label": "Juega con el Carnotaurus",
+    "eat": "Alimentar",
+    "pet": "Acariciar",
+    "rest": "Descansar",
+    "wake": "Despertar"
+  },
   "home": {
     "role": "Diseñador de Producto",
     "intro": "Diseño productos y experiencias digitales con intención, combinando investigación, pensamiento sistémico, interacción y diseño visual.",
     "cta": "Explorar mi trabajo",
-    "objectLabel": "Llavero 3D interactivo, modelo base mientras se termina el Carnotaurus"
+    "objectLabel": "Carnotaurus 3D interactivo. Usa los botones de abajo para alimentarlo, acariciarlo o dejarlo descansar."
   },
   "works": {
     "eyebrow": "Trabajo seleccionado",

@@ -24,7 +24,7 @@
 @keyframes aurora-b { 0% { transform: translate(0, 0) rotate(0deg) scale(1); } 50% { transform: translate(-10%, 8%) rotate(-14deg) scale(1.1); } 100% { transform: translate(-4%, -6%) rotate(6deg) scale(1); } }
 @keyframes aurora-c { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(6%, -8%) scale(1.12); } 100% { transform: translate(-8%, 4%) scale(.94); } }
 
-.home-object { position: relative; display: grid; justify-items: center; gap: .9rem; margin: 0; }
+.home-object { position: relative; display: grid; justify-items: center; gap: .9rem; margin: 0; padding-bottom: 1.5rem; }
 .home-object-stage { position: relative; display: grid; place-items: center; width: min(78vw, 24rem, 46svh); aspect-ratio: 1; }
 .home-object-canvas { position: absolute; inset: 0; }
 .home-object-canvas canvas { width: 100% !important; height: 100% !important; touch-action: pan-y; }
@@ -33,6 +33,25 @@
 .home-object-tag { display: grid; justify-items: center; gap: .25rem; padding: 1.1rem 1.4rem; border: 1px solid var(--color-border); border-radius: 1.1rem; background: color-mix(in srgb, #ffffff 60%, var(--color-background)); font-size: .9rem; font-weight: 500; box-shadow: 0 10px 30px rgb(23 26 29 / 6%); }
 .home-object-kicker { font-size: .66rem; font-weight: 700; letter-spacing: .2em; color: var(--color-accent); }
 .home-object-status { font-size: .72rem; font-weight: 400; color: var(--color-secondary); }
+/* Carnotaurus actions: keycap buttons with a small 3D shadow; the label sits under each key. */
+.dino-actions { display: flex; justify-content: center; gap: clamp(1rem, 4vw, 1.6rem); margin-top: -.25rem; }
+.dino-action { --key-edge: color-mix(in srgb, var(--color-text) 18%, #d9d6cf); display: grid; justify-items: center; gap: .55rem; padding: 0; border: 0; background: none; color: var(--color-secondary); font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.dino-action-key { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border: 1px solid var(--color-border); border-radius: 1.05rem; background: linear-gradient(180deg, #ffffff, #f3f2ee); box-shadow: 0 4px 0 var(--key-edge), 0 10px 18px rgb(23 26 29 / 12%); transition: transform .14s var(--motion-easing), box-shadow .14s var(--motion-easing); }
+.dino-action-icon { display: block; width: 1.7rem; height: 1.7rem; }
+.dino-action-label { font-size: .74rem; font-weight: 500; letter-spacing: .02em; }
+@media (hover: hover) {
+  .dino-action:hover .dino-action-key { transform: translateY(-1px); box-shadow: 0 5px 0 var(--key-edge), 0 13px 22px rgb(23 26 29 / 14%); }
+  .dino-action:hover .dino-action-label { color: var(--color-text); }
+}
+.dino-action:active .dino-action-key, .dino-action[aria-pressed='true'] .dino-action-key { transform: translateY(3px); box-shadow: 0 1px 0 var(--key-edge), 0 4px 8px rgb(23 26 29 / 10%); }
+.dino-action[aria-pressed] { background: none; color: var(--color-secondary); } /* overrides the global pressed-button style */
+.dino-action[aria-pressed='true'] .dino-action-key { background: linear-gradient(180deg, #fbf3df, #f5ead0); }
+.dino-action[aria-pressed='true'] .dino-action-label { color: var(--color-text); font-weight: 600; }
+.dino-action[aria-disabled='true'] { cursor: default; }
+.dino-action[aria-disabled='true'] .dino-action-key { opacity: .6; transform: none; box-shadow: 0 4px 0 var(--key-edge), 0 10px 18px rgb(23 26 29 / 8%); }
+.dino-action:focus-visible { outline: none; }
+.dino-action:focus-visible .dino-action-key { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .dino-action-key { transition: none; } }
 
 .home-intro { display: grid; justify-items: center; gap: .9rem; max-width: 40rem; }
 .home-eyebrow { font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--color-muted); }

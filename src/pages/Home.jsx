@@ -1,13 +1,14 @@
-import { Component, lazy, Suspense, useState } from 'react'
+import { Component, lazy, Suspense, useCallback, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { siteConfig } from '../config/siteConfig.js'
 import WorksDesk from '../components/works/WorksDesk.jsx'
+import DinoActions from '../components/three/DinoActions.jsx'
 import { HOME_WORKS_ID, homeWorksPath, scrollToSection } from '../config/sections.js'
 import '../styles/pages.css'
 
 // The 3D scene loads in its own chunk, so the rest of the site stays light.
-const KeychainScene = lazy(() => import('../components/three/KeychainScene.jsx'))
+const DinoScene = lazy(() => import('../components/three/DinoScene.jsx'))
 
 function supportsWebGL() {
   try {
@@ -32,19 +33,25 @@ function StaticObject() {
   </>
 }
 
-// Stage for the identity object: a base model now, the Carnotaurus later (see components/three/HeroModel.jsx).
+// Stage for the Carnotaurus (components/three/Carnotaurus.jsx) and its action buttons.
+// The buttons appear once the model has loaded; without WebGL the static placeholder stays.
 function HeroObject() {
   const { t } = useTranslation()
   const [canRender] = useState(supportsWebGL)
   const [animate] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [status, setStatus] = useState(null) // null until loaded, then 'idle' | 'busy' | 'resting'
+  const [command, setCommand] = useState(null)
+  const send = useCallback((name) => setCommand((prev) => ({ name, id: (prev?.id || 0) + 1 })), [])
+  const pet = useCallback(() => send('pet'), [send])
   return <figure className="home-object">
     <div className="home-object-stage" role="img" aria-label={t('home.objectLabel')}>
       {canRender
         ? <SceneBoundary fallback={<StaticObject />}>
-          <Suspense fallback={<StaticObject />}><KeychainScene animate={animate} /></Suspense>
+          <Suspense fallback={<StaticObject />}><DinoScene command={command} animate={animate} onStatus={setStatus} onPet={pet} /></Suspense>
         </SceneBoundary>
         : <StaticObject />}
     </div>
+    {canRender && status && <DinoActions status={status} onAction={send} />}
   </figure>
 }
 

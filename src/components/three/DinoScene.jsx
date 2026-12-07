@@ -1,16 +1,14 @@
 import { Suspense, useEffect, useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { ContactShadows, Environment, Lightformer } from '@react-three/drei'
-import HeroModel from './HeroModel.jsx'
-import InteractiveObject from './InteractiveObject.jsx'
+import Carnotaurus from './Carnotaurus.jsx'
 
-// Hero 3D stage. The object (HeroModel) and its behavior (InteractiveObject) are separate,
-// so the Carnotaurus can replace the base model without touching the interactions.
-export default function KeychainScene({ animate = true }) {
+// Hero 3D stage for the Carnotaurus. It stops rendering while off screen; with reduced
+// motion it renders only on demand (a still pose, moving only when a button is pressed).
+export default function DinoScene({ command, animate = true, onStatus, onPet }) {
   const wrapper = useRef(null)
   const [visible, setVisible] = useState(true)
 
-  // Stop rendering while the stage is off screen.
   useEffect(() => {
     const node = wrapper.current
     if (!node || !('IntersectionObserver' in window)) return undefined
@@ -19,18 +17,18 @@ export default function KeychainScene({ animate = true }) {
     return () => observer.disconnect()
   }, [])
 
-  const frameloop = !animate ? 'demand' : visible ? 'always' : 'never'
+  const frameloop = !visible ? 'never' : animate ? 'always' : 'demand'
 
   return <div ref={wrapper} className="home-object-canvas">
     <Canvas
-      camera={{ position: [0, 0, 4.6], fov: 35 }}
+      camera={{ position: [0, 0.2, 4.6], fov: 35 }}
       dpr={[1, 2]}
       gl={{ alpha: true, antialias: true }}
       frameloop={frameloop}
       aria-hidden="true"
     >
       <ambientLight intensity={0.8} />
-      <directionalLight position={[3, 4, 5]} intensity={1.6} />
+      <directionalLight position={[3, 4, 5]} intensity={1.4} />
       {/* Local studio lighting (no external HDR download) */}
       <Environment resolution={128}>
         <Lightformer intensity={2} position={[0, 3, 4]} scale={[6, 2, 1]} />
@@ -38,9 +36,9 @@ export default function KeychainScene({ animate = true }) {
         <Lightformer intensity={1} position={[4, -1, 2]} scale={[2, 6, 1]} color="#a9bff0" />
       </Environment>
       <Suspense fallback={null}>
-        <InteractiveObject animate={animate}><HeroModel /></InteractiveObject>
+        <Carnotaurus command={command} animate={animate} onStatus={onStatus} onPet={onPet} />
       </Suspense>
-      <ContactShadows position={[0, -1.25, 0]} opacity={0.22} scale={5} blur={2.6} far={2.5} />
+      <ContactShadows position={[0, -0.85, 0]} opacity={0.28} scale={5} blur={2.4} far={2} />
     </Canvas>
   </div>
 }

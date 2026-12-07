@@ -1,7 +1,10 @@
 # Third-party credits
 
-- **3D base model (Home):** “Voxel Chicken” by nadiabellamorris —
-  https://sketchfab.com/3d-models/voxel-chicken-4d26c963e0484e708835ca04cfa626fc —
+- **3D meat model (Home, eaten by the Carnotaurus):** “Voxel Meat” by Voxels (ZachSoares) —
+  https://sketchfab.com/3d-models/voxel-meat-37411eb003d74182a29707f724bc3a16 —
   licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
-  File: `public/models/voxel-chicken.glb`. The credit is shown in the site footer.
-  Remove the credit when the base model is replaced by the Carnotaurus.
+  File: `public/models/voxel-meat.glb`. The credit is shown in the site footer.
+
+The Carnotaurus (`public/models/carnotaurus.glb`: model, texture and animations) is Ricardo G. Plata's
+own work. Its five animations were merged from the Blender exports with
+`scripts/merge-glb-animations.py`.

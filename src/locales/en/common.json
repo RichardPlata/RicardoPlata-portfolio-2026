@@ -102,7 +102,7 @@
   "footer": {
     "location": "Mexico",
     "backToTop": "Back to top",
-    "modelCredit": "3D model:"
+    "modelCredit": "3D meat model:"
   },
   "notFound": {
     "title": "Page not found",
@@ -133,11 +133,18 @@
       "in-progress": "Next stage"
     }
   },
+  "dino": {
+    "label": "Play with the Carnotaurus",
+    "eat": "Feed",
+    "pet": "Pet",
+    "rest": "Rest",
+    "wake": "Wake up"
+  },
   "home": {
     "role": "Product Designer",
     "intro": "I design thoughtful digital products and experiences, bringing together research, systems thinking, interaction and visual design.",
     "cta": "Explore my work",
-    "objectLabel": "Interactive 3D keychain, a base model while the Carnotaurus is in progress"
+    "objectLabel": "Interactive 3D Carnotaurus. Use the buttons below to feed it, pet it or let it rest."
   },
   "works": {
     "eyebrow": "Selected work",

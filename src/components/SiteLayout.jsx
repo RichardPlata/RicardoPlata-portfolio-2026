@@ -45,9 +45,9 @@ export default function SiteLayout() {
       <main key={pathname} id="main-content" className="v2-main page-transition" tabIndex={-1}><Outlet /></main>
       <footer className="v2-footer">
         <p>© {new Date().getFullYear()} {siteConfig.brand} · {t('footer.location')}</p>
-        {/* Required attribution for the CC BY 4.0 base 3D model (see docs/CREDITS.md). Remove with the model. */}
+        {/* Required attribution for the CC BY 4.0 meat model the Carnotaurus eats (see docs/CREDITS.md). */}
         <p className="v2-footer-credit">
-          {t('footer.modelCredit')} <a href="https://sketchfab.com/3d-models/voxel-chicken-4d26c963e0484e708835ca04cfa626fc" target="_blank" rel="noopener noreferrer">“Voxel Chicken”</a> · nadiabellamorris · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+          {t('footer.modelCredit')} <a href="https://sketchfab.com/3d-models/voxel-meat-37411eb003d74182a29707f724bc3a16" target="_blank" rel="noopener noreferrer">“Voxel Meat”</a> · Voxels · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
         </p>
       </footer>
       <Dock />
