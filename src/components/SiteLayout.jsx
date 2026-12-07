@@ -45,6 +45,10 @@ export default function SiteLayout() {
       <main key={pathname} id="main-content" className="v2-main page-transition" tabIndex={-1}><Outlet /></main>
       <footer className="v2-footer">
         <p>© {new Date().getFullYear()} {siteConfig.brand} · {t('footer.location')}</p>
+        {/* Nugget, the Carnotaurus, was made by Ricardo's friend Tomoe_512 (see docs/CREDITS.md). */}
+        <p className="v2-footer-credit">
+          {t('footer.dinoCredit')} <a href="https://www.artstation.com/tomoe_512" target="_blank" rel="noopener noreferrer">Tomoe_512</a>
+        </p>
         {/* Required attribution for the CC BY 4.0 meat model the Carnotaurus eats (see docs/CREDITS.md). */}
         <p className="v2-footer-credit">
           {t('footer.modelCredit')} <a href="https://sketchfab.com/3d-models/voxel-meat-37411eb003d74182a29707f724bc3a16" target="_blank" rel="noopener noreferrer">“Voxel Meat”</a> · Voxels · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>

@@ -3,7 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
 import { AnimationMixer, Box3, LoopOnce, LoopRepeat, MathUtils, NearestFilter, Vector3 } from 'three'
 
-// Ricardo's Carnotaurus (his own model and animations) and the meat it eats.
+// Nugget, the Carnotaurus (model by Tomoe_512, see docs/CREDITS.md), and the meat it eats.
 // carnotaurus.glb holds five animations, merged from the Blender exports with
 // scripts/merge-glb-animations.py: Idle, LieDown (Rest_01), Rest (Rest_02), Pet and Eat.
 //
