@@ -31,17 +31,18 @@ const ICONS = {
     ],
   },
   rest: {
-    colors: { y: '#F3C066', d: '#C9963F', z: '#83607F' },
+    // Crescent moon; the darker pixels shade its inner edge.
+    colors: { y: '#F3C066', d: '#D9A54C' },
     rows: [
-      '...yyy..z',
-      '..yy...zz',
-      '.yy.....z',
-      '.yy......',
-      '.yy......',
-      '.yyd.....',
-      '..yyd..yy',
-      '...yyyyy.',
-      '.....dd..',
+      '..yyy....',
+      '.yyy.....',
+      'yyyd.....',
+      'yyyd.....',
+      'yyyd.....',
+      'yyyd....y',
+      '.yyyd..yy',
+      '..yyyyyy.',
+      '...yyyy..',
     ],
   },
 }
