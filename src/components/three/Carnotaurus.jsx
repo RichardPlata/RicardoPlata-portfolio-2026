@@ -21,6 +21,8 @@ const MEAT_SIZE = 0.42
 // animation (lying down reaches furthest) so no pose is cut off in the square stage.
 const DINO_HEIGHT = 1.74
 const TURN = 0.2
+// How far above the head bone the name tag sits (scene units): just over the crest.
+const TAG_ABOVE_HEAD = 0.64
 const EAT_BITE = 1.45 // seconds into Eat: the head comes back up and the meat is gone
 
 // Transitions (seconds). Longer fades back to Idle keep the return soft.
@@ -82,10 +84,13 @@ function Meat({ visible }) {
 
 // command: { name: 'eat' | 'pet' | 'rest', id } — a new id runs the command.
 // onStatus('idle' | 'busy' | 'resting') tells the buttons what the dinosaur is doing.
-export default function Carnotaurus({ command, animate = true, onStatus, onPet, feet }) {
+export default function Carnotaurus({ command, animate = true, onStatus, onPet, feet, tagRef }) {
   const { scene, animations } = useGLTF(DINO_URL)
   const body = useRef()
-  const { gl, invalidate } = useThree()
+  const { gl, invalidate, camera, size } = useThree()
+  // The name tag follows the head (GLTF drops the dot from the bone name "head.x").
+  const head = useMemo(() => scene.getObjectByName('headx'), [scene])
+  const tag = useRef({ x: 0, y: 0, placed: false, point: new Vector3() })
   // Own mixer (instead of drei's useAnimations) so the time step can be capped: after the
   // scene has been off screen or idle on demand, one huge step would skip a whole animation.
   const mixer = useMemo(() => new AnimationMixer(scene), [scene])
@@ -190,6 +195,23 @@ export default function Carnotaurus({ command, animate = true, onStatus, onPet, 
     if (animate && body.current) {
       const target = pointer.current.active ? pointer.current.x * TURN : 0
       body.current.rotation.y = MathUtils.damp(body.current.rotation.y, target, 3, delta)
+    }
+    // Name tag: a point above the head, projected to the stage, kept inside it.
+    const el = tagRef?.current
+    if (el && head) {
+      const t = tag.current
+      head.getWorldPosition(t.point)
+      t.point.y += TAG_ABOVE_HEAD
+      t.point.project(camera)
+      const w = el.offsetWidth, h = el.offsetHeight
+      const x = MathUtils.clamp((t.point.x + 1) / 2 * size.width, w / 2 + 4, size.width - w / 2 - 4)
+      const y = MathUtils.clamp((1 - t.point.y) / 2 * size.height, h + 4, size.height - 4)
+      const smooth = animate && t.placed
+      t.x = smooth ? MathUtils.damp(t.x, x, 10, delta) : x
+      t.y = smooth ? MathUtils.damp(t.y, y, 10, delta) : y
+      t.placed = true
+      el.style.transform = `translate(${t.x.toFixed(1)}px, ${t.y.toFixed(1)}px) translate(-50%, -100%)`
+      el.style.opacity = '1'
     }
     // Reduced motion renders on demand: keep frames coming only while something moves.
     if (!animate && ((s.phase !== 'idle' && s.phase !== 'resting') || performance.now() / 1000 < s.settleUntil)) invalidate()

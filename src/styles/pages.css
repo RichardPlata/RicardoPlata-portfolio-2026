@@ -28,6 +28,9 @@
 .home-object-stage { position: relative; display: grid; place-items: center; width: min(94vw, 36rem, 64svh); aspect-ratio: 1; }
 .home-object-canvas { position: absolute; inset: 0; }
 .home-object-canvas canvas { width: 100% !important; height: 100% !important; touch-action: pan-y; }
+/* "Nugget" pixel name tag; Carnotaurus.jsx keeps it above the head. Hidden until placed. */
+.dino-nametag { position: absolute; top: 0; left: 0; width: clamp(4.4rem, 19%, 7.2rem); opacity: 0; pointer-events: none; will-change: transform; transition: opacity .3s ease; }
+.dino-nametag svg { display: block; width: 100%; height: auto; image-rendering: pixelated; }
 .home-object-ring { position: absolute; inset: 10%; border: 1px dashed color-mix(in srgb, var(--color-text) 28%, transparent); border-radius: 50%; }
 .home-object-ring::before { content: ''; position: absolute; top: -1.6rem; left: 50%; width: 2.6rem; height: 2.6rem; translate: -50% 0; border: 2px solid color-mix(in srgb, var(--color-text) 35%, transparent); border-radius: 50%; }
 .home-object-tag { display: grid; justify-items: center; gap: .25rem; padding: 1.1rem 1.4rem; border: 1px solid var(--color-border); border-radius: 1.1rem; background: color-mix(in srgb, #ffffff 60%, var(--color-background)); font-size: .9rem; font-weight: 500; box-shadow: 0 10px 30px rgb(23 26 29 / 6%); }
