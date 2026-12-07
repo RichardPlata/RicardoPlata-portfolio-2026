@@ -38,7 +38,7 @@ export default function DinoScene({ command, animate = true, onStatus, onPet }) 
       <Suspense fallback={null}>
         <Carnotaurus command={command} animate={animate} onStatus={onStatus} onPet={onPet} />
       </Suspense>
-      <ContactShadows position={[0, -0.85, 0]} opacity={0.28} scale={5} blur={2.4} far={2} />
+      <ContactShadows position={[0, -0.62, 0]} opacity={0.28} scale={5} blur={2.4} far={2} />
     </Canvas>
   </div>
 }

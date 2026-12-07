@@ -59,7 +59,7 @@ export default function Dock() {
         return <li key={key}>
           <Link to={to(lang)} onClick={onClick} className={`v2-dock-item v2-dock-item--${key} ${isActive ? 'is-active' : ''}`}
             aria-current={isCurrentPage ? 'page' : isActive ? 'true' : undefined}>
-            <Icon />
+            <span className="v2-dock-key"><Icon /></span>
             <span className="v2-dock-label">{t(`navigation.${key}`)}</span>
           </Link>
         </li>

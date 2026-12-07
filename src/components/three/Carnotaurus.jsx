@@ -30,7 +30,10 @@ function crisp(root) {
     if (!node.isMesh) return
     // The Blender material is fully self-lit (emissive = texture); halve it so the scene light
     // gives the voxels some shading instead of washing the colors out.
-    if (node.material?.emissiveMap) node.material.emissiveIntensity = 0.45
+    if (node.material?.emissiveMap) {
+      node.material.emissiveIntensity = 0.45
+      node.material.envMapIntensity = 0.25 // the studio environment would wash the palette out
+    }
     for (const key of ['map', 'emissiveMap']) {
       const texture = node.material?.[key]
       if (!texture) continue
@@ -188,10 +191,11 @@ export default function Carnotaurus({ command, animate = true, onStatus, onPet }
     if (!animate && ((s.phase !== 'idle' && s.phase !== 'resting') || performance.now() / 1000 < s.settleUntil)) invalidate()
   })
 
-  const scale = 1.7 / MODEL_HEIGHT
+  const scale = 1.9 / MODEL_HEIGHT
   const setCursor = (value) => () => { gl.domElement.style.cursor = value }
 
-  return <group position={[0, -0.85, 0]} rotation={[0, -0.9, 0]}>
+  // Position and size measured over every animation (lying down reaches furthest) so no pose is cut off.
+  return <group position={[-0.47, -0.62, 0]} rotation={[0, -0.9, 0]}>
     <group ref={body}>
       <group scale={scale} position={[-MODEL_CENTER_X * scale, 0, 0]}
         onClick={(event) => { event.stopPropagation(); onPet?.() }}
